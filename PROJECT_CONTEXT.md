@@ -2,7 +2,7 @@
 
 ## Project summary
 
-Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbourne homes and businesses. The Home page follows the supplied reference layout but uses the A1 blue, charcoal and pale-blue palette. Ant control is the only completed service detail page.
+Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbourne homes and businesses. The Home page follows the supplied reference layout and now uses a luxury pastel theme (porcelain, blush, powder blue, lilac and sage with a midnight-blue ink and brass details). Ant control is the only completed service detail page.
 
 ## Implemented
 
@@ -16,11 +16,12 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - Responsive layouts constrain service cards, forms and sections to the viewport and use compact mobile process cards.
 - Latest CSS refinement pass consolidated responsive rules into ordered breakpoint groups and removed obsolete styles from earlier header/footer and dropdown iterations.
 - Tablet navigation (761–960px) uses a dedicated two-row layout, with matching scroll offset for anchored sections.
-- Service cards use consistent blue icon treatments, aligned mobile action rows and blue hover/focus states; global keyboard focus indicators are visible.
+- Service cards use custom inline SVG line icons on pastel gradient badges, aligned mobile action rows and brass hover/focus states; global keyboard focus indicators are visible.
 - Reduced-motion preferences are respected by anchor scrolling and by page transitions/animations.
 - Latest iPhone Pro Max refinement reduced the Ant Control hero headline and centered/grouped the mobile navigation links.
 - Main headings on Home and Ant Control now use a slightly more restrained responsive scale. The Home mobile contact headline stays around 30–32px for a modest reduction while preserving its hierarchy.
 - Quote forms currently show an on-page confirmation only; no email/API backend is connected.
+- Luxury pastel restyle (Nov 2026): soft gradient surfaces, arched "window" frames on both heroes, Marcellus headings with Jost body text, larger readable type sizes, and inline SVG icons in place of Unicode glyph icons. Routes, links, forms and other behaviour are unchanged; the Ant Control privacy note now hides after submit like the Home form.
 
 ## Architecture
 
@@ -31,7 +32,7 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - `src/app/home/` contains the Home component and its page-specific HTML/SCSS/TypeScript.
 - `src/app/ant-page/` contains the Ant Control component and its page-specific HTML/SCSS/TypeScript.
 - `src/app/service-placeholder/service-placeholder.component.ts` is an intentionally empty destination for unfinished service pages.
-- `src/styles.css` contains global reset, typography and overflow rules. Component styles are in SCSS files.
+- `src/styles.css` contains the shared design tokens (colours, gradients and font stacks as CSS custom properties) plus global reset, typography and overflow rules. Component styles are in SCSS files and use those tokens.
 - The latest visual refinement touched `src/app/home/home.component.scss`, `src/app/ant-page/ant-page.component.scss`, `src/app/site-layout/site-layout.component.scss` and `src/styles.css`.
 - `src/assets/home-interior.jpg` and `src/assets/home-living.jpg` are local image assets used on Home. Angular copies `src/assets` to the build output via `angular.json`.
 
@@ -64,7 +65,8 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 
 ## Decisions and instructions to preserve
 
-- Keep the blue, charcoal and pale-blue color theme. Do not switch to the earlier green/terracotta experiment.
+- Use the luxury pastel theme defined by the tokens in `src/styles.css`. It replaced the earlier blue, charcoal and pale-blue theme at the client's request; the midnight-blue ink keeps a link to the A1 blue. Do not switch to the earlier green/terracotta experiment.
+- Headings use Marcellus; body text, UI and every numeral use Jost. Marcellus has old-style figures, so a "1" reads as "I" (A1, $180, phone numbers).
 - Keep the Services navigation as a direct section link; the user explicitly does not want a dropdown.
 - Keep one shared header/footer across all routes.
 - Keep the Home page as the main landing page and the Ant Control page under Services. Other service routes can remain empty until their pages are requested.
@@ -76,9 +78,9 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 
 ## Current status, pending work, and known issues
 
-- Production build most recently completed successfully with `npm run build`; rebuild after the current cross-page heading refinement.
+- Production build most recently completed successfully after the luxury pastel restyle.
 - No known compile/build errors remain.
-- The latest CSS refinement pass is complete; no visual browser review has been performed after that pass.
+- The luxury pastel restyle was reviewed in a headless browser at 1440, 1024, 768, 390 and 360px widths with no horizontal overflow; review on real devices before launch.
 - The quote forms do not send or persist enquiries; connect them to the client's chosen email/API/CRM before production use.
 - The other service routes render an intentionally blank placeholder. Replace them with real pages when their content is ready.
 - Confirm whether the supplied phone, starting price ($180), service coverage, and appointment wording are approved client details.

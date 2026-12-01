@@ -19,6 +19,7 @@
 - [x] Apply a restrained responsive heading scale across the implemented Home and Ant Control pages.
 - [x] Verify the production build with `npm run build` (latest run succeeded).
 - [x] Save project notes in `PROJECT_CONTEXT.md`.
+- [x] Restyle Home and Ant Control in a luxury pastel theme (palette, gradients, Marcellus/Jost typography, SVG icons) without changing behaviour.
 
 ## Pending
 

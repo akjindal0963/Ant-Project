@@ -1,31 +1,31 @@
 {
-  "hash": "bfb1ae08",
-  "configHash": "7375fd62",
+  "hash": "aa5ad444",
+  "configHash": "88353177",
   "lockfileHash": "3ad50027",
-  "browserHash": "5740dd20",
+  "browserHash": "73968037",
   "optimized": {
     "@angular/core": {
       "src": "../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "862f1288",
+      "fileHash": "2231c358",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "57bc28f1",
+      "fileHash": "848d8000",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "df8f79d2",
+      "fileHash": "827dd1fa",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "5fb8cb01",
+      "fileHash": "60fe3bd1",
       "needsInterop": false
     }
   },

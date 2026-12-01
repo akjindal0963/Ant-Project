@@ -1,68 +1,236 @@
+
 :root {
-    --ink: #20262d;
-    --blue: #1769ed;
-    --pale: #f0f5fb;
-    --line: #dce4ec;
-    --muted: #657384;
-    font-family: 'DM Sans', Arial, sans-serif;
+    /* Luxury Blue Palette */
+    --porcelain: #f0f4fa;
+    --white: #ffffff;
+    --ink: #19263d;
+    --ink-soft: #2d3d59;
+    --muted: #586a83;
+    --link: #304f7b;
+    --hairline: #d5dfed;
+    --field-line: #c5d2e3;
+
+    /* Ice Blue */
+    --blush-50: #e6eef9;
+    --blush-100: #d5e3f3;
+    --blush-200: #bdd2eb;
+
+    /* Powder Blue */
+    --powder-50: #dfeaf7;
+    --powder-100: #ccdcf0;
+    --powder-200: #aec7e5;
+
+    /* Soft Lavender */
+    --lilac-50: #eeeaf5;
+    --lilac-100: #e2dbee;
+    --lilac-200: #d2c5e4;
+
+    /* Sage Green */
+    --sage-50: #e7f0eb;
+    --sage-100: #d5e5dc;
+    --sage-200: #bfd7c9;
+
+    /* Champagne Gold */
+    --brass-300: #d8c7a5;
+    --brass-500: #ad8c58;
+    --brass-700: #80633d;
+
+    /* Midnight Navy */
+    --midnight: #172641;
+    --midnight-deep: #0f1b30;
+    --on-dark: #f7faff;
+    --on-dark-muted: #bdc9da;
+
+    /* Gradients */
+    --grad-dawn: linear-gradient(
+        118deg,
+        #dce8f6 0%,
+        #e5eaf5 38%,
+        #dce7f3 70%,
+        #dcebe7 100%
+    );
+
+    --grad-light-beam: linear-gradient(
+        112deg,
+        transparent 34%,
+        rgba(255, 255, 255, 0.50) 47%,
+        transparent 60%
+    );
+
+    --grad-blush-wash: linear-gradient(
+        180deg,
+        #e1ebf8 0%,
+        #e9eaf4 55%,
+        #e5eee9 100%
+    );
+
+    --grad-mist: linear-gradient(
+        160deg,
+        #d8e5f5 0%,
+        #e5e4f0 50%,
+        #dce9e2 100%
+    );
+
+    /* Navy Buttons */
+    --grad-ink: linear-gradient(
+        135deg,
+        #304b76 0%,
+        #172641 100%
+    );
+
+    --grad-ink-hover: linear-gradient(
+        135deg,
+        #3d5d8e 0%,
+        #203654 100%
+    );
+
+    /* Gold Accents */
+    --grad-brass: linear-gradient(
+        90deg,
+        #d8c7a5 0%,
+        #ad8c58 55%,
+        #876b40 100%
+    );
+
+    /* Dark Sections */
+    --grad-night:
+        radial-gradient(
+            ellipse 55% 75% at 95% 0%,
+            rgba(210, 197, 228, 0.15) 0%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse 50% 70% at 0% 100%,
+            rgba(191, 215, 201, 0.12) 0%,
+            transparent 65%
+        ),
+        linear-gradient(
+            150deg,
+            #293f62 0%,
+            #172641 55%,
+            #0f1b30 100%
+        );
+
+    /* Typography */
+    --font-display: 'Marcellus', 'Iowan Old Style', Georgia, serif;
+    --font-body: 'Jost', 'Avenir Next', 'Segoe UI', Arial, sans-serif;
+
+    /* Shadows */
+    --shadow-card: 0 24px 48px -36px rgba(23, 38, 65, 0.40);
+    --shadow-card-hover: 0 32px 60px -34px rgba(23, 38, 65, 0.50);
+
+    /* Focus */
+    --focus: #345582;
+    --focus-on-dark: #d8c7a5;
+
+    font-family: var(--font-body);
     color: var(--ink);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased
+    -webkit-font-smoothing: antialiased;
 }
 
+/* Global Reset */
 * {
-    box-sizing: border-box
+    box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 82px
+    scroll-padding-top: 92px;
 }
 
 body {
     margin: 0;
     min-width: 320px;
-    font-size: 15px;
-    line-height: 1.6
+    font-size: 17px;
+    line-height: 1.65;
+    background: var(--porcelain);
 }
 
 a {
     color: inherit;
-    text-decoration: none
+    text-decoration: none;
 }
 
 button,
 input,
 textarea {
-    font: inherit
+    font: inherit;
 }
 
 button {
-    cursor: pointer
+    cursor: pointer;
 }
 
 img {
-    max-width: 100%
+    max-width: 100%;
 }
-html,body{max-width:100%;overflow-x:clip}
 
-html,body,app-root{display:block;width:100%;max-width:100%;min-width:0;overflow-x:clip}
+/* Text Selection */
+::selection {
+    background: var(--powder-200);
+    color: var(--ink);
+}
 
-@media (min-width:761px) and (max-width:960px) { html { scroll-padding-top: 116px; } }
+/* Prevent Horizontal Overflow */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
 
+html,
+body,
+app-root {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+/* Responsive Scroll Spacing */
+@media (max-width: 960px) {
+    html {
+        scroll-padding-top: 132px;
+    }
+}
+
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 82px;
+    }
+}
+
+/* Accessibility Focus */
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-    outline: 3px solid var(--blue);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
 }
 
-.site-header a:focus-visible,
 .home-cta a:focus-visible,
-.ants-hero a:focus-visible,
-.ant-quote a:focus-visible {
-    outline-color: #8db8ff;
+.ant-quote > div a:focus-visible,
+.site-footer a:focus-visible {
+    outline-color: var(--focus-on-dark);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -78,4 +246,36 @@ summary:focus-visible {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
     }
+}
+
+/* Remove unwanted underlines from all links */
+a,
+a:link,
+a:visited,
+a:hover,
+a:active,
+a:focus {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+}
+
+/* Keep buttons and CTA links clean */
+button,
+button *,
+a.btn,
+a.btn *,
+.home-cta a,
+.home-cta a *,
+.site-header a,
+.site-header a *,
+header a {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+}
+
+/* Preserve intentional focus indicators */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
 }
