@@ -3,7 +3,7 @@
 .service-detail { color: var(--ink); background: var(--porcelain); }
 .service-detail h1,.service-detail h2,.service-detail h3,.service-missing h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.005em; text-wrap: balance; }
 .service-hero { position: relative; display: flex; align-items: center; min-height: 500px; padding: 64px max(calc((100% - 1120px)/2), 6%); overflow: hidden; background: var(--grad-dawn); }
-.service-hero-copy { max-width: 720px; }
+.service-hero-copy { max-width: 720px; animation: service-arrive .55s ease-out both; }
 .crumb,.slash { color: var(--muted); font-size: 14px; }
 .slash { margin: 0 8px; }
 .eyebrow { color: var(--link); font: 400 12px/1.4 var(--font-display); letter-spacing: .17em; }
@@ -12,7 +12,8 @@
 .service-hero-copy>p { max-width: 38em; color: var(--muted); font-size: 18px; line-height: 1.7; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .primary,.call { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 14px 24px; font-size: 15px; font-weight: 500; }
-.primary { color: var(--on-dark); background: var(--grad-ink); }
+.primary { color: var(--on-dark); background: var(--grad-ink); transition: transform .22s ease, box-shadow .22s ease; }
+.primary:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -16px rgba(5,24,43,.7); }
 .call { border: 1px solid var(--hairline); background: rgba(58,90,113,.92); }
 .service-hero-note { position: absolute; right: max(calc((100% - 1120px)/2), 6%); bottom: 34px; display: flex; gap: 16px; align-items: center; max-width: 310px; padding: 16px 20px; border: 1px solid rgba(157,194,216,.38); border-radius: 18px; background: rgba(49,78,99,.92); box-shadow: var(--shadow-card); }
 .service-hero-note>span { color: var(--link); font: 400 28px/1 var(--font-display); }
@@ -44,7 +45,7 @@
 .quote-copy h2 { margin: 16px 0; color: var(--on-dark); font-size: clamp(38px, 4vw, 54px); line-height: 1.08; }
 .quote-copy>p { max-width: 26em; color: var(--on-dark-muted); font-size: 17px; line-height: 1.7; }
 .quote-copy>a { display: inline-block; margin-top: 12px; color: var(--on-dark); font-size: 24px; }
-.quote-form { padding: 34px; border-radius: 24px; background: var(--porcelain); color: var(--ink); box-shadow: 0 36px 70px -42px rgba(0,0,0,.55); }
+.quote-form { padding: 34px; border-radius: 24px; background: var(--white); color: var(--ink); box-shadow: 0 36px 70px -42px rgba(0,0,0,.55); }
 .form-heading { display: flex; gap: 14px; align-items: center; margin-bottom: 24px; }
 .form-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--powder-100); color: var(--ink); font: 600 14px/1 var(--font-body); }
 .form-heading h3 { margin: 0 0 3px; font-size: 23px; }
@@ -52,7 +53,7 @@
 .form-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
 .form-fields label { color: var(--ink-soft); font-size: 14px; font-weight: 500; }
 .form-fields label small { color: var(--muted); font-weight: 400; }
-.form-fields input,.form-fields textarea { display: block; width: 100%; min-width: 0; margin-top: 7px; padding: 12px 14px; border: 1px solid var(--field-line); border-radius: 12px; background: var(--white); color: var(--ink); font: 400 15px/1.4 var(--font-body); }
+.form-fields input,.form-fields textarea { display: block; width: 100%; min-width: 0; margin-top: 7px; padding: 12px 14px; border: 1px solid var(--field-line); border-radius: 12px; background: #f5f9fc; color: #183752; font: 400 15px/1.4 var(--font-body); }
 .form-fields input:focus,.form-fields textarea:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
 .form-fields textarea { resize: vertical; }
 .form-fields .full { grid-column: 1/-1; }
@@ -68,6 +69,7 @@
 .service-missing h1 { margin: 14px 0; font-size: clamp(38px,5vw,58px); }
 .service-missing>p { margin-bottom: 28px; color: var(--muted); }
 .service-missing .call { margin-left: 10px; }
+@keyframes service-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 860px) {
   .service-hero { min-height: 430px; }

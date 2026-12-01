@@ -60,10 +60,13 @@ h1 {
   letter-spacing: .03em;
   white-space: nowrap;
   box-shadow: 0 16px 30px -18px rgba(30, 38, 56, .8);
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+  animation: cta-breathe 3.2s ease-in-out 1s 2;
 }
 
 .home-quote:hover {
   background: var(--grad-ink-hover);
+  transform: translateY(-3px);
 }
 
 .home-quote b,
@@ -110,6 +113,7 @@ h1 {
 .hero-copy {
   min-width: 0;
   max-width: 580px;
+  animation: section-enter .6s ease-out both;
 }
 
 .hero-subtitle {
@@ -160,9 +164,9 @@ h1 {
   max-width: 480px;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 14px solid var(--white);
+  border: 8px solid var(--white);
   border-radius: 260px 260px 26px 26px;
-  background: #192d3e url('/assets/home-interior.jpg') 44% 50%/cover no-repeat;
+  background: #254968;
   box-shadow: 0 60px 90px -60px rgba(30, 38, 56, .6);
 }
 
@@ -171,7 +175,8 @@ h1 {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(39, 103, 145, .34) 0%, rgba(12, 47, 76, .55) 100%);
+  background: linear-gradient(180deg, rgba(39, 103, 145, .14) 0%, rgba(12, 47, 76, .28) 100%), url('/assets/home-interior.jpg') 44% 50%/cover no-repeat;
+  filter: contrast(1.08) saturate(1.08);
 }
 
 .hero-photo::after {
@@ -323,13 +328,24 @@ h1 {
   border: 1px solid var(--hairline);
   border-radius: 22px;
   box-shadow: var(--shadow-card);
-  transition: box-shadow .2s ease, border-color .2s ease;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+  animation: card-enter .5s ease-out both;
 }
+
+.service-card:nth-child(2) { animation-delay: .06s; }
+.service-card:nth-child(3) { animation-delay: .12s; }
+.service-card:nth-child(4) { animation-delay: .18s; }
+.service-card:nth-child(5) { animation-delay: .24s; }
+.service-card:nth-child(6) { animation-delay: .3s; }
 
 .service-card:hover {
   border-color: var(--brass-300);
   box-shadow: var(--shadow-card-hover);
+  transform: translateY(-5px);
 }
+
+.service-card:hover .service-icon { transform: scale(1.08) rotate(-5deg); }
+.service-icon { transition: transform .24s ease; }
 
 .service-card:focus-visible {
   outline: 2px solid var(--focus);
@@ -416,6 +432,10 @@ h1 {
   color: var(--ink);
 }
 
+@keyframes section-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes card-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cta-breathe { 0%,100% { box-shadow: 0 16px 30px -18px rgba(30,38,56,.8); } 50% { box-shadow: 0 0 0 7px rgba(95,142,174,.16), 0 18px 34px -14px rgba(30,38,56,.8); } }
+
 /* ---------- Steps ---------- */
 
 .steps {
@@ -486,16 +506,18 @@ h1 {
   padding: 18px;
   border: 1px solid rgba(157, 194, 216, .34);
   border-radius: 34px;
-  background: linear-gradient(150deg, var(--blush-100), var(--lilac-100) 60%, var(--powder-100));
+  background: var(--white);
   box-shadow: 0 50px 80px -56px rgba(4, 16, 27, .7);
 }
 
 .advice-image::before {
   content: '';
   position: absolute;
-  inset: 18px;
+  inset: 12px;
+  border: 4px solid rgba(174, 208, 231, .6);
   border-radius: 22px;
-  background: linear-gradient(180deg, rgba(38, 101, 143, .42) 0%, rgba(11, 43, 70, .62) 100%), url('/assets/home-living.jpg') 62% center/cover;
+  background: linear-gradient(180deg, rgba(38, 101, 143, .24) 0%, rgba(11, 43, 70, .40) 100%), url('/assets/home-living.jpg') 62% center/cover;
+  filter: contrast(1.08) saturate(1.08);
 }
 
 .advice-image::after {

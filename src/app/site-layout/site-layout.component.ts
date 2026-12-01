@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
 
-@Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
+@Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
 export class SiteLayoutComponent {
   constructor(private router: Router) {}
   get quotePath(): string {
