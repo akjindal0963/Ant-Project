@@ -1,0 +1,44 @@
+<main class="service-detail" *ngIf="service as page; else missingService" id="top">
+  <section class="service-hero">
+    <div class="service-hero-copy">
+      <a class="crumb" routerLink="/">Home</a><span class="slash">/</span><a class="crumb" routerLink="/services">Services</a><span class="slash">/</span><span>{{ page.title }}</span>
+      <div class="eyebrow">{{ page.group }} · MELBOURNE</div>
+      <h1>{{ page.title }}</h1>
+      <p>{{ page.intro }}</p>
+      <div class="hero-actions"><a class="primary" href="#service-quote">Request a free quote</a><a class="call" href="tel:+61406161308">Call 0406 161 308</a></div>
+    </div>
+    <div class="service-hero-note"><span>01</span><div><b>A clear plan, from the start.</b><small>We explain the work, preparation and price before treatment.</small></div></div>
+  </section>
+
+  <div class="service-proof"><span>Inspection</span><i></i><span>Clear recommendation</span><i></i><span>Practical aftercare</span></div>
+
+  <section class="service-content">
+    <div class="content-heading"><div class="eyebrow">{{ page.group }} · A1 TERMITE & PEST CONTROL</div><h2>{{ page.summary }}</h2></div>
+    <div class="content-sections">
+      <article *ngFor="let section of page.sections; let index = index">
+        <span class="section-number">0{{ index + 1 }}</span><div><h3>{{ section.heading }}</h3><p>{{ section.body }}</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="service-faq">
+    <div class="faq-intro"><div class="eyebrow">QUICK ANSWERS</div><h2>Good to know.</h2><p>Questions about your property or the service? Call us and we can talk through the next step.</p><a href="tel:+61406161308">0406 161 308</a></div>
+    <div class="faq-list"><details *ngFor="let faq of page.faqs; let index = index" [open]="index === 0"><summary>{{ faq.question }}<span aria-hidden="true">+</span></summary><p>{{ faq.answer }}</p></details></div>
+  </section>
+
+  <section class="service-quote" id="service-quote">
+    <div class="quote-copy"><div class="eyebrow">YOUR NEXT STEP</div><h2>Tell us what<br>you are seeing.</h2><p>Share a few details about your property and pest concern. We can discuss the right service and appointment options.</p><a href="tel:+61406161308">0406 161 308</a></div>
+    <form class="quote-form" (ngSubmit)="submitQuote()">
+      <div class="form-heading"><span class="form-icon" aria-hidden="true">A1</span><div><h3>Request a free quote</h3><p>{{ page.title }}</p></div></div>
+      <div class="form-fields"><label>Your name<input name="name" [(ngModel)]="form.name" required autocomplete="name" placeholder="Alex Smith"></label><label>Phone number<input name="phone" [(ngModel)]="form.phone" required type="tel" autocomplete="tel" placeholder="0400 123 456"></label><label class="full">Email address <small>(optional)</small><input name="email" [(ngModel)]="form.email" type="email" autocomplete="email" placeholder="you@example.com"></label><label class="full">How can we help?<textarea name="message" [(ngModel)]="form.message" rows="3"></textarea></label></div>
+      <button type="submit">{{ submitted ? 'Enquiry form preview' : 'Request my free quote' }} <span aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></span></button>
+      <p class="form-note" role="status">{{ submitted ? 'This preview form does not send enquiries yet. Please call 0406 161 308 to arrange a service.' : 'This website preview does not send or store enquiry details yet.' }}</p>
+    </form>
+  </section>
+
+  <section class="related-services"><div><div class="eyebrow">EXPLORE MORE</div><h2>Other A1 services</h2></div><a routerLink="/services">View all services <span aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></span></a></section>
+</main>
+
+<ng-template #missingService>
+  <main class="service-missing"><div class="eyebrow">SERVICE NOT FOUND</div><h1>We couldn't find that page.</h1><p>The service may have moved. Explore all services or call our team for help.</p><a class="primary" routerLink="/services">View all services</a><a class="call" href="tel:+61406161308">Call 0406 161 308</a></main>
+</ng-template>

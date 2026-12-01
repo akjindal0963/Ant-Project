@@ -139,8 +139,7 @@
             name="email" [(ngModel)]="form.email" type="email" placeholder="you@example.com"></label><label
           class="full">Where are you seeing ants?<textarea name="message" [(ngModel)]="form.message" rows="2"
             placeholder="Kitchen, garden, or somewhere else?"></textarea></label></div><button type="submit">{{
-        submitted ? 'Thanks — we’ll be in touch' : 'Request my free quote' }} <span aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></span></button><small
-        class="privacy" [hidden]="submitted">Your details are only used to respond to your enquiry.</small>
+        submitted ? 'Quote form preview' : 'Request my free quote' }} <span aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></span></button><small class="privacy" role="status">{{ submitted ? 'This preview form does not send or store details. Please call 0406 161 308 to arrange service.' : 'This website preview does not send or store enquiry details yet.' }}</small>
     </form>
   </section>
 </main>

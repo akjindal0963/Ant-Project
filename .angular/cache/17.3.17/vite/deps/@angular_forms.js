@@ -1,6 +1,6 @@
 import {
   getDOM
-} from "./chunk-GQQTKIZ4.js";
+} from "./chunk-MXEGRG7K.js";
 import {
   ChangeDetectorRef,
   Directive,

@@ -169,7 +169,7 @@
   flex-wrap: wrap;
   max-width: 420px;
   padding-top: 22px;
-  border-top: 1px solid rgba(176, 139, 87, .35);
+  border-top: 1px solid rgba(64, 90, 115, .3);
 }
 
 .starting span {
@@ -201,7 +201,7 @@
     radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, 0) 52%),
     linear-gradient(165deg, var(--powder-100) 0%, var(--lilac-100) 45%, var(--blush-100) 100%);
   box-shadow: 0 60px 90px -60px rgba(30, 38, 56, .6), inset 0 0 0 1px rgba(255, 255, 255, .8);
-  outline: 1px solid rgba(176, 139, 87, .5);
+  outline: 1px solid rgba(64, 90, 115, .42);
   outline-offset: 14px;
 }
 
@@ -219,7 +219,7 @@
   left: 50%;
   top: 42%;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(176, 139, 87, .55);
+  border: 1px solid rgba(64, 90, 115, .48);
   border-radius: 50%;
   box-shadow: 0 0 0 34px rgba(255, 255, 255, .24), 0 0 0 68px rgba(255, 255, 255, .14);
 }
@@ -643,11 +643,11 @@
 }
 
 .species-art.brown {
-  background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .85), transparent 48%), linear-gradient(140deg, var(--blush-50), var(--blush-200) 60%, #e8d6bd);
+  background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .85), transparent 48%), linear-gradient(140deg, var(--blush-50), var(--blush-200) 60%, #cbd6e0);
 }
 
 .species-art.argentine {
-  background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .85), transparent 48%), linear-gradient(140deg, var(--sage-50), var(--sage-200) 60%, #d3dccb);
+  background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .85), transparent 48%), linear-gradient(140deg, var(--sage-50), var(--sage-200) 60%, #b9c8d6);
 }
 
 .species-card>div:last-child {
@@ -789,7 +789,7 @@
   display: inline-block;
   margin-top: 12px;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(220, 199, 162, .5);
+  border-bottom: 1px solid rgba(173, 189, 202, .52);
   font: 400 30px/1.2 var(--font-body);
   letter-spacing: .05em;
   color: var(--on-dark);
@@ -886,7 +886,7 @@
 
 .form-fields input::placeholder,
 .form-fields textarea::placeholder {
-  color: #7c8496;
+  color: #697b8c;
 }
 
 .form-fields input:focus,
