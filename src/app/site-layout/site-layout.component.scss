@@ -12,10 +12,10 @@
 
 .site-header {
   height: 80px;
-  background: rgba(240, 243, 246, .9);
+  background: rgba(10, 19, 29, .93);
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
   backdrop-filter: saturate(1.4) blur(14px);
-  border-bottom: 1px solid rgba(64, 90, 115, .2);
+  border-bottom: 1px solid rgba(120, 163, 191, .28);
   color: var(--ink);
   display: flex;
   align-items: center;
@@ -41,7 +41,7 @@
 .brand-mark span {
   margin-left: 1px;
   font: 400 .92em/1 var(--font-body);
-  background: linear-gradient(170deg, #8da1b4 0%, #617990 70%, #405a73 100%);
+  background: linear-gradient(170deg, #c2d9e7 0%, #7ea5be 70%, #4e7895 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -144,11 +144,11 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(173, 189, 202, .62), transparent);
+  background: linear-gradient(90deg, transparent, rgba(135, 175, 201, .62), transparent);
 }
 
 .site-footer .brand-mark span {
-  background: linear-gradient(170deg, #d5e0e8 0%, #9aafc0 100%);
+  background: linear-gradient(170deg, #dbe9f1 0%, #87acc4 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }

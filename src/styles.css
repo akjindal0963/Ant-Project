@@ -1,114 +1,114 @@
 
 :root {
     /* Charcoal blue palette */
-    --porcelain: #f0f3f6;
-    --white: #ffffff;
-    --ink: #1d2b39;
-    --ink-soft: #34485c;
-    --muted: #596b7c;
-    --link: #405a73;
-    --hairline: #d2dce5;
-    --field-line: #b9c7d3;
+    --porcelain: #304e67;
+    --white: #3b5d77;
+    --ink: #eef4f8;
+    --ink-soft: #d8e2e9;
+    --muted: #c0cdd7;
+    --link: #cbe2ef;
+    --hairline: #68869d;
+    --field-line: #7d98ac;
 
     /* Pale blue-gray */
-    --blush-50: #e9eef3;
-    --blush-100: #dce4eb;
-    --blush-200: #cbd6e0;
+    --blush-50: #385269;
+    --blush-100: #48667d;
+    --blush-200: #5b7e96;
 
     /* Muted steel blue */
-    --powder-50: #e4eaf0;
-    --powder-100: #d3dde6;
-    --powder-200: #bdcbd8;
+    --powder-50: #364f66;
+    --powder-100: #46667f;
+    --powder-200: #5a819a;
 
     /* Cool charcoal blue */
-    --lilac-50: #e6ebf0;
-    --lilac-100: #d7e0e8;
-    --lilac-200: #c2ced9;
+    --lilac-50: #385269;
+    --lilac-100: #48677f;
+    --lilac-200: #5b8098;
 
     /* Slate blue */
-    --sage-50: #e3e9ef;
-    --sage-100: #d1dbe5;
-    --sage-200: #b9c8d6;
+    --sage-50: #344f65;
+    --sage-100: #45677f;
+    --sage-200: #598199;
 
     /* Blue-gray accents */
-    --brass-300: #aebdca;
-    --brass-500: #71879d;
-    --brass-700: #4c6379;
+    --brass-300: #89a9c0;
+    --brass-500: #668aa5;
+    --brass-700: #a9c6da;
 
     /* Charcoal blue */
-    --midnight: #263b50;
-    --midnight-deep: #172838;
-    --on-dark: #f7f9fb;
-    --on-dark-muted: #c0cbd5;
+    --midnight: #244359;
+    --midnight-deep: #153044;
+    --on-dark: #f4f8fb;
+    --on-dark-muted: #b4c4d0;
 
     /* Gradients */
     --grad-dawn: linear-gradient(
         118deg,
-        #e0e7ee 0%,
-        #e8edf2 38%,
-        #dce5ed 70%,
-        #d4dee8 100%
+        #3b5d78 0%,
+        #496b85 38%,
+        #385b75 70%,
+        #304f68 100%
     );
 
     --grad-light-beam: linear-gradient(
         112deg,
         transparent 34%,
-        rgba(255, 255, 255, 0.50) 47%,
+        rgba(184, 207, 223, 0.08) 47%,
         transparent 60%
     );
 
     --grad-blush-wash: linear-gradient(
         180deg,
-        #e3eaf0 0%,
-        #e8edf2 55%,
-        #dce5ed 100%
+        #395a74 0%,
+        #486a84 55%,
+        #365873 100%
     );
 
     --grad-mist: linear-gradient(
         160deg,
-        #d8e2eb 0%,
-        #e3e9ef 50%,
-        #d6e0e9 100%
+        #385a74 0%,
+        #486a84 50%,
+        #355873 100%
     );
 
     /* Navy Buttons */
     --grad-ink: linear-gradient(
         135deg,
-        #405a73 0%,
-        #1d2d3e 100%
+        #5f8eae 0%,
+        #345d78 100%
     );
 
     --grad-ink-hover: linear-gradient(
         135deg,
-        #526d87 0%,
-        #263b50 100%
+        #78a4bf 0%,
+        #456f8a 100%
     );
 
     /* Gold Accents */
     --grad-brass: linear-gradient(
         90deg,
-        #bdcbd7 0%,
-        #8397aa 55%,
-        #60778d 100%
+        #b0ccdd 0%,
+        #789ab5 55%,
+        #527895 100%
     );
 
     /* Dark Sections */
     --grad-night:
         radial-gradient(
             ellipse 55% 75% at 95% 0%,
-            rgba(194, 207, 220, 0.16) 0%,
+            rgba(109, 153, 184, 0.20) 0%,
             transparent 65%
         ),
         radial-gradient(
             ellipse 50% 70% at 0% 100%,
-            rgba(162, 182, 200, 0.12) 0%,
+            rgba(69, 110, 142, 0.17) 0%,
             transparent 65%
         ),
         linear-gradient(
             150deg,
-            #314a62 0%,
-            #20364a 55%,
-            #172838 100%
+            #355d79 0%,
+            #284b64 55%,
+            #1d3b51 100%
         );
 
     /* Typography */
@@ -116,12 +116,12 @@
     --font-body: 'Jost', 'Avenir Next', 'Segoe UI', Arial, sans-serif;
 
     /* Shadows */
-    --shadow-card: 0 24px 48px -36px rgba(29, 43, 57, 0.40);
-    --shadow-card-hover: 0 32px 60px -34px rgba(29, 43, 57, 0.50);
+    --shadow-card: 0 24px 48px -36px rgba(4, 16, 27, 0.52);
+    --shadow-card-hover: 0 32px 60px -34px rgba(4, 16, 27, 0.66);
 
     /* Focus */
-    --focus: #405a73;
-    --focus-on-dark: #c4d1dc;
+    --focus: #a7cee6;
+    --focus-on-dark: #d0e5f2;
 
     font-family: var(--font-body);
     color: var(--ink);

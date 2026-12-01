@@ -53,7 +53,7 @@
   padding: 52px max(calc((100% - 1200px)/2), 5%) 72px;
   background:
     var(--grad-light-beam),
-    radial-gradient(ellipse 45% 60% at 75% 40%, rgba(255, 255, 255, .8) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 60% at 75% 40%, rgba(134, 178, 206, .14) 0%, transparent 70%),
     var(--grad-dawn);
   overflow: hidden;
 }
@@ -152,14 +152,14 @@
 
 .call {
   padding: 14px 24px;
-  border: 1px solid rgba(30, 38, 56, .24);
-  background: rgba(255, 255, 255, .55);
+  border: 1px solid rgba(162, 195, 216, .34);
+  background: rgba(58, 90, 113, .92);
   color: var(--ink);
 }
 
 .call:hover {
   border-color: var(--ink);
-  background: rgba(255, 255, 255, .85);
+  background: rgba(71, 106, 132, .97);
 }
 
 .starting {
@@ -329,10 +329,10 @@
   gap: 14px;
   max-width: 84%;
   padding: 14px 22px 14px 16px;
-  background: rgba(255, 255, 255, .82);
+  background: rgba(49, 78, 99, .92);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, .95);
+  border: 1px solid rgba(157, 194, 216, .38);
   border-radius: 18px;
   box-shadow: 0 24px 40px -26px rgba(30, 38, 56, .5);
 }
@@ -643,11 +643,11 @@
 }
 
 .species-art.brown {
-  background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .85), transparent 48%), linear-gradient(140deg, var(--blush-50), var(--blush-200) 60%, #cbd6e0);
+  background: radial-gradient(circle at 70% 30%, rgba(183, 211, 228, .12), transparent 48%), linear-gradient(140deg, var(--blush-50), var(--blush-200) 60%, #315168);
 }
 
 .species-art.argentine {
-  background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .85), transparent 48%), linear-gradient(140deg, var(--sage-50), var(--sage-200) 60%, #b9c8d6);
+  background: radial-gradient(circle at 70% 30%, rgba(183, 211, 228, .12), transparent 48%), linear-gradient(140deg, var(--sage-50), var(--sage-200) 60%, #2f5069);
 }
 
 .species-card>div:last-child {
@@ -704,8 +704,8 @@
 }
 
 .questions details {
-  background: rgba(255, 255, 255, .82);
-  border: 1px solid rgba(255, 255, 255, .95);
+  background: rgba(62, 94, 117, .94);
+  border: 1px solid rgba(157, 194, 216, .32);
   border-radius: 18px;
   padding: 0 24px;
   margin-bottom: 12px;
@@ -886,7 +886,7 @@
 
 .form-fields input::placeholder,
 .form-fields textarea::placeholder {
-  color: #697b8c;
+  color: #9eb3c3;
 }
 
 .form-fields input:focus,
