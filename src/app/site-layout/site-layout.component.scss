@@ -5,7 +5,7 @@
 .site-shell {
   color: var(--ink);
   font-family: var(--font-body);
-  background: var(--porcelain);
+  background: var(--grad-base-mix);
 }
 
 /* Header: translucent porcelain bar with a brass hairline. */
@@ -104,7 +104,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--grad-ink);
+  background: var(--grad-action);
   color: var(--on-dark);
   padding: 12px 20px;
   border-radius: 999px;
@@ -121,7 +121,7 @@
 }
 
 .header-quote:hover {
-  background: var(--grad-ink-hover);
+  background: var(--grad-action-hover);
 }
 
 /* Footer: midnight base, brass hairline, generous spacing. */

@@ -4,7 +4,7 @@
 
 .ants-page {
   color: var(--ink);
-  background: var(--porcelain);
+  background: var(--grad-base-mix);
 }
 
 .ants-page h1,
@@ -135,14 +135,14 @@
 .primary {
   gap: 10px;
   padding: 15px 26px;
-  background: var(--grad-ink);
+  background: var(--grad-action);
   color: var(--on-dark);
   box-shadow: 0 16px 30px -18px rgba(30, 38, 56, .8);
 }
 
 .primary:hover,
 .ant-quote form button:hover {
-  background: var(--grad-ink-hover);
+  background: var(--grad-action-hover);
 }
 
 .primary span {
@@ -198,10 +198,10 @@
   overflow: hidden;
   border-radius: 260px 260px 26px 26px;
   background:
-    radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, 0) 52%),
-    linear-gradient(165deg, var(--powder-100) 0%, var(--lilac-100) 45%, var(--blush-100) 100%);
-  box-shadow: 0 60px 90px -60px rgba(30, 38, 56, .6), inset 0 0 0 1px rgba(255, 255, 255, .8);
-  outline: 1px solid rgba(64, 90, 115, .42);
+    radial-gradient(circle at 50% 38%, rgba(231, 111, 70, .22) 0%, rgba(231, 111, 70, 0) 52%),
+    linear-gradient(165deg, #3c759b 0%, #315f83 45%, #244967 100%);
+  box-shadow: 0 60px 90px -60px rgba(13, 35, 53, .56), inset 0 0 0 1px rgba(190, 221, 240, .48);
+  outline: 1px solid rgba(226, 117, 74, .45);
   outline-offset: 14px;
 }
 
@@ -219,9 +219,9 @@
   left: 50%;
   top: 42%;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(64, 90, 115, .48);
+  border: 1px solid rgba(241, 211, 163, .46);
   border-radius: 50%;
-  box-shadow: 0 0 0 34px rgba(255, 255, 255, .24), 0 0 0 68px rgba(255, 255, 255, .14);
+  box-shadow: 0 0 0 34px rgba(226, 117, 74, .12), 0 0 0 68px rgba(190, 221, 240, .12);
 }
 
 .trail-line {
@@ -230,7 +230,7 @@
   top: 50%;
   width: 92%;
   height: 62px;
-  border-top: 2px dashed rgba(30, 38, 56, .26);
+  border-top: 2px dashed rgba(241, 211, 163, .58);
   border-radius: 50%;
   transform: rotate(-17deg);
 }
@@ -251,49 +251,49 @@
 .ant i {
   content: '';
   position: absolute;
-  background: #2e5577;
+  background: var(--brass-300);
 }
 
 .ant:before {
-  width: 24px;
-  height: 24px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
-  left: 0;
-  top: 4px;
-}
-
-.ant:after {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  left: 34px;
+  left: 2px;
   top: 7px;
 }
 
+.ant:after {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  left: 19px;
+  top: 9px;
+}
+
 .ant i {
-  width: 32px;
-  height: 24px;
-  left: 58px;
-  top: 4px;
+  width: 27px;
+  height: 21px;
+  left: 30px;
+  top: 5px;
   border-radius: 50%;
 }
 
 .ant i:before {
-  width: 3px;
-  height: 22px;
-  left: -10px;
-  top: 0;
-  transform: rotate(20deg);
-  box-shadow: 9px -10px 0 -1px #2e5577, 11px 21px 0 -1px #2e5577;
+  width: 2px;
+  height: 19px;
+  left: 3px;
+  top: 10px;
+  transform: rotate(38deg);
+  box-shadow: 9px -5px 0 -0.2px var(--brass-300), 12px 13px 0 -0.2px var(--brass-300);
 }
 
 .ant i:after {
-  width: 16px;
+  width: 12px;
   height: 2px;
-  left: 0;
-  top: -3px;
-  transform: rotate(-31deg);
-  box-shadow: 10px 32px #2e5577;
+  left: -8px;
+  top: 2px;
+  transform: rotate(-42deg);
+  box-shadow: 8px -6px 0 -0.2px var(--brass-300);
 }
 
 .ant-a {
@@ -590,14 +590,14 @@
   height: 190px;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .85), transparent 48%), linear-gradient(140deg, var(--powder-50), var(--powder-200) 60%, var(--lilac-200));
+  background: radial-gradient(circle at 76% 24%, rgba(231, 111, 70, .24), transparent 46%), linear-gradient(140deg, var(--powder-50), var(--powder-200) 60%, var(--lilac-200));
 }
 
 .species-art:before {
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(145deg, transparent 0 27px, rgba(255, 255, 255, .35) 28px 29px);
+  background: repeating-linear-gradient(145deg, transparent 0 27px, rgba(255, 255, 255, .14) 28px 29px);
 }
 
 .species-art>span {
@@ -626,28 +626,28 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #2e5577;
+  background: var(--brass-300);
   left: 0;
   top: 5px;
-  box-shadow: 31px 2px 0 -3px #2e5577, 62px 0 0 1px #2e5577;
+  box-shadow: 31px 2px 0 -3px var(--brass-300), 62px 0 0 1px var(--brass-300);
 }
 
 .species-art .ant-icon:after {
   width: 44px;
   height: 2px;
-  background: #2e5577;
+  background: var(--brass-300);
   left: 21px;
   top: 14px;
   transform: rotate(-8deg);
-  box-shadow: 4px -11px 0 -0.5px #2e5577, 7px 11px 0 -0.5px #2e5577;
+  box-shadow: 4px -11px 0 -0.5px var(--brass-300), 7px 11px 0 -0.5px var(--brass-300);
 }
 
 .species-art.brown {
-  background: radial-gradient(circle at 70% 30%, rgba(183, 211, 228, .12), transparent 48%), linear-gradient(140deg, var(--blush-50), var(--blush-200) 60%, #315168);
+  background: radial-gradient(circle at 76% 24%, rgba(231, 111, 70, .18), transparent 46%), linear-gradient(140deg, var(--blush-50), var(--blush-200) 60%, #315168);
 }
 
 .species-art.argentine {
-  background: radial-gradient(circle at 70% 30%, rgba(183, 211, 228, .12), transparent 48%), linear-gradient(140deg, var(--sage-50), var(--sage-200) 60%, #2f5069);
+  background: radial-gradient(circle at 76% 24%, rgba(231, 111, 70, .18), transparent 46%), linear-gradient(140deg, var(--sage-50), var(--sage-200) 60%, #2f5069);
 }
 
 .species-card>div:last-child {
@@ -911,7 +911,7 @@
   min-height: 54px;
   border: 0;
   border-radius: 999px;
-  background: var(--grad-ink);
+  background: var(--grad-action);
   color: var(--on-dark);
   padding: 16px 52px 16px 20px;
   margin-top: 22px;
@@ -1166,24 +1166,48 @@
   }
 
   .proof {
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
     gap: 10px;
     padding: 22px clamp(18px,6vw,26px);
   }
 
   .proof>div {
-    display: flex;
+    position: relative;
+    display: block;
+    padding: 13px 16px 14px 40px;
+    border: 1px solid rgba(157, 194, 216, .42);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #dcebf4, #c8deeb);
+    box-shadow: 0 10px 22px -17px rgba(10, 31, 48, .62);
+  }
+
+  .proof>div::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 20px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brass-500);
+    box-shadow: 0 0 0 4px rgba(231, 111, 70, .13);
   }
 
   .proof b {
     font-size: 17px;
+    line-height: 1.35;
+    display: block;
+    color: #17364d;
   }
 
   .proof span {
-    display: inline;
-    margin-top: 0;
+    display: block;
+    margin-top: 3px;
     font-size: 14.5px;
+    line-height: 1.45;
+    color: #48677d;
   }
 
   .visual-note {

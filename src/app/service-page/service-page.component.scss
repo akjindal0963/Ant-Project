@@ -1,6 +1,6 @@
 :host { display: block; }
 
-.service-detail { color: var(--ink); background: var(--porcelain); }
+.service-detail { color: var(--ink); background: var(--grad-base-mix); }
 .service-detail h1,.service-detail h2,.service-detail h3,.service-missing h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.005em; text-wrap: balance; }
 .service-hero { position: relative; display: flex; align-items: center; min-height: 500px; padding: 64px max(calc((100% - 1120px)/2), 6%); overflow: hidden; background: var(--grad-dawn); }
 .service-hero-copy { max-width: 720px; animation: service-arrive .55s ease-out both; }
@@ -12,7 +12,7 @@
 .service-hero-copy>p { max-width: 38em; color: var(--muted); font-size: 18px; line-height: 1.7; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .primary,.call { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 14px 24px; font-size: 15px; font-weight: 500; }
-.primary { color: var(--on-dark); background: var(--grad-ink); transition: transform .22s ease, box-shadow .22s ease; }
+.primary { color: var(--on-dark); background: var(--grad-action); transition: transform .22s ease, box-shadow .22s ease; }
 .primary:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -16px rgba(5,24,43,.7); }
 .call { border: 1px solid var(--hairline); background: rgba(58,90,113,.92); }
 .service-hero-note { position: absolute; right: max(calc((100% - 1120px)/2), 6%); bottom: 34px; display: flex; gap: 16px; align-items: center; max-width: 310px; padding: 16px 20px; border: 1px solid rgba(157,194,216,.38); border-radius: 18px; background: rgba(49,78,99,.92); box-shadow: var(--shadow-card); }
@@ -57,7 +57,7 @@
 .form-fields input:focus,.form-fields textarea:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
 .form-fields textarea { resize: vertical; }
 .form-fields .full { grid-column: 1/-1; }
-.quote-form button { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 20px; padding: 15px 20px; border: 0; border-radius: 999px; background: var(--grad-ink); color: var(--on-dark); font: 500 15px/1.3 var(--font-body); }
+.quote-form button { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 20px; padding: 15px 20px; border: 0; border-radius: 999px; background: var(--grad-action); color: var(--on-dark); font: 500 15px/1.3 var(--font-body); }
 .quote-form button span { display: inline-flex; color: var(--on-dark-muted); }
 .form-note { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
 .related-services { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 34px max(calc((100% - 1100px)/2), 6%); }

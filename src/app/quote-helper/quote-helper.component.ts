@@ -42,6 +42,14 @@ export class QuoteHelperComponent implements AfterViewInit {
     this.router.navigate([this.quotePath], { fragment: this.quoteFragment });
   }
 
+  collapseHelper(): void {
+    this.expanded = false;
+    if (!this.userMoved) {
+      this.left = null;
+      this.top = null;
+    }
+  }
+
   startDrag(event: PointerEvent): void {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     const target = event.target as HTMLElement;
