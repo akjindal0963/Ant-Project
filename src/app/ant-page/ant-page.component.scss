@@ -3,7 +3,7 @@
 }
 
 .ants-page {
-  color: var(--ink);
+  color: var(--ink-on-light);
   background: var(--grad-base-mix);
 }
 
@@ -20,7 +20,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -.005em;
-  color: var(--ink);
+  color: var(--ink-on-light);
   text-wrap: balance;
 }
 
@@ -53,10 +53,13 @@
   padding: 52px max(calc((100% - 1200px)/2), 5%) 72px;
   background:
     var(--grad-light-beam),
-    radial-gradient(ellipse 45% 60% at 75% 40%, rgba(134, 178, 206, .14) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 60% at 75% 40%, rgba(104, 153, 226, .16) 0%, transparent 70%),
     var(--grad-dawn);
   overflow: hidden;
+  color: var(--on-dark);
 }
+
+.ants-hero h1 { color: var(--on-dark); }
 
 .ants-copy {
   min-width: 0;
@@ -99,6 +102,7 @@
   font-size: clamp(50px, 5.2vw, 76px);
   line-height: 1.04;
   margin: 20px 0 22px;
+  color: var(--on-dark);
 }
 
 .ants-copy h1 em {
@@ -198,11 +202,12 @@
   overflow: hidden;
   border-radius: 260px 260px 26px 26px;
   background:
-    radial-gradient(circle at 50% 38%, rgba(231, 111, 70, .22) 0%, rgba(231, 111, 70, 0) 52%),
-    linear-gradient(165deg, #3c759b 0%, #315f83 45%, #244967 100%);
+    radial-gradient(circle at 50% 38%, rgba(86, 132, 184, .2) 0%, rgba(86, 132, 184, 0) 52%),
+    linear-gradient(165deg, #30475c 0%, #26394b 45%, #1d2e40 100%);
   box-shadow: 0 60px 90px -60px rgba(13, 35, 53, .56), inset 0 0 0 1px rgba(190, 221, 240, .48);
-  outline: 1px solid rgba(226, 117, 74, .45);
+  outline: 1px solid rgba(102, 155, 239, .46);
   outline-offset: 14px;
+  animation: ant-visual-arrive .8s .12s ease-out both;
 }
 
 .ant-visual:before {
@@ -219,9 +224,10 @@
   left: 50%;
   top: 42%;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(241, 211, 163, .46);
+  border: 1px solid rgba(160, 194, 241, .5);
   border-radius: 50%;
-  box-shadow: 0 0 0 34px rgba(226, 117, 74, .12), 0 0 0 68px rgba(190, 221, 240, .12);
+  box-shadow: 0 0 0 34px rgba(72, 126, 218, .15), 0 0 0 68px rgba(190, 221, 240, .12);
+  animation: ant-halo-breathe 6s ease-in-out infinite;
 }
 
 .trail-line {
@@ -230,7 +236,7 @@
   top: 50%;
   width: 92%;
   height: 62px;
-  border-top: 2px dashed rgba(241, 211, 163, .58);
+  border-top: 2px dashed rgba(160, 194, 241, .62);
   border-radius: 50%;
   transform: rotate(-17deg);
 }
@@ -374,8 +380,8 @@
   justify-content: center;
   gap: clamp(28px, 6vw, 88px);
   padding: 26px 5%;
-  background: var(--porcelain);
-  border-bottom: 1px solid var(--hairline);
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--line-on-light);
 }
 
 .proof>div {
@@ -386,12 +392,12 @@
 
 .proof b {
   font: 400 18px/1.3 var(--font-display);
-  color: var(--ink);
+  color: var(--ink-on-light);
 }
 
 .proof span {
   font-size: 15px;
-  color: var(--muted);
+  color: var(--muted-on-light);
 }
 
 /* ---------- Why ants come back ---------- */
@@ -407,7 +413,13 @@
   grid-template-columns: .85fr 1.15fr;
   gap: clamp(40px, 7vw, 96px);
   align-items: start;
+  color: var(--ink-on-light);
 }
+
+.why-ants h2,
+.why-ants .lead,
+.why-ants .clue-list b { color: var(--ink-on-light); }
+.why-ants .eyebrow { color: var(--brass-500); }
 
 .section-title h2,
 .species-heading h2,
@@ -421,13 +433,13 @@
 .why-copy>p {
   font-size: 17px;
   line-height: 1.75;
-  color: var(--muted);
+  color: var(--muted-on-light);
 }
 
 .why-copy .lead {
   text-wrap: balance;
   font: 400 clamp(24px, 2.2vw, 30px)/1.3 var(--font-display);
-  color: var(--ink);
+  color: var(--ink-on-light);
   margin-bottom: 16px;
 }
 
@@ -440,18 +452,18 @@
   gap: 20px;
   align-items: center;
   padding: 18px 0;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--line-on-light);
 }
 
 .clue-list>div:last-child {
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--line-on-light);
 }
 
 .clue-list>div>span {
   min-width: 28px;
   font: 500 15px/1 var(--font-body);
   letter-spacing: .08em;
-  color: var(--brass-700);
+  color: var(--brass-500);
 }
 
 .clue-list p {
@@ -466,12 +478,12 @@
 .clue-list b {
   font-size: 17px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--ink-on-light);
 }
 
 .clue-list small {
   font-size: 15px;
-  color: var(--muted);
+  color: var(--muted-on-light);
   margin-top: 3px;
 }
 
@@ -480,7 +492,11 @@
 .ant-process {
   padding: 104px max(calc((100% - 1100px)/2), 6%);
   background: var(--grad-blush-wash);
+  color: var(--on-dark);
 }
+
+.ant-process .section-title h2 { color: var(--on-dark); }
+.ant-process .section-title .eyebrow { color: var(--brass-300); }
 
 .ant-process .section-title {
   text-align: center;
@@ -506,11 +522,18 @@
 }
 
 .steps article {
-  background: var(--white);
-  border: 1px solid var(--hairline);
+  background: var(--surface-raised);
+  border: 1px solid #60768a;
   border-radius: 22px;
   padding: 30px;
   box-shadow: var(--shadow-card);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.steps article:hover {
+  transform: translateY(-4px);
+  border-color: rgba(141, 184, 255, .72);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .steps article>span {
@@ -530,12 +553,13 @@
   font-size: 26px;
   line-height: 1.2;
   margin: 22px 0 8px;
+  color: var(--ink-on-light);
 }
 
 .steps p {
   font-size: 16px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--muted-on-light);
   margin: 0;
 }
 
@@ -551,13 +575,16 @@
 
 .species-heading h2 {
   margin-bottom: 0;
+  color: var(--ink-on-light);
 }
+
+.species .eyebrow { color: var(--brass-500); }
 
 .species-heading>p {
   max-width: 26em;
   font-size: 17px;
   line-height: 1.7;
-  color: var(--muted);
+  color: var(--muted-on-light);
   margin: 0;
 }
 
@@ -568,15 +595,16 @@
 }
 
 .species-card {
-  border: 1px solid var(--hairline);
+  border: 1px solid #547895;
   border-radius: 24px;
   overflow: hidden;
-  background: var(--white);
+  background: var(--surface-raised);
   box-shadow: var(--shadow-card);
-  transition: box-shadow .2s ease, border-color .2s ease;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
 }
 
 .species-card:hover {
+  transform: translateY(-5px);
   border-color: var(--brass-300);
   box-shadow: var(--shadow-card-hover);
 }
@@ -590,7 +618,7 @@
   height: 190px;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 76% 24%, rgba(231, 111, 70, .24), transparent 46%), linear-gradient(140deg, var(--powder-50), var(--powder-200) 60%, var(--lilac-200));
+  background: radial-gradient(circle at 76% 24%, rgba(70, 125, 219, .24), transparent 46%), linear-gradient(140deg, var(--powder-50), var(--powder-200) 60%, var(--lilac-200));
 }
 
 .species-art:before {
@@ -643,11 +671,11 @@
 }
 
 .species-art.brown {
-  background: radial-gradient(circle at 76% 24%, rgba(231, 111, 70, .18), transparent 46%), linear-gradient(140deg, var(--blush-50), var(--blush-200) 60%, #315168);
+  background: radial-gradient(circle at 76% 24%, rgba(70, 125, 219, .2), transparent 46%), linear-gradient(140deg, var(--blush-50), var(--blush-200) 60%, #315168);
 }
 
 .species-art.argentine {
-  background: radial-gradient(circle at 76% 24%, rgba(231, 111, 70, .18), transparent 46%), linear-gradient(140deg, var(--sage-50), var(--sage-200) 60%, #2f5069);
+  background: radial-gradient(circle at 76% 24%, rgba(70, 125, 219, .2), transparent 46%), linear-gradient(140deg, var(--sage-50), var(--sage-200) 60%, #2f5069);
 }
 
 .species-card>div:last-child {
@@ -658,12 +686,13 @@
   font-size: 25px;
   line-height: 1.2;
   margin-bottom: 8px;
+  color: var(--on-dark);
 }
 
 .species-card p {
   font-size: 16px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--on-dark-muted);
   margin: 0;
 }
 
@@ -674,12 +703,16 @@
   grid-template-columns: .75fr 1.25fr;
   gap: clamp(40px, 7vw, 96px);
   background: var(--grad-mist);
+  color: var(--on-dark);
 }
+
+.ant-faq h2 { color: var(--on-dark); }
+.ant-faq .eyebrow { color: var(--brass-300); }
 
 .ant-faq>div:first-child>p {
   font-size: 17px;
   line-height: 1.7;
-  color: var(--muted);
+  color: var(--on-dark-muted);
 }
 
 .ant-faq>div:first-child>a {
@@ -710,6 +743,12 @@
   padding: 0 24px;
   margin-bottom: 12px;
   box-shadow: 0 20px 40px -34px rgba(30, 38, 56, .45);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.questions details:hover {
+  border-color: rgba(141, 184, 255, .62);
+  transform: translateY(-1px);
 }
 
 .questions summary {
@@ -801,11 +840,12 @@
 
 .ant-quote form {
   position: relative;
-  background: var(--porcelain);
-  color: var(--ink);
+  border: 1px solid #506578;
+  background: linear-gradient(145deg, #30475c, #26394b);
+  color: var(--on-dark);
   padding: 36px;
   border-radius: 26px;
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6);
+  box-shadow: 0 36px 72px -42px rgba(0, 0, 0, .58), 0 0 0 1px rgba(116, 165, 205, .22) inset;
 }
 
 .ant-quote form::before {
@@ -842,11 +882,12 @@
   font-size: 26px;
   line-height: 1.2;
   margin: 0 0 4px;
+  color: var(--on-dark);
 }
 
 .form-intro p {
   font-size: 15px;
-  color: var(--muted);
+  color: var(--on-dark-muted);
   margin: 0;
 }
 
@@ -864,7 +905,7 @@
 }
 
 .form-fields label small {
-  color: var(--muted);
+  color: var(--on-dark-muted);
   font-weight: 400;
 }
 
@@ -877,8 +918,8 @@
   border: 1px solid var(--field-line);
   border-radius: 14px;
   padding: 13px 16px;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--surface-page);
+  color: var(--on-dark);
   font: 400 16px/1.4 var(--font-body);
   outline: none;
   transition: border-color .2s ease, box-shadow .2s ease;
@@ -886,7 +927,7 @@
 
 .form-fields input::placeholder,
 .form-fields textarea::placeholder {
-  color: #9eb3c3;
+  color: #b8cde0;
 }
 
 .form-fields input:focus,
@@ -933,7 +974,7 @@
 
 .privacy {
   text-wrap: balance;
-  color: var(--muted);
+  color: var(--on-dark-muted);
   font-size: 13.5px;
   text-align: center;
   margin-top: 14px;
@@ -941,6 +982,16 @@
 
 .privacy:not([hidden]) {
   display: block;
+}
+
+@keyframes ant-visual-arrive {
+  from { opacity: 0; transform: translateY(16px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ant-halo-breathe {
+  0%, 100% { box-shadow: 0 0 0 30px rgba(72, 126, 218, .13), 0 0 0 64px rgba(190, 221, 240, .1); }
+  50% { box-shadow: 0 0 0 38px rgba(72, 126, 218, .2), 0 0 0 74px rgba(190, 221, 240, .15); }
 }
 
 #ant-quote {
@@ -1179,7 +1230,7 @@
     padding: 13px 16px 14px 40px;
     border: 1px solid rgba(157, 194, 216, .42);
     border-radius: 14px;
-    background: linear-gradient(135deg, #dcebf4, #c8deeb);
+    background: linear-gradient(135deg, #30475c, #26394b);
     box-shadow: 0 10px 22px -17px rgba(10, 31, 48, .62);
   }
 
@@ -1192,14 +1243,14 @@
     height: 8px;
     border-radius: 50%;
     background: var(--brass-500);
-    box-shadow: 0 0 0 4px rgba(231, 111, 70, .13);
+    box-shadow: 0 0 0 4px rgba(36, 99, 223, .16);
   }
 
   .proof b {
     font-size: 17px;
     line-height: 1.35;
     display: block;
-    color: #17364d;
+    color: var(--on-dark);
   }
 
   .proof span {
@@ -1207,7 +1258,7 @@
     margin-top: 3px;
     font-size: 14.5px;
     line-height: 1.45;
-    color: #48677d;
+    color: var(--on-dark-muted);
   }
 
   .visual-note {

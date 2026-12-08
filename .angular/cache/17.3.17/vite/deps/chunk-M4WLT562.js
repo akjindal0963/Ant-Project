@@ -30,8 +30,6 @@ import {
   TemplateRef,
   Version,
   ViewContainerRef,
-  __spreadProps,
-  __spreadValues,
   booleanAttribute,
   createNgModule,
   findLocaleData,
@@ -59,7 +57,11 @@ import {
   ɵɵinject,
   ɵɵinjectAttribute,
   ɵɵstyleProp
-} from "./chunk-Y5OT5XSS.js";
+} from "./chunk-CL74PZWB.js";
+import {
+  __spreadProps,
+  __spreadValues
+} from "./chunk-DIZ6QTAZ.js";
 
 // node_modules/@angular/common/fesm2022/common.mjs
 var _DOM = null;
@@ -5120,4 +5122,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-MXEGRG7K.js.map
+//# sourceMappingURL=chunk-M4WLT562.js.map

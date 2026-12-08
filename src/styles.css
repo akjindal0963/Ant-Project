@@ -1,58 +1,64 @@
 
 :root {
-    /* Charcoal blue palette */
-    --porcelain: #285173;
-    --white: #39678c;
+    /* Premium charcoal, cobalt and ice palette */
+    --porcelain: #1b2b3b;
+    --white: #2a3d50;
     --ink: #f7fbff;
     --ink-soft: #e2edf5;
     --muted: #c4d4e0;
-    --link: #c5e1f2;
-    --hairline: #5b86a8;
-    --field-line: #7ba1bc;
-    --ice-panel: #c5dfed;
-    --ink-on-ice: #173b57;
-    --muted-on-ice: #3f6178;
-    --ice-border: #8fb4cb;
+    --link: #8db8ff;
+    --hairline: #506578;
+    --field-line: #788d9f;
+    --ice-panel: #30475c;
+    --ink-on-ice: #f4f8fc;
+    --muted-on-ice: #c3d5e4;
+    --ice-border: #5c7184;
+    --surface-page: #1b2c3e;
+    --surface-raised: #283c50;
+    --surface-muted: #30475c;
+    --ink-on-light: #f4f8fc;
+    --muted-on-light: #c3d5e4;
+    --line-on-light: #4e6478;
     --grad-base-mix:
-        radial-gradient(ellipse 66% 54% at 100% 0%, rgba(225, 100, 62, .09), transparent 72%),
-        radial-gradient(ellipse 56% 42% at 0% 88%, rgba(92, 164, 207, .13), transparent 72%),
-        linear-gradient(140deg, #285173 0%, #2e5b7e 54%, #244967 100%);
+        radial-gradient(ellipse 66% 54% at 100% 0%, rgba(87, 125, 161, .17), transparent 72%),
+        radial-gradient(ellipse 56% 42% at 0% 88%, rgba(94, 125, 150, .12), transparent 72%),
+        linear-gradient(140deg, #203246 0%, #263b50 54%, #1b2c3e 100%);
 
     /* Pale blue-gray */
-    --blush-50: #2b5274;
-    --blush-100: #3a668a;
-    --blush-200: #4d81a7;
+    --blush-50: #303d48;
+    --blush-100: #3b4955;
+    --blush-200: #485560;
 
     /* Muted steel blue */
-    --powder-50: #2a5073;
-    --powder-100: #3a6890;
-    --powder-200: #4c84ad;
+    --powder-50: #253b51;
+    --powder-100: #304b63;
+    --powder-200: #3e5c73;
 
     /* Cool charcoal blue */
-    --lilac-50: #2d5477;
-    --lilac-100: #3d6d94;
-    --lilac-200: #5085ad;
+    --lilac-50: #2a3e52;
+    --lilac-100: #354d62;
+    --lilac-200: #435e73;
 
     /* Slate blue */
-    --sage-50: #284f71;
-    --sage-100: #38658a;
-    --sage-200: #4a7fa5;
+    --sage-50: #2a3e4f;
+    --sage-100: #354d5f;
+    --sage-200: #435d70;
 
-    /* Bold coral accent against the blue base */
-    --brass-300: #f5a27a;
-    --brass-500: #d45d3d;
-    --brass-700: #ffd0b7;
+    /* Cobalt accent */
+    --brass-300: #f0bd7e;
+    --brass-500: #c77d3e;
+    --brass-700: #ffdfb2;
 
     /* Charcoal blue */
-    --midnight: #1d3d59;
-    --midnight-deep: #102a41;
+    --midnight: #202a35;
+    --midnight-deep: #171e27;
     --on-dark: #f4f8fb;
     --on-dark-muted: #b4c4d0;
 
     /* Gradients */
     --grad-dawn:
-        radial-gradient(ellipse 42% 64% at 94% 10%, rgba(226, 117, 74, .10), transparent 72%),
-        linear-gradient(118deg, #315f83 0%, #47799e 38%, #315d81 70%, #264e70 100%);
+        radial-gradient(ellipse 42% 64% at 94% 10%, rgba(91, 131, 172, .17), transparent 72%),
+        linear-gradient(118deg, #192939 0%, #263a4d 38%, #203345 70%, #172636 100%);
 
     --grad-light-beam: linear-gradient(
         112deg,
@@ -62,59 +68,59 @@
     );
 
     --grad-blush-wash:
-        radial-gradient(ellipse 54% 76% at 8% 92%, rgba(226, 117, 74, .08), transparent 72%),
-        linear-gradient(180deg, #315b7f 0%, #44769a 55%, #294f71 100%);
+        radial-gradient(ellipse 54% 76% at 8% 92%, rgba(198, 137, 78, .1), transparent 72%),
+        linear-gradient(180deg, #303b45 0%, #293640 55%, #202d38 100%);
 
     --grad-mist:
-        radial-gradient(ellipse 48% 64% at 96% 4%, rgba(226, 117, 74, .07), transparent 72%),
-        linear-gradient(160deg, #305a7e 0%, #44769a 50%, #294f71 100%);
+        radial-gradient(ellipse 48% 64% at 96% 4%, rgba(96, 139, 179, .18), transparent 72%),
+        linear-gradient(160deg, #304457 0%, #293d50 50%, #203345 100%);
 
     /* Navy Buttons */
     --grad-ink: linear-gradient(
         135deg,
-        #4b8db8 0%,
-        #245475 100%
+        #3378ec 0%,
+        #1d55c8 100%
     );
 
     --grad-ink-hover: linear-gradient(
         135deg,
-        #65a5cf 0%,
-        #31668b 100%
+        #4a8aff 0%,
+        #2866dc 100%
     );
 
-    --grad-action: linear-gradient(130deg, #c95b39 0%, #a83d2b 100%);
-    --grad-action-hover: linear-gradient(130deg, #d96d48 0%, #b84b32 100%);
+    --grad-action: linear-gradient(130deg, #3479ed 0%, #1d56cb 100%);
+    --grad-action-hover: linear-gradient(130deg, #4b8bfa 0%, #2868dc 100%);
 
     /* Gold Accents */
     --grad-brass: linear-gradient(
         90deg,
-        #f8b18a 0%,
-        #e87950 55%,
-        #c84c32 100%
+        #ffe0b2 0%,
+        #e5a25f 55%,
+        #bd713a 100%
     );
 
     /* Dark Sections */
     --grad-night:
         radial-gradient(
             ellipse 55% 75% at 95% 0%,
-            rgba(109, 153, 184, 0.20) 0%,
+            rgba(104, 139, 174, 0.18) 0%,
             transparent 65%
         ),
         radial-gradient(
             ellipse 50% 70% at 0% 100%,
-            rgba(69, 110, 142, 0.17) 0%,
+            rgba(91, 122, 151, 0.14) 0%,
             transparent 65%
         ),
         radial-gradient(
             ellipse 36% 44% at 98% 100%,
-            rgba(226, 117, 74, 0.07) 0%,
+            rgba(76, 114, 155, 0.1) 0%,
             transparent 72%
         ),
         linear-gradient(
             150deg,
-            #285071 0%,
-            #1d4261 55%,
-            #102d47 100%
+            #2b3e50 0%,
+            #223345 55%,
+            #1a2837 100%
         );
 
     /* Typography */
@@ -126,8 +132,8 @@
     --shadow-card-hover: 0 32px 60px -34px rgba(4, 16, 27, 0.66);
 
     /* Focus */
-    --focus: #a7cee6;
-    --focus-on-dark: #d0e5f2;
+    --focus: #76a7ff;
+    --focus-on-dark: #b5d0ff;
 
     font-family: var(--font-body);
     color: var(--ink);
@@ -151,7 +157,50 @@ body {
     min-width: 320px;
     font-size: 17px;
     line-height: 1.65;
-    background: var(--porcelain);
+    background: var(--surface-page);
+}
+
+/* Scroll reveal and touch feedback work on mobile as well as desktop. */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: none !important;
+    transition: opacity .65s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms), transform .65s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (hover: none) {
+    .service-card:active,
+    .coverage-grid article:active,
+    .species-card:active,
+    .steps article:active,
+    .steps-grid article:active,
+    .questions details:active,
+    .faq-list details:active {
+        transform: scale(.985);
+    }
+
+    .home-quote:active,
+    .call-link:active,
+    .primary:active,
+    .header-phone:active,
+    .header-quote:active {
+        filter: brightness(1.12);
+        transform: scale(.98);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal,
+    .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 a {
