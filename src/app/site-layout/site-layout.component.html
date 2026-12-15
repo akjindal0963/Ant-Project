@@ -1,11 +1,14 @@
 <div class="site-shell">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" routerLink="/" fragment="top" aria-label="A1 Pest Control home"><span
         class="brand-mark">A<span>1</span></span><span class="brand-name">TERMITE &<br>PEST CONTROL</span></a>
     <nav aria-label="Main navigation">
-      <a routerLink="/" fragment="top">Home</a>
-      <a routerLink="/services">Services</a>
-      <a routerLink="/services/residential-pest-control">Residential</a><a routerLink="/services/commercial-pest-control">Commercial</a>
+      <a routerLink="/" fragment="top" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/services" routerLinkActive="is-active">Services</a>
+      <a routerLink="/service-areas" routerLinkActive="is-active">Locations</a>
+      <a routerLink="/services/residential-pest-control" routerLinkActive="is-active">Residential</a><a routerLink="/services/commercial-pest-control" routerLinkActive="is-active">Commercial</a>
+      <a routerLink="/" fragment="home-faq">FAQs</a>
     </nav>
     <div class="header-actions"><a class="header-phone" href="tel:+61406161308">0406 161 308</a><a class="header-quote"
         [routerLink]="quotePath" [fragment]="quoteFragment">Get a free quote <span aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></span></a></div>
@@ -14,8 +17,14 @@
   <footer class="site-footer"><a class="site-brand" routerLink="/" fragment="top"
       aria-label="A1 Pest Control home"><span class="brand-mark">A<span>1</span></span><span class="brand-name">TERMITE
         &<br>PEST CONTROL</span></a>
-    <p>Melbourne pest control for homes & businesses.</p><a href="tel:+61406161308">0406 161 308</a><small>© 2026 A1
+    <p>Professional pest management services across Melbourne, Victoria.</p><a href="tel:+61406161308">0406 161 308</a><small>© 2026 A1
       Termite & Pest Control</small>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a routerLink="/">Home</a><a routerLink="/services">Pest control services</a><a routerLink="/services/termite-inspections">Termites</a><a routerLink="/services/commercial-pest-control">Commercial pest control</a><a routerLink="/services/residential-pest-control">Residential pest control</a><a routerLink="/service-areas">Service areas</a><a routerLink="/about">About us</a><a routerLink="/pricing">Pricing</a><a routerLink="/contact">Contact</a><a routerLink="/privacy">Privacy Policy</a><a routerLink="/terms">Terms &amp; Conditions</a>
+    </nav>
+    <nav class="footer-links" aria-label="Pest control services">
+      <a routerLink="/services/ant-control">Ant Control</a><a routerLink="/services/cockroach-control">Cockroach Control</a><a routerLink="/services/spider-control">Spider Control</a><a routerLink="/services/rodent-control">Rodent Control</a><a routerLink="/services/bed-bug-control">Bed Bug Treatment</a><a routerLink="/services/general-pest-control">General Pest Control</a><a routerLink="/services/flea-control">Flea Treatments</a>
+    </nav>
   </footer>
 </div>
 <app-quote-helper />

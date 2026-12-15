@@ -104,3 +104,32 @@
   .service-card { min-height: 210px; padding: 22px; }
   .services-contact { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 64px 22px; }
 }
+
+/* Match the clean charcoal and blue reference across the service directory. */
+.services-hero { background: #20252b; }
+.services-hero .crumb,
+.services-hero .slash { color: #d0d6dd; }
+.services-hero .eyebrow { color: #a9c6ff; }
+.services-hero h1 em { color: #a9c6ff; }
+.services-hero-copy>p { color: #d0d6dd; }
+.services-hero .call { background: #2b323a; border-color: rgba(255,255,255,.42); }
+.services-hero-note { border-color: rgba(255,255,255,.18); background: #2b323a; }
+.services-hero-note small { color: #d0d6dd; }
+.service-group:nth-of-type(even) { background: #f3f5f7; color: #20252b; }
+.service-group:nth-of-type(even) .group-heading h2 { color: #20252b; }
+.service-group:nth-of-type(even) .group-heading>p { color: #59636f; }
+.service-group:nth-of-type(even) .group-heading .eyebrow { color: #1d5fe4; }
+.service-card {
+  border-color: #d8dee5;
+  background: #fff;
+  color: #20252b;
+  box-shadow: 0 16px 38px -30px rgba(24,35,48,.35);
+}
+.service-card::before { background: #1d5fe4; }
+.service-card h3 { color: #20252b; }
+.service-card p { color: #59636f; }
+.explore { border-color: #e1e5ea; color: #1d5fe4; }
+.card-number { color: #1d5fe4; }
+.service-card:hover { border-color: #8db4ff; background: #f8faff; }
+.services-contact { background: #20252b; }
+.services-contact .eyebrow { color: #a9c6ff; }

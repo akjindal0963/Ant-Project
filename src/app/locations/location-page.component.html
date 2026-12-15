@@ -1,0 +1,27 @@
+<main class="location-detail" id="main-content" *ngIf="area as place; else unavailable">
+  <section class="location-detail-hero">
+    <div class="location-detail-copy">
+      <a routerLink="/">Home</a><span aria-hidden="true">/</span><a routerLink="/service-areas">Service areas</a><span aria-hidden="true">/</span><span>{{ place.name }}</span>
+      <p class="eyebrow">{{ place.region }} · A1 TERMITE &amp; PEST CONTROL</p>
+      <h1>Pest control in {{ place.name }}.</h1>
+      <p>{{ place.intro }}</p>
+      <div class="location-actions"><a class="location-primary" routerLink="/" fragment="quote">Request a free quote</a><a class="location-call" href="tel:+61406161308">Call 0406 161 308</a></div>
+    </div>
+  </section>
+
+  <section class="location-guidance">
+    <div><p class="eyebrow">BEFORE WE ARRANGE A VISIT</p><h2>Make your enquiry useful.</h2></div>
+    <article><span>01</span><h3>Tell us what you noticed</h3><p>{{ place.focus }}</p></article>
+    <article><span>02</span><h3>Confirm the address</h3><p>We check availability for the property and discuss the service, preparation and quote before any treatment begins.</p></article>
+    <article><span>03</span><h3>Choose the next step</h3><p>If the issue needs an inspection, we explain what it covers and what can be assessed before arranging a time.</p></article>
+  </section>
+
+  <section class="location-next">
+    <div><p class="eyebrow">CLEAR ADVICE, FROM THE START</p><h2>Let’s talk about your property.</h2><p>Availability depends on the exact address, service required and appointment schedule. Contact us to confirm the details.</p></div>
+    <div class="location-actions"><a class="location-primary" routerLink="/" fragment="quote">Get a free quote</a><a class="location-call" href="tel:+61406161308">Call 0406 161 308</a></div>
+  </section>
+</main>
+
+<ng-template #unavailable>
+  <main class="location-unavailable"><p class="eyebrow">SERVICE AREAS</p><h1>Check your suburb with us.</h1><p>We confirm current coverage for each address. Contact our team and we will help with the next step.</p><a routerLink="/service-areas">Browse service areas</a></main>
+</ng-template>

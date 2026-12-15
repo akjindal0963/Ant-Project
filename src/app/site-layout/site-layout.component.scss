@@ -12,10 +12,10 @@
 
 .site-header {
   height: 80px;
-  background: rgba(28, 43, 58, .98);
+  background: rgba(32, 37, 43, .98);
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
   backdrop-filter: saturate(1.4) blur(14px);
-  border-bottom: 1px solid rgba(120, 163, 191, .28);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
   color: var(--ink);
   display: flex;
   align-items: center;
@@ -56,9 +56,9 @@
 .site-header nav {
   display: flex;
   align-items: center;
-  gap: 34px;
+  gap: clamp(16px,2vw,28px);
   margin-left: auto;
-  margin-right: 40px;
+  margin-right: clamp(14px,2vw,28px);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: .01em;
@@ -76,6 +76,7 @@
   color: var(--ink);
   background-size: 100% 1px;
 }
+.site-header nav>a.is-active { color: #ffffff; background-size: 100% 1px; }
 
 .services-nav {
   display: flex;
@@ -97,7 +98,7 @@
   min-height: 44px;
   padding: 0 18px;
   border-radius: 8px;
-  background: var(--brass-500);
+  background: #1d5fe4;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: .03em;
@@ -106,7 +107,7 @@
 
 .header-phone:hover {
   color: var(--on-dark);
-  background: #3479ed;
+  background: #174fca;
 }
 
 .header-quote {
@@ -179,8 +180,15 @@
 }
 
 .site-footer>a:not(.site-brand):hover {
-  color: var(--brass-300);
+  color: #8db4ff;
 }
+
+.site-header nav>a:hover,
+.site-header nav>a:focus-visible { color: #ffffff; }
+
+.site-shell .skip-link:focus { background: #ffffff; color: #20252b; }
+
+.header-quote { border-radius: 8px; }
 
 .site-footer>small {
   grid-column: 1/-1;
@@ -190,6 +198,16 @@
   font-size: 13px;
   letter-spacing: .02em;
 }
+
+.site-footer .footer-links {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding-top: 4px;
+}
+.site-footer .footer-links a { color: var(--on-dark-muted); font-size: 13px; }
+.site-footer .footer-links a:hover { color: #8db4ff; }
 
 /* Tablet and below: two-row header (brand + actions, then navigation). */
 
@@ -274,6 +292,8 @@
 
   .site-header nav {
     justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 6px;
     gap: clamp(14px,5vw,26px);
     width: 100%;
     font-size: clamp(12.5px,3.6vw,14px);

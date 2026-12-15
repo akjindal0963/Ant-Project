@@ -1,64 +1,51 @@
 
 :root {
-    /* Premium charcoal, cobalt and ice palette */
-    --porcelain: #1b2b3b;
-    --white: #2a3d50;
-    --ink: #f7fbff;
-    --ink-soft: #e2edf5;
-    --muted: #c4d4e0;
-    --link: #8db8ff;
-    --hairline: #506578;
-    --field-line: #788d9f;
-    --ice-panel: #30475c;
-    --ink-on-ice: #f4f8fc;
-    --muted-on-ice: #c3d5e4;
-    --ice-border: #5c7184;
-    --surface-page: #1b2c3e;
-    --surface-raised: #283c50;
-    --surface-muted: #30475c;
-    --ink-on-light: #f4f8fc;
-    --muted-on-light: #c3d5e4;
-    --line-on-light: #4e6478;
-    --grad-base-mix:
-        radial-gradient(ellipse 66% 54% at 100% 0%, rgba(87, 125, 161, .17), transparent 72%),
-        radial-gradient(ellipse 56% 42% at 0% 88%, rgba(94, 125, 150, .12), transparent 72%),
-        linear-gradient(140deg, #203246 0%, #263b50 54%, #1b2c3e 100%);
+    /* A1 palette: charcoal, white, cool gray and electric blue */
+    --porcelain: #ffffff;
+    --white: #ffffff;
+    --ink: #ffffff;
+    --ink-soft: #e5e9ee;
+    --muted: #c6cdd5;
+    --link: #1d5fe4;
+    --hairline: #d5dbe2;
+    --field-line: #b9c3ce;
+    --ice-panel: #f3f5f7;
+    --ink-on-ice: #20252b;
+    --muted-on-ice: #59636f;
+    --ice-border: #d7dde4;
+    --surface-page: #ffffff;
+    --surface-raised: #f6f7f9;
+    --surface-muted: #edf0f3;
+    --ink-on-light: #20252b;
+    --muted-on-light: #56616d;
+    --line-on-light: #d8dee5;
+    --grad-base-mix: #ffffff;
 
-    /* Pale blue-gray */
-    --blush-50: #303d48;
-    --blush-100: #3b4955;
-    --blush-200: #485560;
+    /* Shared cool neutral surfaces */
+    --blush-50: #f6f7f9;
+    --blush-100: #eef1f4;
+    --blush-200: #e5e9ee;
+    --powder-50: #eef3fb;
+    --powder-100: #e2ebfa;
+    --powder-200: #d3e0f4;
+    --lilac-50: #f4f6f8;
+    --lilac-100: #e9edf1;
+    --lilac-200: #dce2e8;
+    --sage-50: #f3f5f7;
+    --sage-100: #e9edf1;
+    --sage-200: #dfe4e9;
 
-    /* Muted steel blue */
-    --powder-50: #253b51;
-    --powder-100: #304b63;
-    --powder-200: #3e5c73;
+    /* Accent tokens retain legacy names for component compatibility */
+    --brass-300: #8db4ff;
+    --brass-500: #1d5fe4;
+    --brass-700: #c5d9ff;
+    --midnight: #242a31;
+    --midnight-deep: #1d2228;
+    --on-dark: #ffffff;
+    --on-dark-muted: #d0d6dd;
 
-    /* Cool charcoal blue */
-    --lilac-50: #2a3e52;
-    --lilac-100: #354d62;
-    --lilac-200: #435e73;
-
-    /* Slate blue */
-    --sage-50: #2a3e4f;
-    --sage-100: #354d5f;
-    --sage-200: #435d70;
-
-    /* Cobalt accent */
-    --brass-300: #f0bd7e;
-    --brass-500: #c77d3e;
-    --brass-700: #ffdfb2;
-
-    /* Charcoal blue */
-    --midnight: #202a35;
-    --midnight-deep: #171e27;
-    --on-dark: #f4f8fb;
-    --on-dark-muted: #b4c4d0;
-
-    /* Gradients */
-    --grad-dawn:
-        radial-gradient(ellipse 42% 64% at 94% 10%, rgba(91, 131, 172, .17), transparent 72%),
-        linear-gradient(118deg, #192939 0%, #263a4d 38%, #203345 70%, #172636 100%);
+    /* Flat section fills keep the page calm and readable */
+    --grad-dawn: #20252b;
 
     --grad-light-beam: linear-gradient(
         112deg,
@@ -67,61 +54,23 @@
         transparent 60%
     );
 
-    --grad-blush-wash:
-        radial-gradient(ellipse 54% 76% at 8% 92%, rgba(198, 137, 78, .1), transparent 72%),
-        linear-gradient(180deg, #303b45 0%, #293640 55%, #202d38 100%);
+    --grad-blush-wash: #f3f5f7;
 
-    --grad-mist:
-        radial-gradient(ellipse 48% 64% at 96% 4%, rgba(96, 139, 179, .18), transparent 72%),
-        linear-gradient(160deg, #304457 0%, #293d50 50%, #203345 100%);
+    --grad-mist: #f6f7f9;
 
     /* Navy Buttons */
-    --grad-ink: linear-gradient(
-        135deg,
-        #3378ec 0%,
-        #1d55c8 100%
-    );
+    --grad-ink: #1d5fe4;
 
-    --grad-ink-hover: linear-gradient(
-        135deg,
-        #4a8aff 0%,
-        #2866dc 100%
-    );
+    --grad-ink-hover: #174fca;
 
-    --grad-action: linear-gradient(130deg, #3479ed 0%, #1d56cb 100%);
-    --grad-action-hover: linear-gradient(130deg, #4b8bfa 0%, #2868dc 100%);
+    --grad-action: #1d5fe4;
+    --grad-action-hover: #174fca;
 
     /* Gold Accents */
-    --grad-brass: linear-gradient(
-        90deg,
-        #ffe0b2 0%,
-        #e5a25f 55%,
-        #bd713a 100%
-    );
+    --grad-brass: #1d5fe4;
 
     /* Dark Sections */
-    --grad-night:
-        radial-gradient(
-            ellipse 55% 75% at 95% 0%,
-            rgba(104, 139, 174, 0.18) 0%,
-            transparent 65%
-        ),
-        radial-gradient(
-            ellipse 50% 70% at 0% 100%,
-            rgba(91, 122, 151, 0.14) 0%,
-            transparent 65%
-        ),
-        radial-gradient(
-            ellipse 36% 44% at 98% 100%,
-            rgba(76, 114, 155, 0.1) 0%,
-            transparent 72%
-        ),
-        linear-gradient(
-            150deg,
-            #2b3e50 0%,
-            #223345 55%,
-            #1a2837 100%
-        );
+    --grad-night: #20252b;
 
     /* Typography */
     --font-display: 'Marcellus', 'Iowan Old Style', Georgia, serif;
@@ -207,6 +156,20 @@ a {
     color: inherit;
     text-decoration: none;
 }
+
+.skip-link {
+    position: absolute;
+    z-index: 1000;
+    top: 8px;
+    left: 8px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #20252b;
+    transform: translateY(-160%);
+}
+
+.skip-link:focus { transform: translateY(0); }
 
 button,
 input,

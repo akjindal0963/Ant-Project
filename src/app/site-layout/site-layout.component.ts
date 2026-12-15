@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, OnDestroy } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
 import { filter, Subscription } from 'rxjs';
 
-@Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
+@Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink, RouterLinkActive, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
 export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   private revealObserver?: IntersectionObserver;
   private revealFrame = 0;
@@ -42,7 +42,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
       '.home-page .service-card', '.service-group .service-card', '.steps-grid article',
       '.coverage-grid article', '.ants-page .steps article', '.species-card',
       '.questions details', '.faq-list details', '.content-sections article',
-      '.services-hero-note', '.service-hero-note'
+      '.services-hero-note', '.service-hero-note', '.home-tagline .tagline-word'
     ].join(','));
     if (!items.length) return;
 

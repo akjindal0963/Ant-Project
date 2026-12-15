@@ -2,14 +2,15 @@
 
 ## Project summary
 
-Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbourne homes and businesses. The Home and Ant Control designs are retained, with a charcoal-blue palette and a Services directory covering 23 content-master service topics.
+Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbourne homes and businesses. The visual system follows the supplied reference: charcoal navigation and CTA sections, white and cool-gray content, and electric-blue actions. The Services directory covers 23 content-master service topics, with a service areas hub and five individual western-suburb pages.
 
 ## Implemented
 
 - Angular 17 standalone application with lazy-loaded routes.
-- Shared responsive header, footer and quote navigation across Home, Ant Control, the Services directory and all service detail pages.
-- Header links directly to Home, the Services directory, Residential and Commercial pages. There is no Services dropdown.
-- Home page includes responsive hero and local interior photography, service cards, process steps, residential/commercial information, and quote form.
+- Shared responsive header, footer and quote navigation across Home, Ant Control, the Services directory, service detail pages and service area pages.
+- Header links directly to Home, Services, Locations, Residential and Commercial pages. There is no Services dropdown.
+- Home page includes responsive hero and natural-color interior photography, service cards, process steps, residential/commercial information, service area links and quote form.
+- Service area hub at `/service-areas` links to Melton, Caroline Springs, Tarneit, Truganina and Werribee. Pages ask customers to confirm address-level availability; no local reviews or completed-job claims are invented.
 - Ant Control page at `/services/ant-control` includes a compact hero, CSS ant illustration, treatment process, species cards, FAQs and quote form.
 - Quote links target the relevant page's form. The ant hero quote action scrolls to `#ant-quote` with sticky-header offset.
 - Phone links use `tel:+61406161308` so tapping them on a phone opens the dialer. Mobile footer phone is left-aligned across the footer width.
@@ -21,20 +22,22 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - Latest iPhone Pro Max refinement reduced the Ant Control hero headline and centered/grouped the mobile navigation links.
 - Main headings on Home and Ant Control now use a slightly more restrained responsive scale. The Home mobile contact headline stays around 30–32px for a modest reduction while preserving its hierarchy.
 - Quote forms are preview-only and do not send or store enquiries. The pages direct visitors to call until an enquiry endpoint is connected.
-- Charcoal-blue palette update: the existing page layout and typography remain in place, with warm, green and lavender accents replaced by charcoal, slate and pale blue-gray tones.
+- Reference palette: charcoal `#20252b`, electric blue `#1d5fe4`, white `#ffffff`, and cool gray `#f3f5f7` / `#d8dee5`.
+- Existing Home photography is displayed without the previous blue tint or image filters.
 
 ## Architecture
 
 - `src/main.ts` bootstraps `AppComponent`, configures `provideRouter`, and enables anchor scrolling and scroll restoration.
 - `src/app/app.component.ts` hosts the root router outlet.
-- `src/app/app.routes.ts` mounts `SiteLayoutComponent` as the parent route. Home, Ant Control, the Services directory and the shared service detail page are lazy-loaded child routes.
+- `src/app/app.routes.ts` mounts `SiteLayoutComponent` as the parent route. Home, Ant Control, the Services directory, shared service detail page and service area hub/detail pages are lazy-loaded child routes.
 - `src/app/site-layout/` owns the shared header, router outlet, footer and route-aware header quote link.
 - `src/app/home/` contains the Home component and its page-specific HTML/SCSS/TypeScript.
 - `src/app/ant-page/` contains the Ant Control component and its page-specific HTML/SCSS/TypeScript.
 - `src/app/services/` contains the grouped Services directory. `src/app/service-page/` contains a reusable detail page and service content for 23 services.
+- `src/app/locations/` contains the service area directory, suburb page template and initial five western Melbourne suburb records.
 - `src/styles.css` contains the shared design tokens (colours, gradients and font stacks as CSS custom properties) plus global reset, typography and overflow rules. Component styles are in SCSS files and use those tokens.
 - The latest visual refinement touched `src/app/home/home.component.scss`, `src/app/ant-page/ant-page.component.scss`, `src/app/site-layout/site-layout.component.scss` and `src/styles.css`.
-- `src/assets/home-interior.jpg` and `src/assets/home-living.jpg` are local image assets used on Home. Angular copies `src/assets` to the build output via `angular.json`.
+- `src/assets/technician-inspection.png`, `src/assets/home-interior.jpg` and `src/assets/home-living.jpg` are local Home image assets. The hero uses the natural-color technician inspection photo; the residential advice section uses the natural-color home photo. Angular copies `src/assets` to the build output via `angular.json`.
 
 ## Files created or modified
 
@@ -59,15 +62,18 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - `src/app/services/services-index.component.ts`, `.html`, `.scss`
 - `src/app/service-page/service-page.component.ts`, `.html`, `.scss`
 - `src/app/service-page/service-pages.data.ts`
+- `src/app/locations/` suburb area data and page components
+- `src/app/info-pages/` about, pricing, contact, privacy, terms and custom not found pages
+- `brand-spec.md` reference palette and content constraints
 
 ### Local assets and supplied references
 
-- `src/assets/home-interior.jpg`, `src/assets/home-living.jpg`
+- `src/assets/technician-inspection.png`, `src/assets/home-interior.jpg`, `src/assets/home-living.jpg`
 - Original reference and review screenshots are in the project root; keep them as references.
 
 ## Decisions and instructions to preserve
 
-- Use the charcoal-blue palette defined by the tokens in `src/styles.css`. Keep the existing visual structure and Marcellus/Jost typography.
+- Use the charcoal, white, cool-gray and electric-blue palette defined by tokens in `src/styles.css`. Keep the existing Marcellus/Jost typography.
 - Headings use Marcellus; body text, UI and every numeral use Jost. Marcellus has old-style figures, so a "1" reads as "I" (A1, $180, phone numbers).
 - Keep Services as a direct link to `/services`; do not add a dropdown.
 - Keep one shared header/footer across all routes.
@@ -76,11 +82,12 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - Keep the visual style simple and professional. The user initially requested no animations; do not add decorative motion.
 - Use the existing call number `0406 161 308` with international dial target `+61406161308`.
 - Quote forms remain preview-only until a real submission destination is supplied.
+- The suburb pages follow the initial locations prioritized in `deep-research-report.md`; confirm actual coverage before publishing and add genuine local proof when available.
 - Preserve existing information when editing project notes. At the time of this context save, no prior `PROJECT_CONTEXT.md` or `TASKS.md` existed.
 
 ## Current status, pending work, and known issues
 
-- The charcoal-blue service expansion has not been built or visually reviewed after the latest edits.
+- The latest charcoal, white and electric-blue theme and location pages have not been visually reviewed at desktop and mobile widths.
 - This update did not run a build or tests.
 - The earlier Home and Ant layouts were reviewed at desktop, tablet and mobile widths before the current service expansion; review the expanded pages at narrow widths before launch.
 - The quote forms do not send or persist enquiries; connect them to the client's chosen email/API/CRM before production use.

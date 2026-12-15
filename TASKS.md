@@ -4,10 +4,10 @@
 
 - [x] Scaffold Angular 17 project and install dependencies.
 - [x] Add lazy-loaded Angular routes and shared site shell.
-- [x] Implement responsive Home page in the blue/charcoal/pale-blue theme.
+- [x] Apply the charcoal, white and electric-blue visual system from the supplied reference across the implemented pages.
 - [x] Add local home photography and responsive layouts.
 - [x] Implement Ant Control page at `/services/ant-control` with form, process, species and FAQs.
-- [x] Make Services a direct link to the Home services section; remove the dropdown.
+- [x] Make Services a direct link to `/services`; remove the dropdown.
 - [x] Route shared quote links to the current page's quote form.
 - [x] Use `tel:+61406161308` for tap-to-call links.
 - [x] Refine mobile navigation, service cards, quote sections, buttons and footer alignment.
@@ -19,13 +19,16 @@
 - [x] Apply a restrained responsive heading scale across the implemented Home and Ant Control pages.
 - [x] Verify the production build with `npm run build` (latest run succeeded).
 - [x] Save project notes in `PROJECT_CONTEXT.md`.
-- [x] Restyle Home and Ant Control in a luxury pastel theme (palette, gradients, Marcellus/Jost typography, SVG icons) without changing behaviour.
+- [x] Restyle Home and Ant Control with the charcoal, white and electric-blue reference palette.
+- [x] Add service area pages for Melton, Caroline Springs, Tarneit, Truganina and Werribee, linked from the site navigation and homepage.
+- [x] Remove the blue tint and image filters from existing Home photography.
+- [x] Add the report's initial About, Pricing, Contact, Privacy, Terms and custom not found pages.
+- [x] Add a termite information feature, clear quote guidance, six Home FAQs and a scrolling tagline reveal.
 
 ## Pending
 
 - [ ] Choose and connect the quote form to an email/API/CRM destination.
-- [ ] Add real content for termite, cockroach, rodent, spider/general pest and commercial service pages.
-- [ ] Confirm client-approved phone number, price, service area and appointment details.
+- [ ] Confirm actual serviceable suburbs, phone number, price and appointment details before publishing.
 - [ ] Confirm privacy policy text and image attribution requirements.
 - [ ] Complete final desktop/mobile visual review and client approval.
 - [ ] Configure and deploy the site when hosting/domain details are available.

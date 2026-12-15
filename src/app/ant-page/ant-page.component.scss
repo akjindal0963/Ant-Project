@@ -1333,3 +1333,147 @@
     font-size: 30px;
   }
 }
+
+/* Charcoal hero, bright blue actions and white or cool gray content sections. */
+.ants-hero { background: #20252b; }
+.ants-hero .eyebrow,
+.ants-hero .ant-price { color: #a9c6ff; }
+.ants-hero .call { background: #2b323a; border-color: rgba(255,255,255,.42); }
+.ant-process { background: #f3f5f7; color: #20252b; }
+.ant-process .section-title h2,
+.ant-process .steps h3 { color: #20252b; }
+.ant-process .section-title .eyebrow { color: #1d5fe4; }
+.ant-process .steps p { color: #56616d; }
+.ant-process .steps article { background: #fff; border-color: #d8dee5; }
+.why-ants,
+.species { background: #fff; color: #20252b; }
+.why-ants h2,
+.why-ants h3,
+.species h2,
+.species h3 { color: #20252b; }
+.why-ants p,
+.species p { color: #56616d; }
+.why-ants .eyebrow,
+.species .eyebrow { color: #1d5fe4; }
+.species-card { background: #fff; border-color: #d8dee5; }
+.species-card>div:last-child { color: #20252b; }
+.species-art { background: #e9f0fc; }
+.species-art .ant-icon:before,
+.species-art .ant-icon:after { background: #1d5fe4; }
+.ant-faq { background: #f3f5f7; color: #20252b; }
+.ant-faq h2,
+.ant-faq .questions summary { color: #20252b; }
+.ant-faq .eyebrow { color: #1d5fe4; }
+.ant-faq>div:first-child>p,
+.ant-faq .questions details p { color: #56616d; }
+.ant-faq .questions details { background: #fff; border-color: #d8dee5; }
+.ant-quote { background: #20252b; }
+.ant-quote form { background: #fff; border-color: #d8dee5; color: #20252b; }
+.ant-quote form h3,
+.ant-quote form label { color: #20252b; }
+.ant-quote form p,
+.ant-quote form label small { color: #59636f; }
+.ant-quote form input,
+.ant-quote form textarea { background: #fff; color: #20252b; border-color: #c4ccd5; }
+
+/* Full reference content sections. Keep cards readable on desktop and stacked on phones. */
+.ants-page { background: #fff; color: #20252b; }
+.ants-copy .hero-subtitle { margin: 0 0 16px; color: #fff; font-size: 21px; font-weight: 600; line-height: 1.45; }
+.ants-copy > p:not(.hero-subtitle) { color: rgba(255,255,255,.86); }
+.ants-copy .starting { border-color: rgba(255,255,255,.2); }
+.ants-copy .starting span,.ants-copy .starting small { color: rgba(255,255,255,.82); }
+.ants-copy .starting b { color: #76a9ff; }
+.ant-trust { display:flex; flex-wrap:wrap; gap:24px; color:#fff; font-size:14px; font-weight:600; }
+.ant-hero-image { position:relative; align-self:stretch; min-height:500px; border-radius:12px; overflow:hidden; background:#dce5f1 url('/assets/technician-inspection.png') center 42% / cover no-repeat; }
+.ant-hero-image::after { content:''; position:absolute; inset:55% 0 0; background:linear-gradient(transparent,rgba(22,32,45,.48)); }
+.image-caption { position:absolute; z-index:1; bottom:14px; right:14px; border-radius:3px; padding:5px 8px; color:#fff; background:#20252b; font-size:11px; }
+.ant-toc { padding:28px max(calc((100% - 1124px)/2),5%); background:#f3f5f7; border-bottom:1px solid #d8dee5; }
+.ant-toc>span { display:block; margin-bottom:16px; font-size:13px; font-weight:600; color:#46515d; }
+.ant-toc>div { display:flex; flex-wrap:wrap; gap:12px; }
+.ant-toc a { display:grid; min-height:54px; min-width:150px; place-items:center; padding:12px 16px; border:1px solid #d8dee5; border-radius:5px; background:#fff; color:#20252b; text-align:center; font-size:14px; font-weight:600; }
+.ant-toc a:hover { border-color:#1d5fe4; color:#1d5fe4; }
+.ant-content { padding:64px max(calc((100% - 1124px)/2),5%); background:#fff; scroll-margin-top:100px; }
+.ant-content.tint { background:#f3f5f7; }
+.ant-content h2,.ant-final-cta h2 { margin:0 0 20px; color:#20252b; font:600 clamp(28px,3vw,36px)/1.2 var(--font-body); letter-spacing:-.025em; }
+.ant-content h3 { margin:0 0 12px; color:#20252b; font:600 18px/1.4 var(--font-body); }
+.ant-content p,.ant-content li { color:#34404c; font-size:16px; line-height:1.65; }
+.section-intro { max-width:850px; margin:0 0 24px; }
+.ant-card-grid { display:grid; gap:16px; }
+.ant-card-grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.ant-card-grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ant-card-grid article,.price-card { min-width:0; padding:22px; border:1px solid #d8dee5; border-radius:4px; background:#fff; }
+.ant-card-grid article p:last-child { margin-bottom:0; }
+.ant-card-grid article ul,.price-card ul { margin:10px 0; padding-left:20px; }
+.ant-card-grid article li,.price-card li { margin:5px 0; }
+.process-grid article { min-height:120px; }
+.wide-card { grid-column:1/-1; }
+.small-note { margin:18px 0 0; font-size:14px!important; color:#56616d!important; }
+.blue-action { display:inline-flex; align-items:center; justify-content:center; min-height:46px; margin-top:18px; padding:11px 22px; border:1px solid #1d5fe4; border-radius:4px; background:#1d5fe4; color:#fff; font-size:14px; font-weight:600; text-decoration:none; }
+.blue-action:hover { background:#174fc2; }
+.price-card h3 { font-size:23px; }
+.price-card ul { margin-top:14px; margin-bottom:16px; }
+.commercial-band { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:42px; background:#20252b; }
+.commercial-band h2,.commercial-band h3,.commercial-band p { color:#fff; }
+.commercial-copy>p { color:rgba(255,255,255,.86); }
+.commercial-cards article { background:#2c3239; border-color:#48515c; }
+.commercial-cards article p { color:rgba(255,255,255,.86); }
+.commercial-cards .wide-card { grid-column:1/-1; }
+.locations-grid article { padding:20px; }
+.suburb-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.suburb-chips span { padding:8px 12px; border:1px solid #d8dee5; border-radius:3px; color:#1d5fe4; font-size:14px; }
+.coverage-lookup { margin-top:26px; padding:30px 34px; border-radius:5px; background:#20252b; color:#fff; }
+.coverage-lookup h3,.coverage-lookup p,.coverage-lookup label { color:#fff; }
+.coverage-lookup label { display:block; margin:16px 0 8px; font-size:14px; font-weight:600; }
+.coverage-lookup>div { display:flex; gap:12px; }
+.coverage-lookup input { flex:1; min-width:0; min-height:48px; padding:10px 14px; border:1px solid #bac5d1; border-radius:3px; font:inherit; }
+.coverage-lookup button { min-height:48px; padding:10px 20px; border:0; border-radius:3px; background:#1d5fe4; color:#fff; font:600 15px var(--font-body); cursor:pointer; }
+.coverage-lookup .small-note { color:rgba(255,255,255,.82)!important; }
+.coverage-lookup a { color:#a9c6ff; }
+.other-services a:not(.blue-action) { color:#1d5fe4; font-weight:500; }
+.service-price { margin-top:16px!important; }
+.ant-faq-section { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:40px; }
+.faq-sidebar aside { margin-top:26px; padding:22px; border:1px solid #d8dee5; border-radius:4px; background:#fff; }
+.faq-sidebar aside b { display:block; }
+.faq-sidebar aside .blue-action { display:flex; }
+.faq-questions details { margin-bottom:9px; padding:17px 20px; border:1px solid #d8dee5; border-radius:4px; background:#fff; }
+.faq-questions summary { display:flex; justify-content:space-between; gap:16px; color:#20252b; font-weight:500; cursor:pointer; list-style:none; }
+.faq-questions summary::-webkit-details-marker { display:none; }
+.faq-questions summary span { color:#1d5fe4; }
+.faq-questions details p { margin:14px 0 0; }
+.ant-final-cta { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:60px; padding:68px max(calc((100% - 1124px)/2),5%); background:#20252b; color:#fff; scroll-margin-top:100px; }
+.ant-final-cta h2,.ant-final-cta p { color:#fff; }
+.ant-final-cta>div:first-child>p { max-width:430px; color:rgba(255,255,255,.86); }
+.large-phone { display:inline-flex; margin:10px 0; padding:14px 22px; border-radius:4px; background:#1d5fe4; color:#fff; font-weight:600; }
+.ant-quote-form-card { padding:28px 30px; border-radius:4px; background:#fff; color:#20252b; }
+.ant-quote-form-card h3 { margin:0 0 12px; font-size:21px; }
+.ant-quote-form-card p { color:#46515d; }
+.ant-quote-form-card form label { display:block; margin:12px 0; color:#20252b; font-size:14px; font-weight:600; }
+.ant-quote-form-card input,.ant-quote-form-card textarea,.ant-quote-form-card select { display:block; width:100%; min-height:46px; margin-top:7px; padding:10px 12px; border:1px solid #c8d1dc; border-radius:3px; background:#fff; color:#20252b; font:400 15px var(--font-body); }
+.ant-quote-form-card textarea { resize:vertical; }
+.ant-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; }
+.ant-quote-form-card .blue-action { width:100%; cursor:pointer; font:600 15px var(--font-body); }
+.ant-quote-form-card .small-note { margin:14px 0 0; }
+.prefer-call { margin:16px 0 8px!important; }
+.prefer-call a,.quote-link { color:#1d5fe4; font-weight:600; }
+.quote-link { display:block; padding:12px; border:1px solid #1d5fe4; border-radius:4px; text-align:center; }
+.ant-final-cta { scroll-margin-top:110px; }
+@media(max-width:900px) {
+  .ant-hero-image { min-height:420px; }
+  .commercial-band,.ant-faq-section,.ant-final-cta { grid-template-columns:1fr; }
+}
+@media(max-width:640px) {
+  .ants-hero { grid-template-columns:minmax(0,1fr); }
+  .ant-hero-image { min-height:380px; }
+  .ant-content,.ant-final-cta { padding:46px 20px; }
+  .ant-card-grid.three,.ant-card-grid.two { grid-template-columns:minmax(0,1fr); }
+  .wide-card,.commercial-cards .wide-card { grid-column:auto; }
+  .ant-toc { padding:22px 20px; }
+  .ant-toc>div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .ant-toc a { min-width:0; min-height:48px; padding:9px 8px; font-size:13px; }
+  .ant-trust { gap:10px 18px; }
+  .coverage-lookup { padding:22px 18px; }
+  .coverage-lookup>div { flex-direction:column; }
+  .coverage-lookup button { width:100%; }
+  .ant-quote-form-card { padding:24px 18px; }
+  .ant-form-grid { grid-template-columns:minmax(0,1fr); }
+}

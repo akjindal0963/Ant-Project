@@ -104,3 +104,43 @@
   .related-services>a { text-align: right; }
   .service-missing { padding: 80px 22px; }
 }
+
+/* Keep detail pages light and editorial, with charcoal hero and blue actions. */
+.service-hero { background: #20252b; }
+.service-hero .crumb,
+.service-hero .slash { color: #d0d6dd; }
+.service-hero .eyebrow { color: #a9c6ff; }
+.service-hero-copy>p { color: #d0d6dd; }
+.service-hero .call { background: #2b323a; border-color: rgba(255,255,255,.42); }
+.service-hero-note { border-color: rgba(255,255,255,.18); background: #2b323a; }
+.service-hero-note small { color: #d0d6dd; }
+.service-content { background: #fff; color: #20252b; }
+.service-content h2,
+.service-content h3 { color: #20252b; }
+.service-content .eyebrow { color: #1d5fe4; }
+.content-sections p { color: #56616d; }
+.service-faq { background: #f3f5f7; color: #20252b; }
+.service-faq h2,
+.faq-list summary { color: #20252b; }
+.service-faq .eyebrow { color: #1d5fe4; }
+.faq-intro>p,
+.faq-list details p { color: #56616d; }
+.faq-list details { background: #fff; border-color: #d8dee5; }
+.service-quote { background: #20252b; }
+.quote-form { background: #fff; border-color: #d8dee5; color: #20252b; }
+.quote-form .form-heading h3,
+.quote-form .form-fields label { color: #20252b; }
+.quote-form .form-heading p,
+.quote-form .form-fields label small,
+.quote-form .form-note { color: #59636f; }
+.form-fields input,
+.form-fields textarea { background: #fff; border-color: #c4ccd5; color: #20252b; }
+.form-fields input::placeholder,
+.form-fields textarea::placeholder { color: #6b7580; }
+.related-services { background: #fff; color: #20252b; }
+.related-services h2 { color: #20252b; }
+.related-services .eyebrow { color: #1d5fe4; }
+.service-missing { background: #fff; color: #20252b; }
+.service-missing h1 { color: #20252b; }
+.service-missing .eyebrow { color: #1d5fe4; }
+.service-missing>p { color: #56616d; }

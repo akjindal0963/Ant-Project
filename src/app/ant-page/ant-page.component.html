@@ -1,145 +1,128 @@
-<main class="ants-page">
+<main class="ants-page" id="main-content">
   <section class="ants-hero" id="top">
-    <div class="ants-copy"><a class="crumb" routerLink="/">Home</a><span class="slash">/</span><a class="crumb"
-        routerLink="/" fragment="services">Services</a><span class="slash">/</span><span>Ant control</span>
+    <div class="ants-copy">
+      <a class="crumb" routerLink="/">Home</a><span class="slash">/</span><a class="crumb" routerLink="/services">Services</a><span class="slash">/</span><span>Ant control</span>
       <div class="eyebrow">TARGETED ANT CONTROL · MELBOURNE</div>
-      <h1>Find the trail.<br><em>Stop the cycle.</em></h1>
-      <p>We find where ants are coming from, explain what’s working, and treat the problem at its source.</p>
-      <div class="actions"><a class="primary" href="#ant-quote" (click)="scrollToQuote($event)">Get a free quote <span aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></span></a><a class="call"
-          href="tel:+61406161308">Call 0406 161 308</a></div>
-      <div class="starting"><span>Residential treatments</span><b>from $180</b><small>Final quote agreed before
-          treatment.</small></div>
+      <h1>Professional ant control<br><em>Melbourne</em></h1>
+      <p class="hero-subtitle">Professional ant control for homes and businesses across Melbourne.</p>
+      <p>Stop dealing with the same ant problem week after week. Our technicians investigate nesting sites, identify the species and select targeted treatments to control infestations at their source.</p>
+      <div class="starting"><span>Pest control from</span><b>$180</b><small>Selected general pest treatments. Dedicated ant treatments are quoted according to the infestation.</small></div>
+      <div class="actions"><a class="primary" href="#ant-quote" (click)="scrollToQuote($event)">Get a free quote <span aria-hidden="true">↗</span></a><a class="call" href="tel:+61406161308">Call now · 0406 161 308</a></div>
+      <div class="ant-trust"><span>Residential &amp; commercial</span><span>Free personalised quotes</span></div>
     </div>
-    <div class="ant-visual" aria-label="Illustration of an ant trail" role="img">
-      <div class="halo"></div>
-      <div class="trail-line"></div><span class="ant ant-a"><i></i></span><span class="ant ant-b"><i></i></span><span
-        class="ant ant-c"><i></i></span><span class="ant ant-d"><i></i></span>
-      <div class="visual-note"><span>01</span>
-        <div><b>Every trail is a clue.</b><small>We find what’s attracting them.</small></div>
-      </div>
-      <div class="visual-label">A1 · ANT INSIGHT</div>
+    <div class="ant-hero-image" role="img" aria-label="Pest control technician inspecting a kitchen">
+      <span class="image-caption">Illustrative service image</span>
     </div>
   </section>
-  <div class="proof">
-    <div><b>Look closer</b><span>Find entry points and nests</span></div>
-    <div><b>Choose with care</b><span>Species-led treatment</span></div>
-    <div><b>Know what’s next</b><span>Clear aftercare advice</span></div>
-  </div>
-  <section class="why-ants">
-    <div class="section-title"><span class="eyebrow">A LITTLE ABOUT THE TRAIL</span>
-      <h2>Why do ants<br>keep coming back?</h2>
-    </div>
-    <div class="why-copy">
-      <p class="lead">The ants you see are only part of the colony.</p>
-      <p>Ants travel between food, water and nesting places. Spraying a visible trail can disrupt it without reaching
-        the source. We look at the whole picture before recommending treatment.</p>
-      <div class="clue-list">
-        <div><span>01</span>
-          <p><b>Follow their route</b><small>Where they enter, travel and gather.</small></p>
-        </div>
-        <div><span>02</span>
-          <p><b>Identify the species</b><small>Different ants call for different methods.</small></p>
-        </div>
-        <div><span>03</span>
-          <p><b>Address the attractants</b><small>Food, moisture and gaps around the home.</small></p>
-        </div>
-      </div>
+
+  <nav class="ant-toc" aria-label="On this page">
+    <span>ON THIS PAGE</span>
+    <div><a href="#methods">Treatment methods</a><a href="#process">Our process</a><a href="#pricing">Pricing</a><a href="#commercial">Commercial</a><a href="#before-after">Before &amp; after</a><a href="#species">Ant species</a><a href="#faqs">FAQs</a></div>
+  </nav>
+
+  <section class="ant-content ant-source" id="source">
+    <h2>Get rid of ants at the source</h2>
+    <div class="ant-card-grid three">
+      <article><p>Ants around your kitchen, bathroom or outdoor entertaining area can be frustrating, particularly when they return shortly after cleaning or spraying.</p></article>
+      <article><p>The ants you see are often workers searching for food and water, while the colony remains hidden elsewhere. We investigate where ants are nesting, how they enter and what attracts them.</p></article>
+      <article><p>Whether you have a household infestation or persistent activity in a commercial building, we recommend treatment based on the problem.</p></article>
     </div>
   </section>
-  <section class="ant-process">
-    <div class="section-title"><span class="eyebrow">STRAIGHTFORWARD FROM THE START</span>
-      <h2>A clear plan, in three steps.</h2>
+
+  <section class="ant-content tint" id="why-control">
+    <h2>Why ant control should not wait</h2>
+    <p class="section-intro">Early intervention can help address an established colony before activity spreads further.</p>
+    <div class="ant-card-grid three"><article *ngFor="let item of reasons"><h3>{{item.title}}</h3><p>{{item.body}}</p></article></div>
+    <a class="blue-action" href="#ant-quote" (click)="scrollToQuote($event)">Get a Free Quote</a>
+  </section>
+
+  <section class="ant-content" id="methods">
+    <h2>Our professional ant treatment methods</h2>
+    <p class="section-intro">Different ants respond to different control methods. We select products and techniques based on species, nesting behaviour and property conditions.</p>
+    <div class="ant-card-grid two"><article *ngFor="let item of methods"><h3>{{item.title}}</h3><p>{{item.body}}</p></article></div>
+    <p class="small-note">Treatment methods and inclusions depend on the infestation and agreed quotation.</p>
+    <a class="blue-action" href="#ant-quote" (click)="scrollToQuote($event)">Get Your Free Ant Control Quote</a>
+  </section>
+
+  <section class="ant-content tint" id="process">
+    <h2>Our ant control process – what’s included</h2>
+    <p class="section-intro">From identifying the source of your ant problem to professional treatment and prevention advice, here’s what you can expect from our service.</p>
+    <div class="ant-card-grid two process-grid"><article *ngFor="let item of process"><h3>{{item.title}}</h3><p>{{item.body}}</p></article></div>
+  </section>
+
+  <section class="ant-content" id="pricing">
+    <h2>Ant control pricing Melbourne</h2>
+    <article class="price-card"><h3>Pest control from $180*</h3><p>Every infestation is different. We provide a quotation based on the work required.</p>
+      <ul><li>Size and type of property</li><li>Ant species and infestation severity</li><li>Number of affected rooms or outdoor areas</li><li>Location and accessibility of nests</li><li>Treatment methods and additional visits required</li></ul>
+      <p>*Selected general pest treatments. Your ant treatment price will be confirmed before work begins.</p><a class="blue-action" href="#ant-quote" (click)="scrollToQuote($event)">Get a Free Quote</a></article>
+  </section>
+
+  <section class="ant-content commercial-band" id="commercial">
+    <div class="commercial-copy"><h2>Ant control for<br>Melbourne businesses</h2><p>Professional ant treatments for restaurants, offices, warehouses and commercial properties.</p>
+      <p>Ant infestations can create hygiene concerns, disrupt daily operations and become an ongoing problem for Melbourne businesses, particularly in premises where food, moisture and suitable nesting conditions are present.</p>
+      <p>At A1 Termite &amp; Pest Control, we provide commercial ant control services tailored to the needs of different business environments. Our technicians inspect affected areas, identify likely entry points and nesting locations, and select appropriate treatment methods based on the ant species, site conditions and operational requirements.</p>
+      <a class="blue-action" href="#ant-quote" (click)="scrollToQuote($event)">Discuss your premises</a>
     </div>
-    <div class="steps">
-      <article><span>01</span>
-        <h3>Inspect</h3>
-        <p>We check trails, entry points and likely nesting areas.</p>
-      </article>
-      <article><span>02</span>
-        <h3>Explain</h3>
-        <p>You’ll understand the treatment and price before we start.</p>
-      </article>
-      <article><span>03</span>
-        <h3>Treat & advise</h3>
-        <p>Targeted treatment, with practical aftercare for your home.</p>
-      </article>
+    <div class="ant-card-grid two commercial-cards">
+      <article><h3>Restaurants, cafés and food businesses</h3><p>Ant activity around kitchens, food preparation areas, storage rooms and waste disposal areas can create hygiene and food-handling concerns.</p><p>We assess ant activity and recommend targeted treatment methods suited to the premises, with attention to food-handling areas, access requirements and appropriate product application.</p></article>
+      <article><h3>Offices, retail stores and warehouses</h3><p>Ants can enter offices, retail premises and warehouses through gaps around doors, walls, plumbing and service penetrations. Activity can also develop around staff kitchens, storage areas and outdoor loading zones.</p><p>Our technicians inspect affected areas and provide suitable treatments and practical prevention advice to help reduce recurring infestations.</p></article>
+      <article><h3>Schools, childcare centres and other businesses</h3><p>We assess ant activity around classrooms, staff areas, kitchens and outdoor spaces, planning treatments around occupancy, access and the requirements of each premises.</p></article>
+      <article><h3>Ongoing commercial pest management</h3><p>For recurring ant activity, we can discuss scheduled inspections, monitoring, targeted treatments and service reporting based on your business needs.</p></article>
+      <article class="wide-card"><h3>Flexible commercial appointments</h3><p>We understand that pest control work needs to fit around business operations. We offer flexible scheduling, including after-hours and weekend appointments, subject to availability.</p><p>Contact our team to discuss your commercial property and request a personalised ant control quote.</p></article>
     </div>
   </section>
-  <section class="species">
-    <div class="species-heading">
-      <div><span class="eyebrow">WHO’S MAKING THEMSELVES AT HOME?</span>
-        <h2>Meet the usual suspects.</h2>
-      </div>
-      <p>Melbourne homes commonly see a few different ant species. Correct identification helps us choose the right
-        approach.</p>
-    </div>
-    <div class="species-grid">
-      <article class="species-card">
-        <div class="species-art black"><span>01 / INDOORS</span><i class="ant-icon"></i></div>
-        <div>
-          <h3>Black house ants</h3>
-          <p>Often follow food and water into kitchens, pantries and bathrooms.</p>
-        </div>
-      </article>
-      <article class="species-card">
-        <div class="species-art brown"><span>02 / GARDENS</span><i class="ant-icon"></i></div>
-        <div>
-          <h3>Coastal brown ants</h3>
-          <p>Common in lawns and garden beds, sometimes nesting near paving.</p>
-        </div>
-      </article>
-      <article class="species-card">
-        <div class="species-art argentine"><span>03 / TRAILS</span><i class="ant-icon"></i></div>
-        <div>
-          <h3>Argentine ants</h3>
-          <p>Can form connected colonies and persistent trails around buildings.</p>
-        </div>
-      </article>
-    </div>
+
+  <section class="ant-content tint" id="before-after">
+    <h2>Before and after your ant treatment</h2>
+    <div class="ant-card-grid two"><article><h3>Preparing for your appointment</h3><ul><li>Observe trails and tell us where ants appear.</li><li>Avoid further spraying or disturbing suspected nests.</li><li>Seal exposed food and clear clutter from affected surfaces.</li><li>Provide access to affected rooms and outdoor areas.</li><li>Tell us about previous treatments, children, pets, aquariums and sensitive areas.</li></ul></article>
+      <article><h3>After treatment and follow-up</h3><ul><li>Follow product-specific cleaning and re-entry instructions.</li><li>Avoid removing bait or applying additional insecticides unless advised.</li><li>Continued foraging may occur while ants collect bait.</li><li>Report persistent or renewed activity.</li></ul><p>Some colonies require monitoring or additional visits. We explain recommended follow-up arrangements before proceeding.</p></article>
+      <article class="wide-card"><h3>How to keep ants away</h3><ul><li>Store food in sealed containers and clean spills promptly.</li><li>Repair leaks, keep bins closed and avoid leaving pet food out unnecessarily.</li><li>Manage vegetation touching external walls and seal suitable gaps after assessment.</li></ul><p>Ant activity often increases in Melbourne’s warmer months. Rainfall and dry conditions can also influence movement indoors. Indoor colonies may remain active year-round.</p></article></div>
   </section>
-  <section class="ant-faq">
-    <div><span class="eyebrow">QUICK ANSWERS</span>
-      <h2>Good to know.</h2>
-      <p>Not sure what you’re seeing? We’re happy to talk it through.</p><a href="tel:+61406161308">Call 0406 161 308
-        <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a>
-    </div>
-    <div class="questions">
-      <details open>
-        <summary>How much does ant treatment cost?<span aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg></span></summary>
-        <p>Residential ant treatments start from $180. Your final quote depends on the property and treatment needed.
-        </p>
-      </details>
-      <details>
-        <summary>How soon should I expect results?<span aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg></span></summary>
-        <p>It varies by species and treatment. We’ll explain what to expect and when to contact us.</p>
-      </details>
-      <details>
-        <summary>What about children and pets?<span aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg></span></summary>
-        <p>Tell us about any children, pets or special concerns so we can give you the right preparation and re-entry
-          advice.</p>
-      </details>
-    </div>
+
+  <section class="ant-content" id="species">
+    <h2>Know the ants around your property.</h2>
+    <p class="section-intro">Melbourne is home to several ant species that can become pests around residential and commercial properties. Different species have different nesting habits and feeding preferences, which influence the most suitable treatment approach.</p>
+    <div class="ant-card-grid three"><article *ngFor="let item of species"><h3>{{item.title}}</h3><p>{{item.body}}</p></article></div>
   </section>
-  <section class="ant-quote" id="ant-quote">
-    <div><span class="eyebrow">LET’S FOLLOW THAT TRAIL</span>
-      <h2>Tell us what’s<br>happening.</h2>
-      <p>We’ll help you find the right next step for your Melbourne home or business.</p><a href="tel:+61406161308">0406
-        161 308</a>
+
+  <section class="ant-content tint" id="signs">
+    <h2>Signs you have an ant infestation</h2>
+    <div class="ant-card-grid three"><article *ngFor="let sign of signs"><p>{{sign}}</p></article></div>
+  </section>
+
+  <section class="ant-content" id="diy">
+    <h2>Why DIY ant treatments often fail</h2>
+    <div class="ant-card-grid two"><article><p>Household sprays may kill visible workers without addressing the colony. Missing concealed nests, using products that do not suit the species or interfering with baiting can leave the infestation active. Some species can establish additional nests when disturbed.</p><p>Ants may also return from neighbouring gardens, multiple nesting sites or newly established colonies. Food, moisture and changing weather can contribute to recurring activity. Contact us if activity persists.</p></article>
+      <article><h3>Are they ants or termites?</h3><p>Ants typically have a narrow waist and bent antennae. Winged ants usually have larger front wings than rear wings. Termites generally have a broader waist, straighter antennae and similarly sized wings. If you discover pale insects in timber, mud-like tubes or discarded wings, avoid disturbing the area and arrange a termite inspection.</p></article></div>
+  </section>
+
+  <section class="ant-content tint ant-faq-section" id="faqs">
+    <div class="faq-sidebar"><h2>Ant control FAQs</h2><p>Practical answers about ant inspection, treatment and prevention.</p><aside><b>Have a question?</b><a class="blue-action" href="tel:+61406161308">Call 0406 161 308</a></aside></div>
+    <div class="faq-questions"><details *ngFor="let faq of faqs"><summary>{{faq.question}}<span aria-hidden="true">+</span></summary><p *ngIf="faq.answer">{{faq.answer}}</p></details></div>
+  </section>
+
+  <section class="ant-content" id="locations">
+    <h2>Professional ant control across Melbourne</h2>
+    <p class="section-intro">We provide residential and commercial ant control throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.</p>
+    <div class="ant-card-grid locations-grid"><article *ngFor="let region of locations"><h3>{{region.title}}</h3><div class="suburb-chips"><span *ngFor="let place of region.places">{{place}}</span></div></article></div>
+    <div class="coverage-lookup"><h3>Can’t find your suburb?</h3><p>Search for your Melbourne suburb to check our service coverage.</p><label for="coverage-suburb">Enter your suburb</label><div><input id="coverage-suburb" name="coverage-suburb" placeholder="e.g. Altona North" [(ngModel)]="coverageSuburb"><button type="button" (click)="checkCoverage()">Check coverage</button></div><p *ngIf="coverageResult" role="status">{{coverageResult}}</p><p class="small-note">Coverage is based on metropolitan Melbourne service areas. Appointment times and specialist treatments are subject to confirmation. Locality reference: <a href="https://www.land.vic.gov.au/maps-and-spatial/maps/place-names" target="_blank" rel="noopener">Vicmap</a>.</p></div>
+  </section>
+
+  <section class="ant-content tint" id="other-services">
+    <h2>Other pest control services</h2>
+    <p class="section-intro">Minimum service price from $180. Final quotes depend on property, pest and treatment requirements. Specialist services are subject to availability and authorisation where required.</p>
+    <div class="ant-card-grid three other-services"><article *ngFor="let service of otherServices"><h3>{{service.title}}</h3><p>{{service.summary}}</p><p class="service-price" *ngIf="service.price">{{service.price}}</p><a [routerLink]="service.slug ? ['/services', service.slug] : ['/services']">{{service.slug ? 'Explore service' : 'Explore all services'}}</a></article></div>
+  </section>
+
+  <section class="ant-final-cta" id="ant-quote">
+    <div><h2>A clear next step<br>starts here.</h2><p>Pest control from $180. Get a quote for your property.</p><p>Tell us where you are seeing ants and what you have tried so far. We will talk you through the next step and arrange a suitable treatment quote for your Melbourne home or business.</p><a class="large-phone" href="tel:+61406161308">0406 161 308</a><p>Free personalised quotes · Metropolitan Melbourne<br>Appointments subject to availability.</p></div>
+    <div class="ant-quote-form-card"><h3>Tell us where ants are appearing.</h3><p>We’ll discuss your site, explain the next step and confirm your quote before treatment.</p>
+      <form (ngSubmit)="submitQuote()"><label>Property type *<select name="property" [(ngModel)]="form.property" required><option value="">Select property type</option><option>House</option><option>Unit or apartment</option><option>Business</option><option>Other</option></select></label>
+        <label>What pest problem are you dealing with? *<select name="pest" [(ngModel)]="form.pest" required><option value="">Select your pest problem</option><option>Ants</option><option>Other pest</option></select></label>
+        <div class="ant-form-grid"><label>Your name *<input name="name" [(ngModel)]="form.name" required autocomplete="name"></label><label>Phone *<input name="phone" [(ngModel)]="form.phone" required type="tel" autocomplete="tel" placeholder="e.g. 0400 123 456"></label><label>Email<input name="email" [(ngModel)]="form.email" type="email" autocomplete="email"></label><label>Site address *<input name="address" [(ngModel)]="form.address" required autocomplete="street-address"></label></div>
+        <label>Tell us about your problem<textarea name="message" [(ngModel)]="form.message" rows="3"></textarea></label><button class="blue-action" type="submit">{{submitted ? 'Quote form preview' : 'Request my free quote'}}</button>
+        <p class="small-note" role="status">{{submitted ? 'This website preview does not send or store enquiry details. Call 0406 161 308 to arrange service.' : 'We’ll use your details to respond to this enquiry. Read our privacy information.'}} <a routerLink="/privacy">Privacy</a>.</p>
+      </form><p class="prefer-call">Prefer to talk? <a href="tel:+61406161308">Call 0406 161 308</a></p><a class="quote-link" href="#ant-quote" (click)="scrollToQuote($event)">Request my free quote</a><p>Use the quote form above, or call to talk through the problem.</p>
     </div>
-    <form (ngSubmit)="submitQuote()">
-      <div class="form-intro"><span class="form-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8V5.8z"/><path d="M8.8 12.4 12 9.6l3.2 2.8M9.8 11.6v3.6h4.4v-3.6"/></svg></span>
-        <div>
-          <h3>Request a free quote</h3>
-          <p>We’ll be in touch to discuss your ant problem.</p>
-        </div>
-      </div>
-      <div class="form-fields"><label>Your name<input name="name" [(ngModel)]="form.name" required
-            placeholder="Alex Smith"></label><label>Phone<input name="phone" [(ngModel)]="form.phone" required
-            type="tel" placeholder="0400 123 456"></label><label class="full">Email <small>(optional)</small><input
-            name="email" [(ngModel)]="form.email" type="email" placeholder="you@example.com"></label><label
-          class="full">Where are you seeing ants?<textarea name="message" [(ngModel)]="form.message" rows="2"
-            placeholder="Kitchen, garden, or somewhere else?"></textarea></label></div><button type="submit">{{
-        submitted ? 'Quote form preview' : 'Request my free quote' }} <span aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></span></button><small class="privacy" role="status">{{ submitted ? 'This preview form does not send or store details. Please call 0406 161 308 to arrange service.' : 'This website preview does not send or store enquiry details yet.' }}</small>
-    </form>
   </section>
 </main>

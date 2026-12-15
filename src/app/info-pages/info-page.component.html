@@ -1,0 +1,15 @@
+<main class="info-page" id="main-content">
+  <section class="info-hero">
+    <div><a routerLink="/">Home</a><span aria-hidden="true">/</span><span>{{ page.eyebrow }}</span>
+      <p class="eyebrow">{{ page.eyebrow }}</p><h1>{{ page.title }}</h1><p class="info-intro">{{ page.intro }}</p>
+      <a class="info-action" *ngIf="!isTelephoneAction()" [routerLink]="page.actionPath" [fragment]="page.actionFragment">{{ page.action }}</a>
+      <a class="info-action" *ngIf="isTelephoneAction()" [href]="page.actionPath">{{ page.action }}</a>
+    </div>
+  </section>
+  <section class="info-sections">
+    <article *ngFor="let section of page.sections; let i = index"><span>0{{ i + 1 }}</span><div><h2>{{ section.heading }}</h2><p>{{ section.body }}</p></div></article>
+  </section>
+  <nav class="info-related" aria-label="More A1 information">
+    <a routerLink="/services">Services</a><a routerLink="/service-areas">Service areas</a><a routerLink="/contact">Contact</a>
+  </nav>
+</main>

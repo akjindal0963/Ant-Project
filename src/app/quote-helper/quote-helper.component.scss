@@ -30,9 +30,9 @@
   flex-direction: column;
   max-height: calc(100dvh - 16px);
   overflow: hidden;
-  border: 1px solid rgba(159, 197, 222, .38);
+  border: 1px solid rgba(255, 255, 255, .2);
   border-radius: 20px;
-  background: radial-gradient(ellipse at 100% 0%, rgba(89, 130, 171, .18), transparent 48%), linear-gradient(145deg, #304356, #202f40 78%);
+  background: #20252b;
   color: #f3f8fc;
   box-shadow: 0 22px 58px rgba(2, 15, 27, .42);
   transform-origin: bottom right;
@@ -46,8 +46,8 @@
   gap: 10px;
   min-height: 48px;
   padding: 8px 10px;
-  border-bottom: 1px solid rgba(191, 220, 239, .17);
-  background: rgba(8, 30, 48, .28);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  background: #1d2228;
 }
 
 .helper-brand {
@@ -55,7 +55,7 @@
   align-items: center;
   gap: 8px;
   flex: 1;
-  color: #c2dced;
+  color: #d0d6dd;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: .16em;
@@ -65,8 +65,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #73bde5;
-  box-shadow: 0 0 0 4px rgba(115, 189, 229, .16);
+  background: #1d5fe4;
+  box-shadow: 0 0 0 4px rgba(29, 95, 228, .2);
 }
 
 .toggle-button {

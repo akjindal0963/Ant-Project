@@ -1,0 +1,33 @@
+<main class="locations-page" id="main-content">
+  <section class="locations-hero">
+    <div class="locations-hero-copy">
+      <a routerLink="/">Home</a><span aria-hidden="true">/</span><span>Service areas</span>
+      <p class="eyebrow">MELBOURNE HOMES &amp; BUSINESSES</p>
+      <h1>Pest control across Melbourne.</h1>
+      <p>We discuss service availability for your address before booking. Choose a western Melbourne suburb to find the details to include with your enquiry.</p>
+      <a class="location-primary" routerLink="/" fragment="quote">Check availability</a>
+    </div>
+  </section>
+
+  <section class="locations-list" aria-labelledby="areas-heading">
+    <div class="locations-heading">
+      <p class="eyebrow">WESTERN SUBURBS</p>
+      <h2 id="areas-heading">Choose your suburb.</h2>
+      <p>These pages help you prepare a useful enquiry. We confirm address coverage and appointment availability when you contact us.</p>
+    </div>
+    <div class="location-grid">
+      <a class="location-card" *ngFor="let area of areas" [routerLink]="['/service-areas', area.slug]">
+        <span>{{ area.region }}</span>
+        <h3>{{ area.name }}</h3>
+        <p>Request pest control information for your property.</p>
+        <b>View service area <span aria-hidden="true">↗</span></b>
+      </a>
+    </div>
+  </section>
+
+  <section class="locations-contact">
+    <div><p class="eyebrow">NOT SURE IF WE COVER YOUR ADDRESS?</p><h2>Ask us before you book.</h2></div>
+    <p>Share your suburb and pest concern. We will confirm availability, discuss what is involved and provide the quote before treatment.</p>
+    <a href="tel:+61406161308">Call 0406 161 308</a>
+  </section>
+</main>
