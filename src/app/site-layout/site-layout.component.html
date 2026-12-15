@@ -5,14 +5,14 @@
         class="brand-mark">A<span>1</span></span><span class="brand-name">TERMITE &<br>PEST CONTROL</span></a>
     <nav aria-label="Main navigation">
       <a routerLink="/" fragment="top" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-      <details class="nav-dropdown">
+      <details class="nav-dropdown" (toggle)="onDropdownToggle($event)">
         <summary>Services <span aria-hidden="true">⌄</span></summary>
         <div class="nav-dropdown-panel nav-services-panel">
           <a class="nav-directory-link" routerLink="/services" (click)="closeNavMenus()">All pest control services <span aria-hidden="true">↗</span></a>
           <section *ngFor="let group of serviceGroups"><h2>{{ group.title }}</h2><a *ngFor="let service of group.services" [routerLink]="['/services', service.slug]" (click)="closeNavMenus()">{{ service.title }}</a></section>
         </div>
       </details>
-      <details class="nav-dropdown">
+      <details class="nav-dropdown" (toggle)="onDropdownToggle($event)">
         <summary>Locations <span aria-hidden="true">⌄</span></summary>
         <div class="nav-dropdown-panel nav-locations-panel">
           <a class="nav-directory-link" routerLink="/content/service-areas" (click)="closeNavMenus()">All Melbourne service areas <span aria-hidden="true">↗</span></a>

@@ -123,3 +123,33 @@
 @media (prefers-reduced-motion: reduce) {
   .location-card { transition: none; }
 }
+
+/* Location pages share a refined, high-contrast charcoal and blue system. */
+.locations-hero, .location-detail-hero {
+  background:
+    radial-gradient(ellipse at 84% 25%,rgba(62,119,237,.25),transparent 36%),
+    linear-gradient(125deg,#1b222c,#202a38 62%,#171e28);
+}
+.locations-hero h1, .location-detail-hero h1 { letter-spacing: -.025em; }
+.location-card, .location-service-card, .location-card-grid article, .location-reason-grid article {
+  border-radius: 16px;
+  box-shadow: 0 12px 34px -30px rgba(16,32,57,.42);
+}
+.location-card:hover, .location-service-card:hover, .location-card-grid article:hover, .location-reason-grid article:hover {
+  border-color: rgba(40,104,232,.48);
+  box-shadow: 0 22px 44px -32px rgba(16,32,57,.42);
+}
+.location-pricing { background: radial-gradient(ellipse at 15% 0,rgba(40,104,232,.22),transparent 48%),linear-gradient(125deg,#1b222c,#151b23); }
+.location-faqs details { border-radius: 14px; transition: border-color .18s ease,box-shadow .18s ease; }
+.location-faqs details[open] { border-color: rgba(40,104,232,.4); box-shadow: 0 10px 30px -25px rgba(40,104,232,.65); }
+.location-nearby-links a { background: #fff; }
+
+@media (max-width: 760px) {
+  .locations-hero, .location-detail-hero { padding: 54px 22px; }
+  .location-pricing { border-radius: 0; }
+}
+@media (max-width: 480px) {
+  .location-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .location-card { padding: 21px; }
+  .location-service-grid, .location-card-grid, .location-reason-grid { gap: 12px; }
+}

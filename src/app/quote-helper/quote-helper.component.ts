@@ -10,7 +10,8 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './quote-helper.component.scss'
 })
 export class QuoteHelperComponent implements AfterViewInit {
-  expanded = typeof window === 'undefined' || window.innerWidth > 760;
+  // Start compact so the floating panel never competes with the hero or forms.
+  expanded = false;
   left: number | null = null;
   top: number | null = null;
   private dragStartX = 0;

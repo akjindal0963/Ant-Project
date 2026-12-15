@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, HostListener, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
@@ -9,7 +9,7 @@ import { filter, Subscription } from 'rxjs';
 @Component({ selector: 'app-site-layout', standalone: true, imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
 export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   readonly serviceGroups = serviceGroups;
-  readonly locationGroups = serviceAreaGroups.map(region => ({ region, areas: serviceAreas.filter(area => area.region === region && area.slug !== 'caroline-springs') }));
+  readonly locationGroups = serviceAreaGroups.map(region => ({ region, areas: serviceAreas.filter(area => area.region === region) }));
   private revealObserver?: IntersectionObserver;
   private revealFrame = 0;
   private navigationSubscription: Subscription;
@@ -78,5 +78,27 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
 
   closeNavMenus(): void {
     document.querySelectorAll<HTMLDetailsElement>('.site-header .nav-dropdown[open]').forEach(menu => menu.open = false);
+  }
+
+  onDropdownToggle(event: Event): void {
+    const opened = event.currentTarget as HTMLDetailsElement;
+    if (!opened.open) return;
+    document.querySelectorAll<HTMLDetailsElement>('.site-header .nav-dropdown[open]').forEach(menu => {
+      if (menu !== opened) menu.open = false;
+    });
+  }
+
+  @HostListener('document:click', ['$event'])
+  closeMenusOnOutsideClick(event: MouseEvent): void {
+    const target = event.target;
+    if (target instanceof Element && !target.closest('.site-header .nav-dropdown')) this.closeNavMenus();
+  }
+
+  @HostListener('document:keydown.escape')
+  closeMenusOnEscape(): void {
+    const openMenu = document.querySelector<HTMLDetailsElement>('.site-header .nav-dropdown[open]');
+    if (!openMenu) return;
+    this.closeNavMenus();
+    openMenu.querySelector<HTMLElement>('summary')?.focus();
   }
 }

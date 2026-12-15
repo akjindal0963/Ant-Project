@@ -6,3 +6,30 @@ h1 { margin: 0 0 14px; font: 400 clamp(40px,5vw,60px)/1.1 var(--font-display); }
 ul { display: grid; gap: 12px; margin: 28px 0; padding-left: 22px; color: #59636f; line-height: 1.65; }
 a { color: #1d5fe4; }
 .credits-back { display: inline-flex; margin-top: 10px; font-weight: 600; }
+
+/* Keep utility pages inside the same polished visual system as the main routes. */
+.credits-page {
+  position: relative;
+  width: min(920px, calc(100% - 40px));
+  margin: 48px auto;
+  padding: clamp(30px, 6vw, 64px);
+  border: 1px solid #e1e6ed;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 100% 0, rgba(29,95,228,.08), transparent 38%), #fff;
+  box-shadow: 0 28px 70px -54px rgba(20, 35, 56, .38);
+}
+.credits-page .eyebrow { color: #1d5fe4; }
+.credits-page h1 { color: #20252b; letter-spacing: -.025em; }
+.credits-page ul { gap: 0; padding: 0; list-style: none; }
+.credits-page li { padding: 15px 0; border-bottom: 1px solid #e6eaf0; color: #59636f; }
+.credits-page li a { transition: color .18s ease; }
+.credits-page li a:hover,.credits-back:hover { color: #174fc1; }
+.credits-back { min-height: 46px; align-items: center; padding: 0 17px; border-radius: 10px; color: #fff; background: #1d5fe4; transition: background .18s ease, transform .18s ease; }
+.credits-back:hover { color: #fff; background: #174fc1; transform: translateY(-2px); }
+@media (max-width: 560px) {
+  .credits-page { margin: 22px auto; border-radius: 18px; }
+  .credits-page li { line-height: 1.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .credits-page li a,.credits-back { transition: none; }
+}

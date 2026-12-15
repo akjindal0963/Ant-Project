@@ -6,7 +6,7 @@
     --ink: #ffffff;
     --ink-soft: #e5e9ee;
     --muted: #c6cdd5;
-    --link: #1d5fe4;
+    --link: #2868e8;
     --hairline: #d5dbe2;
     --field-line: #b9c3ce;
     --ice-panel: #f3f5f7;
@@ -37,7 +37,7 @@
 
     /* Accent tokens retain legacy names for component compatibility */
     --brass-300: #8db4ff;
-    --brass-500: #1d5fe4;
+    --brass-500: #2868e8;
     --brass-700: #c5d9ff;
     --midnight: #242a31;
     --midnight-deep: #1d2228;
@@ -59,15 +59,15 @@
     --grad-mist: #f6f7f9;
 
     /* Navy Buttons */
-    --grad-ink: #1d5fe4;
+    --grad-ink: #2868e8;
 
     --grad-ink-hover: #174fca;
 
-    --grad-action: #1d5fe4;
-    --grad-action-hover: #174fca;
+    --grad-action: #2868e8;
+    --grad-action-hover: #1e56c7;
 
     /* Gold Accents */
-    --grad-brass: #1d5fe4;
+    --grad-brass: #2868e8;
 
     /* Dark Sections */
     --grad-night: #20252b;
@@ -89,6 +89,20 @@
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+}
+
+/* Shared premium finish: cool whites, confident charcoal, crisp blue details. */
+:root {
+    --brand-charcoal: #1b222c;
+    --brand-charcoal-deep: #151b23;
+    --brand-blue: #2868e8;
+    --brand-blue-soft: #edf3ff;
+    --surface-page: #ffffff;
+    --surface-raised: #ffffff;
+    --surface-muted: #f4f6f9;
+    --line-on-light: #e1e6ed;
+    --shadow-card: 0 18px 48px -34px rgba(15, 29, 52, .38);
+    --shadow-card-hover: 0 24px 56px -32px rgba(15, 29, 52, .48);
 }
 
 .form-validation {
@@ -114,6 +128,8 @@ body {
     font-size: 17px;
     line-height: 1.65;
     background: var(--surface-page);
+    color: #202833;
+    accent-color: var(--brand-blue);
 }
 
 /* Scroll reveal and touch feedback work on mobile as well as desktop. */
@@ -303,4 +319,50 @@ a:focus-visible,
 button:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
+}
+
+/* Consistent, quiet motion for cards and controls across page types. */
+:where(.service-card, .location-card, .location-service-card, .location-card-grid article,
+    .location-reason-grid article, .coverage-grid article, .steps-grid article,
+    .questions details, .faq-list details, .copy-faq, .location-faqs details,
+    .info-sections article) {
+    transition: transform .24s cubic-bezier(.2,.75,.25,1), box-shadow .24s ease,
+        border-color .24s ease, background-color .24s ease;
+}
+
+:where(.service-card, .location-card, .location-service-card, .location-card-grid article,
+    .location-reason-grid article, .coverage-grid article, .steps-grid article,
+    .info-sections article):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 44px -32px rgba(18, 38, 70, .38);
+    border-color: rgba(40, 104, 232, .42);
+}
+
+:where(.home-area-links, .location-shortcuts, .location-nearby-links) a {
+    transition: color .18s ease, border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+:where(.home-area-links, .location-shortcuts, .location-nearby-links) a:hover {
+    transform: translateY(-1px);
+}
+
+@keyframes blue-drift {
+    0%, 100% { transform: translate3d(0,0,0) scale(1); }
+    50% { transform: translate3d(0,-10px,0) scale(1.025); }
+}
+
+@media (max-width: 600px) {
+    body { font-size: 16px; }
+    :where(button, .primary-action, .phone-action, .home-quote, .header-phone, .header-quote) {
+        min-height: 46px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(.service-card, .location-card, .location-service-card, .location-card-grid article,
+        .location-reason-grid article, .coverage-grid article, .steps-grid article,
+        .info-sections article, .home-area-links a, .location-shortcuts a,
+        .location-nearby-links a) {
+        transition: none;
+    }
 }
