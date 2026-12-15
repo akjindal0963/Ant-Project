@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { servicePages, ServicePageData } from './service-pages.data';
@@ -15,6 +15,7 @@ import { servicePages, ServicePageData } from './service-pages.data';
 export class ServicePageComponent {
   service?: ServicePageData;
   form = { name: '', phone: '', email: '', message: '' };
+  submissionAttempted = false;
   submitted = false;
 
   constructor(route: ActivatedRoute, title: Title, meta: Meta) {
@@ -23,11 +24,17 @@ export class ServicePageComponent {
       title.setTitle(this.service ? `${this.service.title} | A1 Termite & Pest Control` : 'Service not found | A1 Termite & Pest Control');
       meta.updateTag({ name: 'description', content: this.service ? `${this.service.summary} Contact A1 Termite & Pest Control to discuss service availability and request a quote.` : 'Explore pest and termite services from A1 Termite & Pest Control in Melbourne.' });
       this.form.message = this.service ? `I am interested in ${this.service.title.toLowerCase()}. ` : '';
+      this.submissionAttempted = false;
       this.submitted = false;
     });
   }
 
-  submitQuote(): void {
+  submitQuote(quoteForm: NgForm): void {
+    this.submissionAttempted = true;
+    if (quoteForm.invalid) {
+      quoteForm.control.markAllAsTouched();
+      return;
+    }
     this.submitted = true;
   }
 }

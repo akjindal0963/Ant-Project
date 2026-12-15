@@ -1,0 +1,59 @@
+<main class="source-page" id="main-content" *ngIf="page as content; else unavailable">
+  <header class="source-hero">
+    <div class="source-hero-inner">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span><a routerLink="/services">Services</a><span aria-hidden="true">/</span><span>{{ content.sourceLabel }}</span></nav>
+      <p class="eyebrow">A1 TERMITE &amp; PEST CONTROL <span aria-hidden="true">·</span> MELBOURNE</p>
+      <h1>{{ content.title }}</h1>
+      <div class="hero-actions"><a class="primary-action" href="#quote" *ngIf="hasQuoteForm">Get a free quote <span aria-hidden="true">↗</span></a><a class="phone-action" href="tel:+61406161308">Call 0406 161 308</a></div>
+    </div>
+    <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span><b>A1</b></div>
+  </header>
+
+  <article class="source-copy">
+    <aside class="draft-notice" *ngIf="content.pageNumber === 29 || content.pageNumber === 30"><strong>Draft for business and legal review.</strong> Please confirm the business details, data practices and service terms before publishing this page.</aside>
+    <aside class="draft-notice" *ngIf="content.pageNumber === 13"><strong>Publication check needed.</strong> Confirm beekeeper arrangements, available expertise and any required authorisations before offering live relocation.</aside>
+    <aside class="draft-notice" *ngIf="content.pageNumber === 18"><strong>Publication check needed.</strong> Confirm ornamental plant permissions and the exact service scope before offering this work.</aside>
+    <aside class="draft-notice" *ngIf="content.pageNumber === 19"><strong>Do not publish until verified.</strong> Confirm a current Wildlife Controller Licence and permitted possum work before offering this service.</aside>
+    <aside class="draft-notice" *ngIf="content.pageNumber === 23"><strong>Publication check needed.</strong> Verify training, product accreditation, applicable building requirements and documentation for each offered system.</aside>
+    <aside class="draft-notice" *ngIf="content.pageNumber === 24"><strong>Publication check needed.</strong> Confirm the inspection agreement, reporting scope, qualifications and cover before accepting pre-purchase bookings.</aside>
+    <ng-container *ngFor="let item of content.items">
+      <h2 *ngIf="item.type === 'heading'">{{ item.text }}</h2>
+      <p class="copy-paragraph" *ngIf="item.type === 'paragraph'">{{ item.text }}</p>
+      <ul class="copy-list" *ngIf="item.type === 'list'"><li *ngFor="let entry of item.items">{{ entry }}</li></ul>
+      <details class="copy-faq" *ngIf="item.type === 'faq'"><summary>{{ item.question }}<span aria-hidden="true">+</span></summary><p>{{ item.text }}</p></details>
+      <div class="copy-cta" *ngIf="item.type === 'cta'"><a class="primary-action" *ngIf="hasQuoteForm" href="#quote">{{ item.text }} <span aria-hidden="true">↗</span></a><a class="primary-action" *ngIf="!hasQuoteForm" routerLink="/contact">{{ item.text }} <span aria-hidden="true">↗</span></a></div>
+    </ng-container>
+    <section class="location-directory" *ngIf="content.pageNumber === 26" aria-label="Melbourne locations">
+      <div class="location-region" *ngFor="let group of locationGroups">
+        <h2>{{ group.region }}</h2>
+        <nav class="location-shortcuts" [attr.aria-label]="group.region">
+          <a *ngFor="let area of group.areas" [routerLink]="['/service-areas', area.slug]">{{ area.name }}</a>
+        </nav>
+      </div>
+    </section>
+  </article>
+
+  <section class="quote-section" id="quote" *ngIf="hasQuoteForm || content.pageNumber === 28">
+    <div class="quote-intro"><p class="eyebrow">{{ content.pageNumber === 28 ? 'CONTACT A1' : 'YOUR NEXT STEP' }}</p><h2>{{ content.pageNumber === 28 ? 'Request a free quote.' : 'Tell us what you have noticed.' }}</h2><p>Share the property suburb and a brief description of the pest activity. We can discuss the service and appointment options.</p><a href="tel:+61406161308">0406 161 308</a></div>
+    <form class="quote-form" #quoteForm="ngForm" (ngSubmit)="submitQuote(quoteForm)">
+      <h3>Tell us what’s happening.</h3>
+      <div class="form-grid">
+        <label>Full name <span>*</span><input name="name" [(ngModel)]="form.name" required autocomplete="name"></label>
+        <label>Phone number <span>*</span><input name="phone" [(ngModel)]="form.phone" required type="tel" autocomplete="tel"></label>
+        <label>Email address <small>(optional)</small><input name="email" [(ngModel)]="form.email" type="email" autocomplete="email"></label>
+        <label>Suburb or postcode <span>*</span><input name="suburb" [(ngModel)]="form.suburb" required autocomplete="postal-code"></label>
+        <label>Pest or service required <span>*</span><select name="service" [(ngModel)]="form.service" required><option value="" disabled>Select a service</option><option *ngFor="let option of pestOptions" [value]="option">{{ option }}</option></select></label>
+        <label>Property type<select name="propertyType" [(ngModel)]="form.propertyType"><option value="">Select property type</option><option>Home</option><option>Business</option><option>Rental</option><option>Other</option></select></label>
+        <label class="full">Additional details <small>(optional)</small><textarea name="details" [(ngModel)]="form.details" rows="4"></textarea></label>
+      </div>
+      <button type="submit">Request My Free Quote <span aria-hidden="true">↗</span></button>
+      <p class="form-validation" role="alert" *ngIf="submissionAttempted && quoteForm.invalid">Please complete the required fields to preview your enquiry.</p>
+      <p class="privacy-note">This preview form does not send or store your details yet. In the published form, details will be used to respond to your enquiry. See our <a routerLink="/privacy">Privacy Policy</a>.</p>
+      <p class="form-status" role="status" *ngIf="submitted">This preview form does not send enquiries yet. Please call 0406 161 308 to arrange a service.</p>
+    </form>
+  </section>
+
+  <footer class="source-related"><a *ngFor="let link of relatedLinks" [routerLink]="link.path">{{ link.label }}</a><a routerLink="/services">Explore all services</a><a routerLink="/service-areas">Service areas</a><a routerLink="/contact">Contact A1</a></footer>
+</main>
+
+<ng-template #unavailable><main class="source-missing"><p class="eyebrow">PAGE NOT FOUND</p><h1>We couldn’t find that page.</h1><p>The page may have moved. Return to our homepage, explore our services or contact us for help.</p><a class="primary-action" routerLink="/">Return to the homepage <span aria-hidden="true">↗</span></a><a routerLink="/services">Explore services</a></main></ng-template>

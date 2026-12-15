@@ -1,0 +1,8 @@
+:host { display: block; }
+.credits-page { min-height: 60vh; width: min(900px,88%); margin: auto; padding: 78px 0; color: #20252b; }
+.eyebrow { margin: 0 0 16px; color: #1d5fe4; font-size: 12px; font-weight: 600; letter-spacing: .16em; }
+h1 { margin: 0 0 14px; font: 400 clamp(40px,5vw,60px)/1.1 var(--font-display); }
+.credits-page>p:not(.eyebrow) { color: #59636f; font-size: 17px; line-height: 1.7; }
+ul { display: grid; gap: 12px; margin: 28px 0; padding-left: 22px; color: #59636f; line-height: 1.65; }
+a { color: #1d5fe4; }
+.credits-back { display: inline-flex; margin-top: 10px; font-weight: 600; }

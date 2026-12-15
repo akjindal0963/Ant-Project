@@ -1,107 +1,105 @@
 # A1 website content migration audit
 
-## Source inventory and limits
+## Sources reviewed
 
-All nine Markdown files in the project root were read. No Markdown files were found in subdirectories.
+All Markdown files in the project root and the revised Word document were reviewed. The DOCX contains 30 page briefs, shared navigation and footer copy, form text, launch notes, and editorial references.
 
-| Source file | Purpose and use in this migration |
+| Source | Purpose in this migration |
 |---|---|
-| `writing-block.md` | Canonical revised homepage copy, section order, six service cards, four reasons to choose A1, four step process, quote guidance, termite feature, residential and commercial content, Melbourne service area copy, six FAQs, final CTA, form fields, footer links and homepage SEO. |
-| `deep-research-report.md` | Site architecture and SEO recommendations, service page content structure, selected suburbs, technical/accessibility guidance, and restrictions against unsupported claims. It explicitly says it did not use the Wix prototype as a source. Recommendations are not represented as existing Wix copy. |
-| `brand-spec.md` | Charcoal, electric blue, white and cool gray palette; Marcellus/Jost type pairing; natural color photography; content and claim rules. |
-| `SKILL.md` | Landing page structure, accessibility, metadata, branded 404, content and interaction review guidance. |
-| `SKILL 1.md` | Existing project design preservation, brand and asset rules, no fabricated proof, responsive and content handling guidance. |
-| `SKILL 3.md` | Gesture and motion guidance for the existing draggable quote helper. It does not contain website copy. |
-| `PROJECT_CONTEXT.md` | Existing Angular application architecture, routes, implemented pages and known limitations. |
-| `TASKS.md` | Existing implementation checklist, completed work and open launch requirements. |
-| `README.md` | Project identifier only. |
+| `A1_Website_Content_Revised.docx` | Primary page-by-page content source: 30 pages, SEO titles/descriptions, public copy, FAQs, CTAs, form fields, shared footer/navigation text, and publication notes. |
+| `writing-block.md` | Earlier approved homepage copy and page structure. It informed the existing visual homepage and remains a secondary content source where the newer DOCX says to preserve the approved homepage. |
+| `deep-research-report.md` | Service architecture, suburb recommendations, SEO and technical guidance; recommendations are distinguished from approved claims and copy. |
+| `brand-spec.md` | Existing palette, type and image direction. The current site theme was retained. |
+| `SKILL.md`, `SKILL 1.md`, `SKILL 3.md` | Page structure, accessibility, interaction, responsive design and project-preservation guidance. |
+| `PROJECT_CONTEXT.md`, `TASKS.md`, `README.md` | Application architecture, prior implementation and project notes. |
 
-The referenced live URL (`https://headless-lqlkqphmajl-bansalaakash13-140e.wix-site-host.com/ants.html`) could not be opened by the available web tool. The repository contains a full-page screenshot of the Ant Control page and a top-page crop. The screenshot makes section copy and the ten FAQ questions visible, but only the first FAQ answer is expanded. The earlier `A1_Website_Content_Revised.docx` mentioned in project history is not present in this workspace. Consequently, the audit does not claim that hidden FAQ answers or pages absent from the screenshots match Wix. They are flagged below.
+The reference Wix URL could not be accessed by the available browser/web tools in this session. The user supplied screenshots, but they do not expose the full set of pages or collapsed answers. As a result, this audit verifies against the DOCX and Markdown and does not claim a full Wix-to-app comparison. No absent Wix copy was invented.
 
-## Content-to-component map
+## Source-to-component map
 
-| Source area | Application destination |
+| Source content | New application location |
 |---|---|
-| Revised homepage, service cards, reasons to choose A1, process, pricing, termite feature, property types, service areas, FAQs, final CTA and SEO | `src/app/home/home.component.html`, `home.component.ts`, `home.component.scss`, and homepage metadata in `home.component.ts` |
-| Ant Control screenshot: hero, source explanation, risks, methods, process, price, commercial work, preparation/aftercare, species, signs, DIY limitations, FAQs, suburbs, other services and final CTA | `src/app/ant-page/ant-page.component.html`, `.ts`, `.scss` |
-| Research service architecture and individual service topics | `src/app/services/services-index.component.*`, `src/app/service-page/service-pages.data.ts`, and `service-page.component.*` |
-| Research priority suburbs | `src/app/locations/locations.data.ts`, `locations-index.component.*`, and `location-page.component.*` |
-| Research recommendations for About, Pricing, Contact and legal pages | `src/app/info-pages/info-pages.data.ts` and `info-page.component.*` |
-| Shared navigation and footer links | `src/app/site-layout/site-layout.component.html` and `.ts` |
+| Homepage structure, hero, service areas, FAQs, enquiry form | `src/app/home/home.component.html`, `.ts`, `.scss` |
+| All 30 DOCX page briefs, extracted public-facing copy, SEO titles and descriptions | `src/app/source-content/source-pages.data.ts` and `source-content-page.component.*` |
+| 23 pest, termite and property service pages | `/services/:slug` routes, rendered from DOCX records by `SourceContentPageComponent` |
+| About, FAQs, contact, privacy and terms legacy paths | `/about`, `/faqs`, `/contact`, `/privacy`, `/terms` redirect to DOCX page content |
+| Service-area brief and five suburb pages | `/service-areas` DOCX page; `/service-areas/{melton,caroline-springs,tarneit,truganina,werribee}` retain the research-priority pages |
+| Header, navigation and shared footer links | `src/app/site-layout/site-layout.component.html` |
+
+`source-pages.data.ts` keeps the source order and content blocks, FAQs, CTAs and metadata. Developer-only editorial notes and keyword/image instructions are not shown as customer copy. Pages that the DOCX says require validation display a concise publication check notice. Privacy and terms are marked as drafts.
 
 ## Required section comparison
 
-`Not captured` means that the available Wix screenshot does not show that page/section. It does not mean Wix lacks it. Status `Partial` is used where copy, destinations, business facts or reference evidence remain incomplete.
+“Not verifiable” in the Original Website column means the live Wix reference could not be retrieved. It does not mean that the Wix page lacks the content. The Ant page screenshot is partial evidence only.
 
 | Section | In Original Website | In Markdown | In New Website | Status |
 |---|---|---|---|---|
-| Hero | Yes, Ant Control screenshot | Yes, homepage brief and research page pattern | Yes, Home and Ant Control | Partial |
-| Treatment methods | Yes, Ant Control screenshot | Yes, service page structure recommends treatment options | Yes, five method cards | Complete for visible Ant screenshot |
-| Process | Yes, Ant Control screenshot | Yes, four homepage steps and service page structure | Yes, four Home steps and eight Ant inclusions | Complete for visible copy |
-| Pricing | Yes, Ant Control screenshot | Yes, quote factors and no invented prices | Yes, Ant factors and selected general-service $180 qualifier | Partial: confirm business pricing before publishing |
-| Commercial services | Yes, Ant Control screenshot | Yes, homepage commercial content and commercial service architecture | Yes, Home, service detail and Ant commercial content | Complete for provided copy; operational claims need confirmation |
-| Before and after | Yes, Ant Control screenshot | Yes, preparation/aftercare themes | Yes, preparation, post-treatment and prevention lists | Complete for visible copy |
-| Ant species | Yes, Ant Control screenshot | No species list in homepage brief | Yes, six species cards and descriptions | Complete for visible copy |
-| Signs of infestation | Yes, Ant Control screenshot | Yes, termite signs; no ant signs list | Yes, seven Ant activity signs and termite feature | Complete for visible Ant list |
-| DIY treatment limitations | Yes, Ant Control screenshot | No dedicated homepage section | Yes, DIY limitations and ant/termite identification | Complete for visible copy |
-| FAQs | Yes, Ant Control screenshot | Yes, six general homepage FAQs | Yes, six Home FAQs; ten Ant questions and one visible answer | Partial: nine Wix Ant answers are hidden/unverifiable |
-| Service locations | Yes, Ant Control screenshot | Yes, Melbourne regions and five priority suburb pages | Yes, five priority suburb pages and five Ant region groups | Partial: only the five research-priority suburbs have individual pages; remaining screenshot chips are coverage labels |
-| Other services | Yes, Ant Control screenshot | Yes, six primary services and additional flea/general/commercial services | Yes, six Home cards, 23 service topics and 16 Ant cards | Partial: service availability and specialist scope need business confirmation |
-| Footer and final CTA | Yes, Ant Control screenshot | Yes, CTA fields, privacy note, contact and footer links | Yes, shared footer and Ant/Home CTA forms | Partial: forms are preview-only |
+| Hero | Not verifiable beyond supplied screenshots | Yes | Yes; home title, intro and service CTA are present | Complete against DOCX; Wix parity unverified |
+| Treatment methods | Not verifiable beyond supplied screenshots | Yes, primarily service structure/recommendations | Yes; pest-specific options are in the corresponding page copy | Complete against DOCX |
+| Process | Not verifiable | Yes | Yes; four homepage steps are preserved | Complete against DOCX |
+| Pricing | Not verifiable | Yes | Yes; selected general treatments from $180, quote factors and specialist exclusions are present | Complete against DOCX; confirm GST and unavoidable charges before publishing |
+| Commercial services | Not verifiable | Yes | Yes; industries, site planning, schedules, records and FAQs are present | Complete against DOCX |
+| Before and after | Not verifiable | Yes | Yes; service-specific preparation, aftercare and follow-up copy is present | Complete against DOCX |
+| Ant species | Not verifiable | Partial | Source copy discusses species differences and examples; no unsupported species-card descriptions were added | Complete against DOCX; screenshot parity unverified |
+| Signs of infestation | Not verifiable | Yes | Yes; pest-specific signs and termite warning signs are present | Complete against DOCX |
+| DIY treatment limitations | Not verifiable | Partial | Yes; source cautions are preserved on relevant pest pages | Complete against DOCX |
+| FAQs | Not verifiable; collapsed answers unavailable | Yes | Yes; homepage has 8; pest/service briefs have 3 each where supplied; central FAQ page has 12 | Complete against DOCX; Wix answers unverified |
+| Service locations | Not verifiable | Yes | Yes; metropolitan regions and listed suburbs plus 5 research-priority suburb routes | Complete against supplied content; actual coverage needs owner confirmation |
+| Other services | Not verifiable | Yes | Yes; all 23 DOCX pest, termite and property service pages are linked from the service directory | Complete against DOCX |
+| Footer and final CTA | Not verifiable | Yes | Yes; phone, service links, legal links and quote entry points are present | Complete against DOCX; published lead handling still needs a live endpoint |
 
-## Paragraph, list, card and FAQ verification
+## Thirty-page coverage and item-level checks
 
-### Homepage (`writing-block.md`)
+For pages 2–30, the renderer includes each public copy block in source order, retains source subheadings, displays supplied question/answer pairs as accessible disclosure items, and links the source CTA to a working form or contact route. `FAQs` below is the count of individual Q&A pairs extracted, not the count of headings.
 
-| Content item | Source detail | New website state |
-|---|---|---|
-| Hero | H1 “Pest Control Melbourne for Homes & Businesses”; tailored solutions statement; pest examples; Melbourne coverage, clear advice, upfront quotes, flexible appointments; quote/call actions; send a photo note; four trust highlights | Present, with source text incorporated. Phone number is the existing project/reference number. |
-| Service cards | Ant, Cockroach, Spider, Rodent, Termite, Bed Bug; descriptions and descriptive CTA per card | Six cards present. The additional-services sentence now links to flea treatments, general pest control and ongoing commercial pest management. |
-| Why choose A1 | Identify problem; match treatment to pest; clear quote/scope; prevention and aftercare | All four headings and paragraphs added to Home. |
-| Process | Tell us; assess/recommend; treat; aftercare/prevention | All four original steps added to Home. |
-| Pricing | Factors: pest, size, infestation, access, treatment; explain cost before chargeable work | Present. No homepage price claim is added from this block. |
-| Termite feature | Possible mud tubes, timber damage/surface changes and discarded wings; avoid disturbance; arrange assessment | Present. |
-| Residential | Homeowners, renters and property managers; examples of kitchen ants, appliance cockroaches and roof rodents | Present in the residential coverage content. |
-| Commercial | Commercial premises; recommendations depend on pest/property/operation; one-off and ongoing work | Present in commercial content and service detail. |
-| Service area | Melbourne west, north, east, southeast; confirm coverage by suburb | Present with coverage qualification and suburb navigation. Five unique suburb pages are present as the research priority set. |
-| Home FAQs | All six original questions are present; answers cover price, children/pets, leaving during service, duration, same-day availability and photos | Six questions and answers are present. The current copy is semantically aligned, though not every sentence is verbatim to the source. Same-day remains conditional. |
-| Final CTA and fields | Contact/inspection invitation; required pest, suburb, name, mobile; optional details and photo; privacy statement | Pest, suburb, name, mobile, details and photo controls are present. Submission is explicitly preview-only and does not transmit or store. |
-| Footer | Quick links, seven named services, contact, Privacy Policy, Terms & Conditions | Shared footer has the main page links, contact number, privacy, terms and all seven named service links. |
-| SEO | Title, description, primary H1 and keyword themes | Unique Home title and meta description are set. The source keyword list is not rendered as content, appropriately. |
+| # | DOCX page / route | Copy blocks | FAQs | CTA | New website status |
+|---:|---|---:|---:|---:|---|
+| 01 | Home `/` | 41 | 8 | 6 | Main visual homepage retained; DOCX hero, 6 differentiators, 4 process steps and all 8 FAQs migrated. Service links point to full source pages. |
+| 02 | About `/about` | 8 | 0 | 1 | Complete |
+| 03 | General Pest Control `/services/general-pest-control` | 8 | 3 | 1 | Complete |
+| 04 | Residential `/services/residential-pest-control` | 13 | 3 | 1 | Complete |
+| 05 | Commercial `/services/commercial-pest-control` | 9 | 3 | 1 | Complete |
+| 06 | Ants `/services/ant-control` | 9 | 3 | 1 | Complete |
+| 07 | Cockroaches `/services/cockroach-control` | 8 | 3 | 1 | Complete |
+| 08 | Rodents `/services/rodent-control` | 6 | 3 | 1 | Complete |
+| 09 | Spiders `/services/spider-control` | 6 | 3 | 1 | Complete |
+| 10 | Bed Bugs `/services/bed-bug-control` | 6 | 3 | 1 | Complete |
+| 11 | Fleas & Ticks `/services/flea-control` | 6 | 3 | 1 | Complete |
+| 12 | Wasps `/services/wasp-control` | 6 | 3 | 1 | Complete |
+| 13 | Bees `/services/bee-management` | 6 | 3 | 1 | Complete; publication check notice included |
+| 14 | Silverfish `/services/silverfish-control` | 6 | 3 | 1 | Complete |
+| 15 | Carpet Beetles `/services/carpet-beetle-control` | 4 | 3 | 1 | Complete |
+| 16 | Carpet Moths `/services/carpet-moth-control` | 6 | 3 | 1 | Complete |
+| 17 | Millipedes `/services/millipede-control` | 6 | 3 | 1 | Complete |
+| 18 | Mealybugs `/services/mealybug-control` | 5 | 3 | 1 | Complete; permissions/scope check notice included |
+| 19 | Possums `/services/possum-management` | 6 | 3 | 1 | Complete; blocked from publication pending wildlife licence verification |
+| 20 | Termite Inspections `/services/termite-inspections` | 7 | 3 | 1 | Complete |
+| 21 | Termite Treatments `/services/termite-treatment` | 8 | 3 | 1 | Complete |
+| 22 | Termite Prevention `/services/termite-prevention` | 7 | 3 | 1 | Complete |
+| 23 | Termite Systems `/services/termite-barriers` | 6 | 3 | 1 | Complete; training/system verification notice included |
+| 24 | Pre-purchase `/services/pre-purchase-inspection` | 6 | 3 | 1 | Complete; reporting/qualification verification notice included |
+| 25 | End-of-Lease `/services/end-of-lease-pest-control` | 5 | 3 | 1 | Complete |
+| 26 | Service Areas `/service-areas` | 9 | 0 | 1 | Complete; five suburb-detail routes retained |
+| 27 | FAQs `/faqs` | 1 | 12 | 1 | Complete |
+| 28 | Contact `/contact` | 7 | 0 | 0 | Complete; shared quote form fields and preview-only behavior implemented |
+| 29 | Privacy `/privacy` | 7 | 0 | 0 | Draft copy present with business/legal review notice |
+| 30 | Terms `/terms` | 7 | 0 | 0 | Draft copy present with business/legal review notice |
 
-### Ant Control screenshot
+The service-area detail pages for Melton, Caroline Springs, Tarneit, Truganina and Werribee are additional pages recommended in the research brief, not separate page briefs in the DOCX. Their content remains coverage-qualified and should be confirmed against the business’s actual service boundary.
 
-| Visible source item | New website state |
-|---|---|
-| Hero heading, explanatory copy, selected-treatment $180 note, phone/quote CTA and residential/commercial highlights | Present. Screenshot’s quote form appears at the top beside the hero; new page retains a full form at the final CTA and a hero quote link. |
-| “Get rid of ants at the source” three explanatory cards | Three cards present. |
-| “Why ant control should not wait” six cards: Food contamination; Expanding colonies; Hidden infestations; Electrical & appliance problems; Bites & stings; Business hygiene concerns | All six headings and visible descriptions present. |
-| Five professional treatment method cards | All five headings and descriptions present. |
-| Eight service inclusion cards | All eight headings and visible descriptions present. |
-| Ant price card and five pricing factors | Present, with screenshot’s selected-general-treatment caveat. |
-| Commercial introduction and five business cards | Present, including food businesses, offices/retail/warehouses, schools/childcare, ongoing management and flexible appointments. |
-| Preparation, aftercare/follow-up and prevention lists | All visible bullet items and accompanying paragraph present. |
-| Six ant species cards | All six visible names and descriptions present. |
-| Seven signs | Seven visible signs present. |
-| DIY limitations and ant-vs-termite comparison | Both visible paragraphs present. |
-| Ten Ant FAQ questions | All ten visible questions present. Only the first answer is visible in the screenshot and is migrated; other answers remain unavailable. |
-| Five Melbourne region groups and suburb names | Five groups and the visible suburb chips are present. Only the five research-priority suburbs have dedicated pages; the rest are non-clickable coverage labels. |
-| Other service cards | Sixteen screenshot cards (15 services and all-services card) are present with descriptions and displayed starting-price notes. Those prices and specialist availability must be confirmed before publication. |
-| Final CTA, call, quote form and privacy link | Present; form remains preview-only. |
+## Shared content, links and form behavior
 
-## Other pages and research recommendations
+- Source page paths and prior project paths route to the corresponding content (`/about-us`, `/faqs`, `/contact-us`, `/privacy-policy`, `/terms-and-conditions`, and original pest/termite URLs included).
+- The accessible shared quote form includes name, phone, optional email, suburb/postcode, service, property type and optional details. Service pages preselect their service.
+- The current app is a prototype: the form validates and displays a local preview message but does not transmit or store leads. The privacy notice says this plainly; no success message falsely claims receipt.
+- Phone CTAs use `tel:+61406161308`. Page CTAs link to the relevant quote form or contact page. Related service links are rendered on service pages.
+- Footer includes service, FAQ, location, contact, privacy and terms navigation. The mobile helper remains part of the existing layout.
+- Five individual suburb routes are preserved from the earlier research-led implementation; no branch addresses, local testimonials or suburb-specific operating claims were fabricated.
 
-- The service directory and reusable detail page contain 23 pest, termite and property-service topics. Several are recommended architecture from `deep-research-report.md`, not verified original Wix page copy. The missing DOCX/live pages prevent a source-faithful paragraph comparison for those routes.
-- The five individual location pages cover Melton, Caroline Springs, Tarneit, Truganina and Werribee, the report’s initial priority suburbs. Their copy correctly asks A1 to confirm address availability and does not fabricate local jobs, reviews or suburb-specific property facts.
-- About, Pricing, Contact, Privacy and Terms pages exist. The first three are informational drafts based on project-wide positioning; Privacy and Terms explicitly describe the preview and require review against actual business/data operations. They are not treated as approved legal documents.
-- A custom not-found page, shared header, phone links and internal route links exist. The quote forms currently do not submit or persist leads; production lead handling remains unimplemented.
-- The research report recommends additional routes such as a termite hub and commercial subsections for restaurants/cafes, offices and warehouses. The current site covers these topics in the service page set and Ant commercial section, but does not provide a separate route for each suggested subcategory.
+## Validation and remaining limits
 
-## Remaining items needed for a fully verified migration
-
-1. Make the live reference available to the browser, or provide its exported page copy/HTML, so all pages and collapsed FAQ answers can be checked.
-2. Add the missing `A1_Website_Content_Revised.docx` or the remaining original page-content source files to this project.
-3. Confirm the $180 starting/minimum price wording, exact service menu, appointment availability and specialist authorisations.
-4. Confirm actual serviceable suburbs and decide whether the screenshot’s non-priority suburb chips should be routable pages or informational coverage labels.
-5. Connect the quote forms to an approved endpoint and review the privacy notice against its actual data flow.
-6. Complete browser-based desktop and mobile review after the content changes; a production build is run for this update, but no live-browser review is available in this session.
+- `npm run build` completed successfully after adding the source-content renderer and route aliases.
+- The dev server returned HTTP 200 for home, service, location, legacy information and new DOCX routes, including `/content/faqs`, `/content/contact-us`, `/content/privacy-policy` and `/content/terms-and-conditions`.
+- A live visual review could not be completed because the browser access host was unavailable. Responsive styles were added for the new content and forms, but desktop/mobile appearance should still be reviewed in a working browser.
+- The Wix site’s complete live pages, collapsed FAQ answers, internal targets and forms remain unverified because the reference URL was inaccessible.
+- Before production, confirm legal/business details, price display (including GST and unavoidable charges), licences and specialist authorisations, available services, service-area boundaries, warranties, report scope/standards, privacy/data practices, and connect the form to an approved submission service. Possum management must stay unpublished until the required wildlife controller licensing is verified.

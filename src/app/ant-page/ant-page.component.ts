@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 
@@ -9,6 +9,7 @@ export class AntPageComponent {
   form = { name: '', phone: '', email: '', message: '', property: '', pest: '', address: '' };
   coverageSuburb = '';
   coverageResult = '';
+  submissionAttempted = false;
   submitted = false;
   reasons = [
     { title: 'Food contamination', body: 'Ants can travel through waste areas and outdoor surfaces before entering kitchens and food preparation areas.' },
@@ -96,7 +97,14 @@ export class AntPageComponent {
     document.getElementById('ant-quote')?.scrollIntoView({ behavior, block: 'start' });
     history.replaceState(null, '', '#ant-quote');
   }
-  submitQuote(): void { this.submitted = true; }
+  submitQuote(quoteForm: NgForm): void {
+    this.submissionAttempted = true;
+    if (quoteForm.invalid) {
+      quoteForm.control.markAllAsTouched();
+      return;
+    }
+    this.submitted = true;
+  }
   checkCoverage(): void {
     const suburb = this.coverageSuburb.trim();
     this.coverageResult = suburb

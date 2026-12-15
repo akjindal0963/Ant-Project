@@ -91,6 +91,13 @@
     -webkit-font-smoothing: antialiased;
 }
 
+.form-validation {
+  margin: 8px 0;
+  color: #b42318;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 /* Global Reset */
 * {
     box-sizing: border-box;

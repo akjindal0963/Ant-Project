@@ -1,10 +1,15 @@
 import { AfterViewInit, Component, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
+import { serviceGroups } from '../service-page/service-pages.data';
+import { serviceAreas, serviceAreaGroups } from '../locations/locations.data';
 import { filter, Subscription } from 'rxjs';
 
-@Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink, RouterLinkActive, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
+@Component({ selector: 'app-site-layout', standalone: true, imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
 export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
+  readonly serviceGroups = serviceGroups;
+  readonly locationGroups = serviceAreaGroups.map(region => ({ region, areas: serviceAreas.filter(area => area.region === region && area.slug !== 'caroline-springs') }));
   private revealObserver?: IntersectionObserver;
   private revealFrame = 0;
   private navigationSubscription: Subscription;
@@ -63,10 +68,15 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
 
   get quotePath(): string {
     const path = this.router.url.split(/[?#]/)[0];
-    return path.startsWith('/services/') ? path : '/';
+    if (path === '/') return '/';
+    const serviceBrief = /^\/content\/(general-pest-control|residential-pest-control|commercial-pest-control|ant-control|cockroach-control|rodent-control|spider-control|bed-bug-control|flea-control|wasp-control|bee-management|silverfish-control|carpet-beetle-control|carpet-moth-control|millipede-control|mealybug-control|possum-management|termite-inspections|termite-treatment|termite-prevention|termite-barriers|pre-purchase-inspection|end-of-lease-pest-control)$/;
+    return path.startsWith('/services/') || serviceBrief.test(path) ? path : '/content/contact-us';
   }
   get quoteFragment(): string {
-    if (this.router.url.startsWith('/services/ant-control')) return 'ant-quote';
-    return /^\/services\/[^/?#]+/.test(this.router.url) ? 'service-quote' : 'quote';
+    return 'quote';
+  }
+
+  closeNavMenus(): void {
+    document.querySelectorAll<HTMLDetailsElement>('.site-header .nav-dropdown[open]').forEach(menu => menu.open = false);
   }
 }

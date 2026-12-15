@@ -28,10 +28,11 @@
 
   <section class="service-quote" id="service-quote">
     <div class="quote-copy"><div class="eyebrow">YOUR NEXT STEP</div><h2>Tell us what<br>you are seeing.</h2><p>Share a few details about your property and pest concern. We can discuss the right service and appointment options.</p><a href="tel:+61406161308">0406 161 308</a></div>
-    <form class="quote-form" (ngSubmit)="submitQuote()">
+    <form class="quote-form" #quoteForm="ngForm" (ngSubmit)="submitQuote(quoteForm)">
       <div class="form-heading"><span class="form-icon" aria-hidden="true">A1</span><div><h3>Request a free quote</h3><p>{{ page.title }}</p></div></div>
-      <div class="form-fields"><label>Your name<input name="name" [(ngModel)]="form.name" required autocomplete="name" placeholder="Alex Smith"></label><label>Phone number<input name="phone" [(ngModel)]="form.phone" required type="tel" autocomplete="tel" placeholder="0400 123 456"></label><label class="full">Email address <small>(optional)</small><input name="email" [(ngModel)]="form.email" type="email" autocomplete="email" placeholder="you@example.com"></label><label class="full">How can we help?<textarea name="message" [(ngModel)]="form.message" rows="3"></textarea></label></div>
+      <div class="form-fields"><label>Your name <span>*</span><input name="name" [(ngModel)]="form.name" required autocomplete="name" placeholder="Alex Smith"></label><label>Phone number <span>*</span><input name="phone" [(ngModel)]="form.phone" required type="tel" autocomplete="tel" placeholder="0400 123 456"></label><label class="full">Email address <small>(optional)</small><input name="email" [(ngModel)]="form.email" type="email" autocomplete="email" placeholder="you@example.com"></label><label class="full">How can we help?<textarea name="message" [(ngModel)]="form.message" rows="3"></textarea></label></div>
       <button type="submit">{{ submitted ? 'Enquiry form preview' : 'Request my free quote' }} <span aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></span></button>
+      <p class="form-validation" role="alert" *ngIf="submissionAttempted && quoteForm.invalid">Please complete the required fields to preview your enquiry.</p>
       <p class="form-note" role="status">{{ submitted ? 'This preview form does not send enquiries yet. Please call 0406 161 308 to arrange a service.' : 'This website preview does not send or store enquiry details yet.' }}</p>
     </form>
   </section>

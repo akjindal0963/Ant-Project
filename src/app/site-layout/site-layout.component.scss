@@ -78,6 +78,22 @@
 }
 .site-header nav>a.is-active { color: #ffffff; background-size: 100% 1px; }
 
+.nav-dropdown { position: relative; color: var(--ink-soft); }
+.nav-dropdown>summary { padding: 8px 0; cursor: pointer; list-style: none; white-space: nowrap; }
+.nav-dropdown>summary::-webkit-details-marker { display: none; }
+.nav-dropdown>summary span { padding-left: 3px; color: #a9c6ff; }
+.nav-dropdown[open]>summary,.nav-dropdown>summary:hover,.nav-dropdown>summary:focus-visible { color: #fff; }
+.nav-dropdown-panel { position: absolute; top: calc(100% + 20px); left: -22px; z-index: 40; display: none; width: min(680px,82vw); max-height: min(72vh,660px); overflow: auto; padding: 22px; border: 1px solid rgba(255,255,255,.15); border-radius: 14px; background: #222831; box-shadow: 0 20px 50px rgba(0,0,0,.32); }
+.nav-dropdown[open]>.nav-dropdown-panel { display: grid; align-items: start; gap: 18px; }
+.nav-services-panel { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.nav-locations-panel { grid-template-columns: repeat(2,minmax(0,1fr)); width: min(560px,82vw); }
+.nav-dropdown-panel section { display: grid; align-content: start; gap: 8px; }
+.nav-dropdown-panel section h2 { margin: 0 0 3px; color: #a9c6ff; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.nav-dropdown-panel a { display: block; padding: 3px 0; color: #e0e5ec; font-size: 13px; line-height: 1.35; text-decoration: none; }
+.nav-dropdown-panel a:hover,.nav-dropdown-panel a:focus-visible { color: #a9c6ff; }
+.nav-dropdown-panel .nav-directory-link { grid-column: 1/-1; padding: 10px 12px; border-radius: 8px; color: #fff; background: rgba(255,255,255,.08); }
+.nav-directory-link span { float: right; }
+
 .services-nav {
   display: flex;
   align-items: center;
@@ -242,6 +258,7 @@
     margin: 0;
     min-width: 0;
   }
+  .nav-dropdown-panel { top: calc(100% + 12px); left: 0; }
 }
 
 @media (max-width:760px) {
@@ -302,6 +319,10 @@
   .site-header nav>a,.services-nav>a {
     white-space: nowrap;
   }
+  .site-header nav { position: relative; }
+  .nav-dropdown-panel { position: fixed; top: 125px; left: 4vw; width: 92vw; max-height: 70vh; }
+  .nav-services-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .nav-locations-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
 
   .site-footer {
     width: 100%;

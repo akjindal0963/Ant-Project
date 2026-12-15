@@ -895,7 +895,7 @@ h1 {
   color: var(--on-dark-muted);
 }
 
-.home-form-grid input,.home-form-grid textarea {
+.home-form-grid input,.home-form-grid select,.home-form-grid textarea {
   display: block;
   width: 100%;
   min-width: 0;
@@ -915,7 +915,7 @@ h1 {
   color: #b8cde0;
 }
 
-.home-form-grid input:focus,.home-form-grid textarea:focus {
+.home-form-grid input:focus,.home-form-grid select:focus,.home-form-grid textarea:focus {
   border-color: var(--focus);
   box-shadow: 0 0 0 4px rgba(59, 76, 116, .16);
   outline: 2px solid transparent;
@@ -1307,6 +1307,15 @@ h1 {
 .home-area-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .home-area-links a { padding: 7px 11px; border: 1px solid #d8dee5; border-radius: 6px; background: #fff; color: #1d5fe4; font-size: 13px; font-weight: 500; }
 .home-area-links a:hover { border-color: #8db4ff; background: #f2f6ff; }
+.suburb-checker { margin-top: 26px; padding: 22px; border: 1px solid #d8dee5; border-radius: 12px; background: #fff; }
+.suburb-checker>label { display: block; color: #20252b; font-size: 18px; font-weight: 600; }
+.suburb-checker>p { margin: 8px 0 14px; color: #56616d; font-size: 14px; line-height: 1.6; }
+.suburb-search-row { display: flex; gap: 10px; }
+.suburb-search-row input { flex: 1 1 auto; min-width: 0; padding: 12px 14px; border: 1px solid #c4ccd5; border-radius: 8px; color: #20252b; background: #fff; }
+.suburb-search-row button { flex: 0 0 auto; padding: 12px 17px; border: 0; border-radius: 8px; color: #fff; background: #1d5fe4; font: inherit; font-weight: 600; cursor: pointer; }
+.suburb-search-row button:hover { background: #174fc1; }
+.suburb-checker .suburb-result { margin: 14px 0 0; }
+.suburb-result a { color: #1d5fe4; font-weight: 600; }
 .home-page>.home-area-links,
 .home-page .eyebrow { color: #1d5fe4; }
 .home-page .home-hero .eyebrow,
@@ -1359,6 +1368,17 @@ h1 {
 .home-faq-list summary::-webkit-details-marker { display: none; }
 .home-faq-list summary span { color: #1d5fe4; font-size: 20px; }
 .home-faq-list details p { margin: 0; padding: 0 28px 18px 0; color: #56616d; font-size: 15px; }
+.additional-home-services { display:grid; grid-template-columns:minmax(220px,.7fr) 1.3fr; gap:clamp(28px,5vw,64px); align-items:center; padding:72px max(calc((100% - 1100px)/2),6%); background:#f2f5f9; }
+.additional-home-services h2 { margin:10px 0; color:#20252b; font-family:var(--font-display); font-size:clamp(28px,3vw,38px); font-weight:400; line-height:1.15; }
+.additional-home-services>div:first-child>p { color:#56616d; line-height:1.7; }
+.additional-home-service-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.additional-home-service-grid a { padding:21px 18px; border:1px solid #d8dee5; border-radius:16px; color:#20252b; background:#fff; text-decoration:none; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.additional-home-service-grid a:hover { transform:translateY(-3px); border-color:#1d5fe4; box-shadow:0 14px 34px rgba(32,37,43,.1); }
+.additional-home-service-grid h3 { margin:0 0 9px; font-size:17px; }
+.additional-home-service-grid p { margin:0; color:#56616d; font-size:14px; line-height:1.65; }
+.home-termite-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.home-termite-links a { padding:9px 13px; border:1px solid rgba(29,95,228,.3); border-radius:999px; color:#1d5fe4; font-size:13px; text-decoration:none; }
+.home-termite-links a:hover { border-color:#1d5fe4; background:rgba(29,95,228,.08); }
 .home-why-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin:24px 0 30px; }
 .home-why-grid article { padding:22px; border:1px solid #d8dee5; border-radius:8px; background:#fff; }
 .home-why-grid h3 { color:#20252b; font-size:19px; line-height:1.35; }
@@ -1370,5 +1390,8 @@ h1 {
 @media (max-width:760px) {
   .home-tagline,.home-pricing,.home-termite,.home-faq { padding: 56px 22px; }
   .home-pricing,.home-termite,.home-faq { grid-template-columns: minmax(0,1fr); flex-direction: column; align-items: flex-start; gap: 22px; }
+  .additional-home-services { grid-template-columns:minmax(0,1fr); padding:56px 22px; }
+  .additional-home-service-grid { grid-template-columns:minmax(0,1fr); }
   .home-why-grid,.steps-grid.four { grid-template-columns:minmax(0,1fr); }
 }
+@media (max-width:480px) { .suburb-checker { padding: 17px; } .suburb-search-row { flex-direction: column; } .suburb-search-row button { min-height: 44px; } }

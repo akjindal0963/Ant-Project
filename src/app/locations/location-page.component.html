@@ -1,27 +1,73 @@
 <main class="location-detail" id="main-content" *ngIf="area as place; else unavailable">
   <section class="location-detail-hero">
     <div class="location-detail-copy">
-      <a routerLink="/">Home</a><span aria-hidden="true">/</span><a routerLink="/service-areas">Service areas</a><span aria-hidden="true">/</span><span>{{ place.name }}</span>
-      <p class="eyebrow">{{ place.region }} · A1 TERMITE &amp; PEST CONTROL</p>
-      <h1>Pest control in {{ place.name }}.</h1>
-      <p>{{ place.intro }}</p>
-      <div class="location-actions"><a class="location-primary" routerLink="/" fragment="quote">Request a free quote</a><a class="location-call" href="tel:+61406161308">Call 0406 161 308</a></div>
+      <nav class="location-breadcrumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span><a routerLink="/content/service-areas">Service areas</a><span aria-hidden="true">/</span><span>{{ place.name }}</span></nav>
+      <p class="eyebrow">MELBOURNE HOMES &amp; BUSINESSES · {{ place.region | uppercase }}</p>
+      <h1>Pest control {{ place.name }} for homes &amp; businesses</h1>
+      <p>{{ place.overview }}</p>
+      <div class="location-price"><span>Pest control from</span><strong>$180</strong><small>Selected general pest treatments. Final pricing depends on the pest, property and treatment required.</small></div>
+      <ul class="location-trust"><li>✓ Clear upfront quotes</li><li>✓ Residential and commercial</li><li>✓ Flexible appointments</li></ul>
+      <div class="location-actions"><a class="location-primary" routerLink="/" fragment="quote">Get a free quote</a><a class="location-call" href="tel:+61406161308">Call 0406 161 308</a></div>
+    </div>
+    <img class="location-hero-image" src="assets/technician-inspection.png" alt="A1 pest control technician inspecting a property">
+  </section>
+
+  <section class="location-section location-intro">
+    <p class="eyebrow">LOCAL PEST CONTROL</p><h2>Your local pest control service in {{ place.name }}</h2>
+    <p>{{ place.overview }}</p><p>{{ place.localNote }}</p>
+  </section>
+
+  <section class="location-section location-services" aria-labelledby="local-services-heading">
+    <p class="eyebrow">TREATMENT OPTIONS</p><h2 id="local-services-heading">Pest control services in {{ place.name }}</h2>
+    <p>Explore treatment options for your property. Each service has its own detailed guide.</p>
+    <div class="location-service-grid"><article class="location-service-card" *ngFor="let service of services"><h3>{{ service.title }} in {{ place.name }}</h3><p>{{ service.text }}</p><a [routerLink]="service.path">Explore {{ service.title | lowercase }} <span aria-hidden="true">↗</span></a></article></div>
+    <p class="location-specialist">For bee removal, possum management or mealybug enquiries, <a routerLink="/services">explore our full service list</a> and contact us to confirm specialist availability.</p>
+  </section>
+
+  <section class="location-section location-risks">
+    <p class="eyebrow">LOCAL PROPERTY CONSIDERATIONS</p><h2>Understanding pest problems in {{ place.name }}</h2>
+    <p>Different properties have different pest risks. The layout, building materials, moisture and outdoor conditions can all influence pest activity.</p>
+    <div class="location-card-grid">
+      <article><h3>{{ place.hotspotTitle }}</h3><p>{{ place.hotspotText }}</p></article>
+      <article><h3>Timber, drainage and roof spaces</h3><p>Pay attention to damp areas, timber structures and potential termite entry points. Accessible roof spaces may also provide shelter for rodents.</p></article>
+      <article><h3>Food businesses</h3><p>For restaurants and cafés, food storage, waste areas and concealed spaces require particular attention when managing cockroaches and rodents.</p></article>
     </div>
   </section>
 
-  <section class="location-guidance">
-    <div><p class="eyebrow">BEFORE WE ARRANGE A VISIT</p><h2>Make your enquiry useful.</h2></div>
-    <article><span>01</span><h3>Tell us what you noticed</h3><p>{{ place.focus }}</p></article>
-    <article><span>02</span><h3>Confirm the address</h3><p>We check availability for the property and discuss the service, preparation and quote before any treatment begins.</p></article>
-    <article><span>03</span><h3>Choose the next step</h3><p>If the issue needs an inspection, we explain what it covers and what can be assessed before arranging a time.</p></article>
+  <section class="location-section location-property-types">
+    <p class="eyebrow">HOMES &amp; WORKPLACES</p><h2>Residential and commercial pest control</h2>
+    <div class="location-card-grid"><article *ngFor="let type of propertyTypes"><h3>{{ type.title }}</h3><p>{{ type.text }}</p><ul><li *ngFor="let bullet of type.bullets">{{ bullet }}</li></ul><a routerLink="/" fragment="quote">Request a {{ type.title | lowercase }} quote <span aria-hidden="true">↗</span></a></article></div>
+  </section>
+
+  <section class="location-pricing">
+    <div><p class="eyebrow">CLEAR QUOTES</p><h2>How much does pest control cost in {{ place.name }}?</h2></div>
+    <div><p>Selected general pest treatments</p><strong>From $180</strong><p>The final price depends on property size, pest species, infestation level and treatment requirements. Specialist treatments are quoted separately.</p><a class="location-primary" routerLink="/" fragment="quote">Request a free quote</a></div>
+  </section>
+
+  <section class="location-section location-reasons">
+    <p class="eyebrow">WHY A1 TERMITE &amp; PEST CONTROL</p><h2>Professional pest control with clear next steps</h2>
+    <div class="location-reason-grid"><article *ngFor="let reason of reasons"><h3>{{ reason[0] }}</h3><p>{{ reason[1] }}</p></article></div>
+  </section>
+
+  <section class="location-section location-nearby">
+    <p class="eyebrow">SERVICE AREAS</p><h2>Pest control across Melbourne</h2>
+    <p>From {{ place.name }} to other suburbs across metropolitan Melbourne, explore our local pest control service areas.</p>
+    <h3>{{ place.region }}</h3>
+    <div class="location-nearby-links"><a *ngFor="let nearby of nearbyAreas" [routerLink]="['/service-areas', nearby.slug]">{{ nearby.name }}</a></div>
+    <a routerLink="/content/service-areas">Explore all Melbourne locations <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="location-section location-faqs">
+    <p class="eyebrow">HELPFUL ANSWERS</p><h2>Pest control FAQs in {{ place.name }}</h2><p>Practical answers about pest control for homes and businesses in {{ place.name }}.</p>
+    <details *ngFor="let faq of faqs"><summary>{{ faq.question }}<span aria-hidden="true">+</span></summary><p>{{ faq.answer }}</p></details>
   </section>
 
   <section class="location-next">
-    <div><p class="eyebrow">CLEAR ADVICE, FROM THE START</p><h2>Let’s talk about your property.</h2><p>Availability depends on the exact address, service required and appointment schedule. Contact us to confirm the details.</p></div>
+    <div><p class="eyebrow">A1 TERMITE &amp; PEST CONTROL</p><h2>Ready to take care of your pest problem?</h2><p>Get professional advice and a personalised pest control quote for your {{ place.name }} home or business.</p></div>
     <div class="location-actions"><a class="location-primary" routerLink="/" fragment="quote">Get a free quote</a><a class="location-call" href="tel:+61406161308">Call 0406 161 308</a></div>
   </section>
 </main>
 
 <ng-template #unavailable>
-  <main class="location-unavailable"><p class="eyebrow">SERVICE AREAS</p><h1>Check your suburb with us.</h1><p>We confirm current coverage for each address. Contact our team and we will help with the next step.</p><a routerLink="/service-areas">Browse service areas</a></main>
+  <main class="location-unavailable"><p class="eyebrow">SERVICE AREAS</p><h1>Check your suburb with us.</h1><p>We confirm current coverage for each address. Contact our team and we will help with the next step.</p><a routerLink="/content/service-areas">Browse service areas</a><a href="tel:+61406161308">Call 0406 161 308</a></main>
 </ng-template>

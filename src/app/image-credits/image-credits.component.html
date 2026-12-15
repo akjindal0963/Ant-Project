@@ -1,0 +1,14 @@
+<main class="credits-page" id="main-content">
+  <p class="eyebrow">A1 TERMITE &amp; PEST CONTROL</p>
+  <h1>Image credits</h1>
+  <p>Reference specimen photography used on our Ant Control page.</p>
+  <ul>
+    <li *ngFor="let image of images">
+      <a [href]="commonsUrl(image.file)" target="_blank" rel="noopener noreferrer">{{ image.name }}</a>
+      <span> — April Nobile / AntWeb, </span>
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+      <span>. Displayed to fit.</span>
+    </li>
+  </ul>
+  <a class="credits-back" routerLink="/content/ant-control">Return to ant control</a>
+</main>

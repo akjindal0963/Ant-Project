@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component, HostListener } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 @Component({
@@ -10,7 +10,7 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './quote-helper.component.scss'
 })
 export class QuoteHelperComponent implements AfterViewInit {
-  expanded = true;
+  expanded = typeof window === 'undefined' || window.innerWidth > 760;
   left: number | null = null;
   top: number | null = null;
   private dragStartX = 0;
@@ -27,14 +27,26 @@ export class QuoteHelperComponent implements AfterViewInit {
     this.placePanelForMobile();
   }
 
+  @HostListener('window:scroll')
+  collapseOverQuoteForm(): void {
+    if (!this.expanded) return;
+    const quote = document.getElementById('quote');
+    if (!quote) return;
+    const bounds = quote.getBoundingClientRect();
+    if (bounds.top < window.innerHeight && bounds.bottom > 0) {
+      this.collapseHelper();
+    }
+  }
+
   get quotePath(): string {
     const path = this.router.url.split(/[?#]/)[0];
-    return path.startsWith('/services/') ? path : '/';
+    if (path === '/') return '/';
+    const serviceBrief = /^\/content\/(general-pest-control|residential-pest-control|commercial-pest-control|ant-control|cockroach-control|rodent-control|spider-control|bed-bug-control|flea-control|wasp-control|bee-management|silverfish-control|carpet-beetle-control|carpet-moth-control|millipede-control|mealybug-control|possum-management|termite-inspections|termite-treatment|termite-prevention|termite-barriers|pre-purchase-inspection|end-of-lease-pest-control)$/;
+    return path.startsWith('/services/') || serviceBrief.test(path) ? path : '/content/contact-us';
   }
 
   get quoteFragment(): string {
-    if (this.router.url.startsWith('/services/ant-control')) return 'ant-quote';
-    return /^\/services\/[^/?#]+/.test(this.router.url) ? 'service-quote' : 'quote';
+    return 'quote';
   }
 
   goToQuote(): void {
@@ -53,6 +65,7 @@ export class QuoteHelperComponent implements AfterViewInit {
   startDrag(event: PointerEvent): void {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     const target = event.target as HTMLElement;
+    if (target.closest('.helper-launcher')) return;
     if (!target.closest('.drag-handle') || target.closest('.toggle-button')) return;
     const widget = (event.currentTarget as HTMLElement).closest('.quote-helper') as HTMLElement;
     const bounds = widget.getBoundingClientRect();

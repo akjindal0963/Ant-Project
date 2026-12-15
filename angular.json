@@ -24,6 +24,11 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets"
+              },
+              {
+                "glob": "*.html",
+                "input": "src/legacy-routes",
+                "output": ""
               }
             ],
             "styles": [
