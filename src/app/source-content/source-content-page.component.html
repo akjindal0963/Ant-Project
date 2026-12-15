@@ -4,9 +4,8 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span><a routerLink="/services">Services</a><span aria-hidden="true">/</span><span>{{ content.sourceLabel }}</span></nav>
       <p class="eyebrow">A1 TERMITE &amp; PEST CONTROL <span aria-hidden="true">·</span> MELBOURNE</p>
       <h1>{{ content.title }}</h1>
-      <div class="hero-actions"><a class="primary-action" href="#quote" *ngIf="hasQuoteForm">Get a free quote <span aria-hidden="true">↗</span></a><a class="phone-action" href="tel:+61406161308">Call 0406 161 308</a></div>
+      <div class="hero-actions"><a class="primary-action" [routerLink]="[]" fragment="quote" *ngIf="hasQuoteForm">Get a free quote <span aria-hidden="true">↗</span></a><a class="phone-action" href="tel:+61406161308">Call 0406 161 308</a></div>
     </div>
-    <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span><b>A1</b></div>
   </header>
 
   <article class="source-copy">
@@ -21,7 +20,7 @@
       <p class="copy-paragraph" *ngIf="item.type === 'paragraph'">{{ item.text }}</p>
       <ul class="copy-list" *ngIf="item.type === 'list'"><li *ngFor="let entry of item.items">{{ entry }}</li></ul>
       <details class="copy-faq" *ngIf="item.type === 'faq'"><summary>{{ item.question }}<span aria-hidden="true">+</span></summary><p>{{ item.text }}</p></details>
-      <div class="copy-cta" *ngIf="item.type === 'cta'"><a class="primary-action" *ngIf="hasQuoteForm" href="#quote">{{ item.text }} <span aria-hidden="true">↗</span></a><a class="primary-action" *ngIf="!hasQuoteForm" routerLink="/contact">{{ item.text }} <span aria-hidden="true">↗</span></a></div>
+      <div class="copy-cta" *ngIf="item.type === 'cta'"><a class="primary-action" *ngIf="hasQuoteForm" [routerLink]="[]" fragment="quote">{{ item.text }} <span aria-hidden="true">↗</span></a><a class="primary-action" *ngIf="!hasQuoteForm" routerLink="/contact">{{ item.text }} <span aria-hidden="true">↗</span></a></div>
     </ng-container>
     <section class="location-directory" *ngIf="content.pageNumber === 26" aria-label="Melbourne locations">
       <div class="location-region" *ngFor="let group of locationGroups">

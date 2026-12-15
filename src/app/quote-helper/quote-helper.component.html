@@ -1,4 +1,4 @@
-<aside class="quote-helper" [class.is-expanded]="expanded" [class.is-positioned]="left !== null"
+<aside class="quote-helper" [class.over-quote]="overQuote" [class.is-expanded]="expanded" [class.is-positioned]="left !== null"
   [style.left.px]="left" [style.top.px]="top" (pointerdown)="startDrag($event)"
   (pointermove)="moveDrag($event)" (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)">
   <section *ngIf="expanded" class="helper-panel" aria-labelledby="helper-title" aria-describedby="helper-description">

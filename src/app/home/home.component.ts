@@ -1,3 +1,4 @@
+import { InspectionComponent } from './inspection.component';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -5,7 +6,7 @@ import { RouterLink } from '@angular/router';
 import { serviceAreas } from '../locations/locations.data';
 import { Meta, Title } from '@angular/platform-browser';
 
-@Component({ selector: 'app-home', standalone: true, imports: [CommonModule, RouterLink, FormsModule], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
+@Component({ selector: 'app-home', standalone: true, imports: [InspectionComponent, CommonModule, RouterLink, FormsModule], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
 export class HomeComponent {
   areas = serviceAreas;
   suburbQuery = '';

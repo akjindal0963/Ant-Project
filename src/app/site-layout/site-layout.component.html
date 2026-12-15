@@ -1,30 +1,119 @@
 <div class="site-shell">
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-    <a class="site-brand" routerLink="/" fragment="top" aria-label="A1 Pest Control home"><span
-        class="brand-mark">A<span>1</span></span><span class="brand-name">TERMITE &<br>PEST CONTROL</span></a>
-    <nav aria-label="Main navigation">
-      <a routerLink="/" fragment="top" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-      <details class="nav-dropdown" (toggle)="onDropdownToggle($event)">
-        <summary>Services <span aria-hidden="true">⌄</span></summary>
-        <div class="nav-dropdown-panel nav-services-panel">
-          <a class="nav-directory-link" routerLink="/services" (click)="closeNavMenus()">All pest control services <span aria-hidden="true">↗</span></a>
-          <section *ngFor="let group of serviceGroups"><h2>{{ group.title }}</h2><a *ngFor="let service of group.services" [routerLink]="['/services', service.slug]" (click)="closeNavMenus()">{{ service.title }}</a></section>
-        </div>
-      </details>
-      <details class="nav-dropdown" (toggle)="onDropdownToggle($event)">
-        <summary>Locations <span aria-hidden="true">⌄</span></summary>
-        <div class="nav-dropdown-panel nav-locations-panel">
-          <a class="nav-directory-link" routerLink="/content/service-areas" (click)="closeNavMenus()">All Melbourne service areas <span aria-hidden="true">↗</span></a>
-          <section *ngFor="let group of locationGroups"><h2>{{ group.region }}</h2><a *ngFor="let area of group.areas" [routerLink]="['/service-areas', area.slug]" (click)="closeNavMenus()">{{ area.name }}</a></section>
-        </div>
-      </details>
-      <a routerLink="/services/residential-pest-control" routerLinkActive="is-active">Residential</a><a routerLink="/services/commercial-pest-control" routerLinkActive="is-active">Commercial</a>
-      <a routerLink="/faqs">FAQs</a>
+  <a class="skip-link" [routerLink]="[]" fragment="main-content">Skip to content</a>
+  <header class="site-header" #header>
+    <a class="site-brand" routerLink="/" fragment="top" aria-label="A1 Pest Control home" (click)="closeNavMenus()">
+      <span class="brand-mark">A<span>1</span></span><span class="brand-name">TERMITE &amp;<br>PEST CONTROL</span>
+    </a>
+    <button #menuToggle type="button" class="menu-toggle" aria-controls="main-nav"
+      [attr.aria-expanded]="mobileOpen" [attr.aria-label]="mobileOpen ? 'Close menu' : 'Open menu'"
+      (click)="toggleMobile()"><span></span><span></span></button>
+    <nav id="main-nav" aria-label="Main navigation" [class.mobile-open]="mobileOpen" [class.browsing]="directory">
+      <div class="nav-links" #navLinks (mouseleave)="restoreMarker()" (focusout)="restoreMarker()">
+        @for (link of navigation; track link.label) {
+          @if (link.path) {
+            <a class="nav-item" [routerLink]="link.path" [fragment]="link.label === 'Home' ? 'top' : undefined"
+              [attr.aria-current]="current === link.label ? 'page' : null"
+              (mouseenter)="moveMarker($event.target)" (focus)="moveMarker($event.target)"
+              (click)="closeNavMenus()">{{ link.label }}</a>
+          } @else {
+            <button type="button" class="nav-item" [class.current]="current === link.label"
+              [attr.aria-expanded]="directory?.title === link.label" [attr.aria-controls]="directory?.title === link.label ? 'nav-directory' : null"
+              (mouseenter)="moveMarker($event.target)" (focus)="moveMarker($event.target)"
+              (click)="toggleDirectory(link.label)">
+              {{ link.label }}
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            </button>
+          }
+        }
+        <span class="nav-marker" aria-hidden="true"></span>
+      </div>
+      @if (directory; as menu) {
+        <section class="directory" id="nav-directory" [attr.aria-label]="menu.title">
+          <div class="directory-head">
+            <button type="button" class="back" (click)="closeDirectory()" aria-label="Back to main navigation">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+            </button>
+            <a [routerLink]="menu.path" (click)="closeNavMenus()">{{ menu.all }}
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+            </a>
+            <label class="nav-search">
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input #search type="search" [placeholder]="menu.prompt" [attr.aria-label]="menu.prompt"
+                [value]="query" (input)="filterDirectory(search.value)" (keydown.enter)="openFirstMatch()">
+            </label>
+          </div>
+          <div class="directory-body">
+            @if (!query.trim()) {
+              <div class="groups" [attr.aria-label]="menu.title + ' categories'" role="group">
+                @for (group of menu.groups; track group.title; let index = $index) {
+                  <button type="button" [attr.aria-pressed]="selectedGroup === index" (click)="selectGroup(index)">
+                    @if (menu.title === 'Locations') {
+                      <svg class="group-symbol" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        @if (index === 4) {
+                          <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                        } @else {
+                          <path [attr.transform]="'rotate(' + [-90, 0, 90, 135][index] + ' 12 12)'" d="M12 6 8 16l4-2 4 2Z" fill="currentColor"/>
+                        }
+                      </svg>
+                    } @else {
+                      <svg class="group-symbol" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                        @switch (group.title) {
+                          @case ('Pest control') { <path d="M12 3 4 6v6q0 6 8 10 8-4 8-10V6Zm-3 9 2 2 4-4"/> }
+                          @case ('Termite services') { <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 11l3-3 3 3"/> }
+                          @default { <path d="M3 10 12 3l9 7M5 9v12h14V9m-9 12v-7h4v7"/> }
+                        }
+                      </svg>
+                    }
+                    {{ group.title }}
+                    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+                  </button>
+                }
+              </div>
+            }
+            <div class="results" #resultGrid id="directory-results">
+              <span class="visually-hidden" role="status">{{ results.length }} results</span>
+              @for (item of visibleResults; track item.path) {
+                <a [routerLink]="item.path" (click)="closeNavMenus()">
+                  {{ item.label }}
+                  <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5 5 5-5-5-5"/></svg>
+                </a>
+              } @empty {
+                <p>No matches. <a routerLink="/contact" (click)="closeNavMenus()">Contact A1</a> for help.</p>
+              }
+            </div>
+            @if (pageCount > 1) {
+              <div class="result-pages">
+                <button type="button" aria-controls="directory-results" [disabled]="resultPage === 0" (click)="resultPage = resultPage - 1">
+                  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>
+                  Previous
+                </button>
+                <span aria-live="polite">{{ resultPage + 1 }} of {{ pageCount }}</span>
+                <button type="button" aria-controls="directory-results" [disabled]="resultPage + 1 === pageCount" (click)="resultPage = resultPage + 1">
+                  Next
+                  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+                </button>
+              </div>
+            }
+          </div>
+        </section>
+      }
+      <a class="mobile-call" href="tel:+61406161308" (click)="closeNavMenus()">Call 0406 161 308</a>
     </nav>
-    <div class="header-actions"><a class="header-phone" href="tel:+61406161308">0406 161 308</a><a class="header-quote"
-        [routerLink]="quotePath" [fragment]="quoteFragment">Get a free quote <span aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></span></a></div>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+61406161308" aria-label="Call 0406 161 308" (click)="closeNavMenus()">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a2 2 0 0 0-2 2c.9 9 8 16 17 17a2 2 0 0 0 2-2v-3.2a2 2 0 0 0-1.4-1.9l-3.4-1.1a2 2 0 0 0-2 .5L13 15.5a16 16 0 0 1-5-5l1.2-1.2a2 2 0 0 0 .5-2l-1-3A2 2 0 0 0 7 3Z"/></svg>
+        0406 161 308
+      </a>
+      <a class="header-quote" [routerLink]="quotePath" fragment="quote" (click)="closeNavMenus()">
+        Get a free quote
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+    </div>
   </header>
+  @if (directory || mobileOpen) {
+    <div class="menu-shade" aria-hidden="true" (click)="closeNavMenus()"></div>
+  }
   <router-outlet />
   <footer class="site-footer"><a class="site-brand" routerLink="/" fragment="top"
       aria-label="A1 Pest Control home"><span class="brand-mark">A<span>1</span></span><span class="brand-name">TERMITE
@@ -39,4 +128,4 @@
     </nav>
   </footer>
 </div>
-<app-quote-helper />
+<app-quote-helper [quotePath]="quotePath" />

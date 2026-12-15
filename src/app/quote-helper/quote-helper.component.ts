@@ -1,6 +1,7 @@
+import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, HostListener } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { AfterViewInit, Component, HostListener, Input, OnDestroy } from '@angular/core';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-quote-helper',
@@ -9,7 +10,10 @@ import { Router, RouterLink } from '@angular/router';
   templateUrl: './quote-helper.component.html',
   styleUrl: './quote-helper.component.scss'
 })
-export class QuoteHelperComponent implements AfterViewInit {
+export class QuoteHelperComponent implements AfterViewInit, OnDestroy {
+  overQuote = false;
+  private observer?: IntersectionObserver;
+  private navigation?: Subscription;
   // Start compact so the floating panel never competes with the hero or forms.
   expanded = false;
   left: number | null = null;
@@ -25,34 +29,39 @@ export class QuoteHelperComponent implements AfterViewInit {
   constructor(private router: Router) {}
 
   ngAfterViewInit(): void {
-    this.placePanelForMobile();
+    this.observeQuote();
+    this.navigation = this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) this.observeQuote();
+    });
   }
 
-  @HostListener('window:scroll')
-  collapseOverQuoteForm(): void {
-    if (!this.expanded) return;
+  ngOnDestroy(): void {
+    this.navigation?.unsubscribe();
+    this.observer?.disconnect();
+  }
+
+  private observeQuote(): void {
+    this.observer?.disconnect();
+    this.overQuote = false;
     const quote = document.getElementById('quote');
-    if (!quote) return;
-    const bounds = quote.getBoundingClientRect();
-    if (bounds.top < window.innerHeight && bounds.bottom > 0) {
-      this.collapseHelper();
-    }
+    if (!quote || typeof IntersectionObserver === 'undefined') return;
+    this.observer = new IntersectionObserver(([entry]) => {
+      this.overQuote = entry.isIntersecting;
+      if (this.overQuote) this.collapseHelper();
+    });
+    this.observer.observe(quote);
   }
 
-  get quotePath(): string {
-    const path = this.router.url.split(/[?#]/)[0];
-    if (path === '/') return '/';
-    const serviceBrief = /^\/content\/(general-pest-control|residential-pest-control|commercial-pest-control|ant-control|cockroach-control|rodent-control|spider-control|bed-bug-control|flea-control|wasp-control|bee-management|silverfish-control|carpet-beetle-control|carpet-moth-control|millipede-control|mealybug-control|possum-management|termite-inspections|termite-treatment|termite-prevention|termite-barriers|pre-purchase-inspection|end-of-lease-pest-control)$/;
-    return path.startsWith('/services/') || serviceBrief.test(path) ? path : '/content/contact-us';
+  @HostListener('document:keydown.escape')
+  closeOnEscape(): void {
+    if (this.expanded) this.collapseHelper();
   }
 
-  get quoteFragment(): string {
-    return 'quote';
-  }
+  @Input({ required: true }) quotePath = '/';
 
   goToQuote(): void {
     this.expanded = false;
-    this.router.navigate([this.quotePath], { fragment: this.quoteFragment });
+    this.router.navigate([this.quotePath], { fragment: 'quote' });
   }
 
   collapseHelper(): void {

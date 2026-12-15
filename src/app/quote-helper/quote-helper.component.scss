@@ -7,6 +7,8 @@
 .quote-helper {
   position: fixed;
   z-index: 1000;
+  transition: opacity .18s, visibility .18s;
+  &.over-quote { visibility: hidden; opacity: 0; }
   right: 22px;
   bottom: 22px;
   width: min(340px, calc(100vw - 28px));
@@ -229,6 +231,7 @@
 }
 
 @media (max-width: 480px) {
+  .helper-launcher { width: 46px; min-height: 46px; }
   .quote-helper { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: min(330px, calc(100vw - 24px)); }
   .quote-helper:not(.is-positioned).is-expanded {
     left: 50%;

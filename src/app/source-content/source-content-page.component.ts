@@ -24,9 +24,8 @@ export class SourceContentPageComponent {
     areas: serviceAreas.filter(area => area.region === region && area.slug !== 'caroline-springs')
   }));
   readonly pestOptions = [
-    'General pest control', 'Ants', 'Cockroaches', 'Rodents', 'Spiders', 'Bed bugs', 'Fleas or ticks',
-    'Wasps or bees', 'Termite inspection', 'Suspected termites', 'Termite management system',
-    'Pre-purchase inspection', 'End-of-lease treatment', 'Other / Not sure'
+    ...sourcePages.filter(page => page.pageNumber >= 3 && page.pageNumber <= 25).map(page => page.sourceLabel),
+    'Suspected termites', 'Other / Not sure'
   ];
 
   constructor(route: ActivatedRoute, title: Title, meta: Meta) {
@@ -38,7 +37,7 @@ export class SourceContentPageComponent {
       meta.updateTag({ name: 'description', content: this.page?.metaDescription || 'Pest control and termite services across metropolitan Melbourne.' });
       this.submitted = false;
       this.submissionAttempted = false;
-      this.form.service = this.page?.sourceLabel ?? '';
+      this.form.service = this.hasQuoteForm ? this.page!.sourceLabel : '';
     });
   }
 

@@ -1,30 +1,93 @@
-import { AfterViewInit, Component, HostListener, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, ViewChild } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
-import { serviceGroups } from '../service-page/service-pages.data';
+import { serviceGroups, servicePages } from '../service-page/service-pages.data';
 import { serviceAreas, serviceAreaGroups } from '../locations/locations.data';
 import { filter, Subscription } from 'rxjs';
 
-@Component({ selector: 'app-site-layout', standalone: true, imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
+type DirectoryLink = { label: string; path: string; keywords?: string };
+type Directory = {
+  title: string;
+  all: string;
+  path: string;
+  prompt: string;
+  groups: { title: string; links: DirectoryLink[] }[];
+};
+
+// Keep succinct menu labels while matching the full service titles in searches.
+const serviceNames: Record<string, string> = {
+  'general-pest-control': 'General pest control', 'ant-control': 'Ants', 'cockroach-control': 'Cockroaches',
+  'rodent-control': 'Rodents', 'spider-control': 'Spiders', 'bed-bug-control': 'Bed bugs',
+  'flea-control': 'Fleas & ticks', 'wasp-control': 'Wasps', 'bee-management': 'Bees',
+  'silverfish-control': 'Silverfish', 'carpet-beetle-control': 'Carpet beetles', 'carpet-moth-control': 'Carpet moths',
+  'millipede-control': 'Millipedes', 'mealybug-control': 'Mealybugs', 'possum-management': 'Possums',
+  'termite-inspections': 'Termite inspections', 'termite-treatment': 'Termite treatment',
+  'termite-prevention': 'Termite prevention', 'termite-barriers': 'Termite barriers',
+  'pre-purchase-inspection': 'Pre-purchase inspections', 'end-of-lease-pest-control': 'End-of-lease treatments',
+  'residential-pest-control': 'Residential pest control', 'commercial-pest-control': 'Commercial pest control'
+};
+
+const serviceSlugs = new Set(servicePages.map(service => service.slug));
+const directories: Directory[] = [
+  {
+    title: 'Services', all: 'All pest control services', path: '/services', prompt: 'Search services',
+    groups: serviceGroups.map(group => ({
+      title: group.title,
+      links: group.services.map(service => ({
+        label: serviceNames[service.slug] ?? service.title,
+        path: '/services/' + service.slug,
+        keywords: service.title + (service.slug === 'rodent-control' ? ' rats mice' : '')
+      }))
+    }))
+  },
+  {
+    title: 'Locations', all: 'All Melbourne service areas', path: '/content/service-areas', prompt: 'Search by suburb',
+    groups: serviceAreaGroups.map(region => ({
+      title: region,
+      links: serviceAreas.filter(area => area.region === region).map(area => ({
+        label: area.name, path: '/service-areas/' + area.slug, keywords: region
+      })).sort((a, b) => a.label.localeCompare(b.label))
+    }))
+  }
+];
+
+@Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
 export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
-  readonly serviceGroups = serviceGroups;
-  readonly locationGroups = serviceAreaGroups.map(region => ({ region, areas: serviceAreas.filter(area => area.region === region) }));
   private revealObserver?: IntersectionObserver;
   private revealFrame = 0;
+  private lastPage?: string;
   private navigationSubscription: Subscription;
 
-  constructor(private router: Router) {
+  constructor(private router: Router, scroller: ViewportScroller) {
+    scroller.setOffset(() => [0, this.header?.nativeElement.offsetHeight ?? 0]);
     this.navigationSubscription = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(() => this.schedulePageReveal());
+      .subscribe(() => {
+        this.setCurrentPage();
+        this.closeNavMenus();
+        const page = this.router.url.split(/[?#]/)[0];
+        if (page !== this.lastPage) this.schedulePageReveal();
+        this.lastPage = page;
+      });
   }
 
   ngAfterViewInit(): void {
+    this.markerObserver = new ResizeObserver(() => this.restoreMarker());
+    this.markerObserver.observe(this.navLinks.nativeElement);
+    const desktop = window.matchMedia('(min-width: 1080px)');
+    desktop.addEventListener('change', this.onBreakpoint);
+    this.navigationSubscription.add(() => desktop.removeEventListener('change', this.onBreakpoint));
+    window.visualViewport?.addEventListener('resize', this.fitResults);
+    this.navigationSubscription.add(() => window.visualViewport?.removeEventListener('resize', this.fitResults));
     this.schedulePageReveal();
   }
 
+  private readonly onBreakpoint = () => this.closeNavMenus();
+
   ngOnDestroy(): void {
+    cancelAnimationFrame(this.fitFrame);
+    this.markerObserver?.disconnect();
     this.revealObserver?.disconnect();
     this.navigationSubscription.unsubscribe();
     if (this.revealFrame) cancelAnimationFrame(this.revealFrame);
@@ -44,61 +107,185 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
     if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const items = document.querySelectorAll<HTMLElement>([
-      '.home-page .service-card', '.service-group .service-card', '.steps-grid article',
-      '.coverage-grid article', '.ants-page .steps article', '.species-card',
-      '.questions details', '.faq-list details', '.content-sections article',
-      '.services-hero-note', '.service-hero-note', '.home-tagline .tagline-word'
+      '.service-grid .service-card', '.steps-grid article', '.home-why-grid article', '.coverage-grid article',
+      '.additional-home-service-grid a', '.home-tagline .tagline-word', '.advice-image',
+      '.location-service-card', '.location-card-grid article', '.location-reason-grid article', '.location-region',
+      '.info-sections article', '.section-head', '.source-copy h2', '.location-section h2', '.group-heading'
     ].join(','));
-    if (!items.length) return;
 
+    // Stagger only siblings entering together. Text stays visible if observation is unavailable.
     this.revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        this.revealObserver?.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
-
-    items.forEach((item, index) => {
-      item.style.setProperty('--reveal-delay', `${Math.min(index % 5, 4) * 55}ms`);
-      item.classList.add('scroll-reveal');
-      this.revealObserver?.observe(item);
-    });
+      const counts = new Map<Element, number>();
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const item = entry.target as HTMLElement;
+        const parent = item.parentElement;
+        this.revealObserver?.unobserve(item);
+        if (!parent || item.matches(':focus-within')) continue;
+        const index = counts.get(parent) ?? 0;
+        counts.set(parent, index + 1);
+        item.style.setProperty('--reveal-delay', Math.min(index, 3) * 55 + 'ms');
+        item.classList.add('scroll-reveal');
+      }
+    }, { rootMargin: '0px 0px -12px 0px' });
+    items.forEach(item => this.revealObserver?.observe(item));
   }
 
   get quotePath(): string {
     const path = this.router.url.split(/[?#]/)[0];
     if (path === '/') return '/';
-    const serviceBrief = /^\/content\/(general-pest-control|residential-pest-control|commercial-pest-control|ant-control|cockroach-control|rodent-control|spider-control|bed-bug-control|flea-control|wasp-control|bee-management|silverfish-control|carpet-beetle-control|carpet-moth-control|millipede-control|mealybug-control|possum-management|termite-inspections|termite-treatment|termite-prevention|termite-barriers|pre-purchase-inspection|end-of-lease-pest-control)$/;
-    return path.startsWith('/services/') || serviceBrief.test(path) ? path : '/content/contact-us';
+    const serviceBrief = path.startsWith('/content/') && serviceSlugs.has(path.slice(9));
+    return path.startsWith('/services/') || serviceBrief ? path : '/content/contact-us';
   }
-  get quoteFragment(): string {
-    return 'quote';
+
+  @ViewChild('header') private header!: ElementRef<HTMLElement>;
+  @ViewChild('navLinks') private navLinks!: ElementRef<HTMLElement>;
+  @ViewChild('menuToggle') private menuToggle!: ElementRef<HTMLButtonElement>;
+  @ViewChild('resultGrid') private resultGrid?: ElementRef<HTMLElement>;
+  @ViewChild('search') private search?: ElementRef<HTMLInputElement>;
+
+  readonly navigation = [
+    { label: 'Home', path: '/' }, { label: 'Services' }, { label: 'Locations' },
+    { label: 'Residential', path: '/services/residential-pest-control' },
+    { label: 'Commercial', path: '/services/commercial-pest-control' }, { label: 'FAQs', path: '/faqs' }
+  ];
+  current = '';
+  mobileOpen = false;
+  directory?: Directory;
+  selectedGroup = 0;
+  query = '';
+  results: DirectoryLink[] = [];
+  private markerObserver?: ResizeObserver;
+  resultPage = 0;
+  private pageSize = 0;
+  private fitFrame = 0;
+
+  get visibleResults(): DirectoryLink[] {
+    if (!this.pageSize) return this.results;
+    const start = this.resultPage * this.pageSize;
+    return this.results.slice(start, start + this.pageSize);
+  }
+
+  get pageCount(): number {
+    return this.pageSize ? Math.ceil(this.results.length / this.pageSize) : 1;
+  }
+
+  // Measure after the category buttons wrap and when the on-screen keyboard changes the viewport.
+  private readonly fitResults = (): void => {
+    if (!this.mobileOpen || !this.directory) return;
+    cancelAnimationFrame(this.fitFrame);
+    this.fitFrame = requestAnimationFrame(() => {
+      const grid = this.resultGrid?.nativeElement;
+      const nav = grid?.closest('nav');
+      if (!grid || !nav) return;
+      const style = getComputedStyle(grid);
+      const columns = Number(style.getPropertyValue('--columns'));
+      const rowHeight = parseFloat(style.getPropertyValue('--row-height'));
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      const controlsHeight = grid.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+      const room = viewportHeight - this.header.nativeElement.offsetHeight - controlsHeight
+        - parseFloat(getComputedStyle(nav).paddingBottom) - 4;
+      const fits = Math.ceil(this.results.length / columns) * rowHeight <= room;
+      // Leave one row for the page controls only when needed.
+      const rows = Math.max(1, Math.floor(room / rowHeight) - 1);
+      this.pageSize = fits ? 0 : columns * rows;
+      this.resultPage = Math.min(this.resultPage, this.pageCount - 1);
+    });
+  };
+
+  private setCurrentPage(): void {
+    const path = this.router.url.split(/[?#]/)[0];
+    const slug = path.split('/').pop();
+    if (path === '/') this.current = 'Home';
+    else if (slug === 'faqs') this.current = 'FAQs';
+    else if (slug === 'residential-pest-control') this.current = 'Residential';
+    else if (slug === 'commercial-pest-control') this.current = 'Commercial';
+    else if (path.startsWith('/service-areas/') || slug === 'service-areas') this.current = 'Locations';
+    else if (path === '/services' || (slug && serviceSlugs.has(slug))) this.current = 'Services';
+    else this.current = '';
+  }
+
+  moveMarker(target: EventTarget | null): void {
+    const nav = this.navLinks.nativeElement;
+    const item = target instanceof HTMLElement ? target : undefined;
+    nav.style.setProperty('--marker-x', (item?.offsetLeft ?? 0) + 'px');
+    nav.style.setProperty('--marker-width', (item?.offsetWidth ?? 0) + 'px');
+  }
+
+  restoreMarker(): void {
+    const index = this.navigation.findIndex(link => link.label === (this.directory?.title ?? this.current));
+    this.moveMarker(index < 0 ? null : this.navLinks.nativeElement.children.item(index));
+  }
+
+  toggleMobile(): void {
+    if (this.mobileOpen) this.closeNavMenus();
+    else this.mobileOpen = true;
+  }
+
+  toggleDirectory(title: string): void {
+    if (this.directory?.title === title) return this.closeDirectory();
+    this.pageSize = 0;
+    this.directory = directories.find(menu => menu.title === title);
+    this.query = '';
+    this.selectGroup(0);
+    this.restoreMarker();
+    // Avoid opening the on-screen keyboard on touch devices.
+    if (!this.mobileOpen && window.matchMedia('(pointer: fine)').matches) {
+      requestAnimationFrame(() => this.search?.nativeElement.focus({ preventScroll: true }));
+    }
+  }
+
+  selectGroup(index: number): void {
+    this.selectedGroup = index;
+    this.results = this.directory?.groups[index].links ?? [];
+    this.resultPage = 0;
+    this.fitResults();
+  }
+
+  filterDirectory(value: string): void {
+    this.query = value;
+    const normalise = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const term = normalise(value);
+    if (!term) return this.selectGroup(this.selectedGroup);
+    this.resultPage = 0;
+    this.results = this.directory?.groups.flatMap(group => group.links)
+      .filter(link => [link.label, link.keywords ?? '', link.path.split('/').pop() ?? '']
+        .some(field => normalise(field).includes(term))) ?? [];
+    this.fitResults();
+  }
+
+  openFirstMatch(): void {
+    if (!this.results.length || !this.query.trim()) return;
+    this.router.navigateByUrl(this.visibleResults[0].path);
+    this.closeNavMenus();
+  }
+
+  closeDirectory(): void {
+    const index = this.navigation.findIndex(link => link.label === this.directory?.title);
+    this.directory = undefined;
+    this.restoreMarker();
+    requestAnimationFrame(() => this.navLinks.nativeElement.querySelectorAll<HTMLElement>('.nav-item')[index]?.focus());
   }
 
   closeNavMenus(): void {
-    document.querySelectorAll<HTMLDetailsElement>('.site-header .nav-dropdown[open]').forEach(menu => menu.open = false);
+    this.directory = undefined;
+    this.mobileOpen = false;
+    if (this.navLinks) this.restoreMarker();
   }
 
-  onDropdownToggle(event: Event): void {
-    const opened = event.currentTarget as HTMLDetailsElement;
-    if (!opened.open) return;
-    document.querySelectorAll<HTMLDetailsElement>('.site-header .nav-dropdown[open]').forEach(menu => {
-      if (menu !== opened) menu.open = false;
-    });
+  @HostListener('document:focusin', ['$event'])
+  closeOnFocusOut(event: FocusEvent): void {
+    if ((this.directory || this.mobileOpen) && !this.header.nativeElement.contains(event.target as Node)) this.closeNavMenus();
   }
 
-  @HostListener('document:click', ['$event'])
-  closeMenusOnOutsideClick(event: MouseEvent): void {
-    const target = event.target;
-    if (target instanceof Element && !target.closest('.site-header .nav-dropdown')) this.closeNavMenus();
-  }
-
-  @HostListener('document:keydown.escape')
-  closeMenusOnEscape(): void {
-    const openMenu = document.querySelector<HTMLDetailsElement>('.site-header .nav-dropdown[open]');
-    if (!openMenu) return;
-    this.closeNavMenus();
-    openMenu.querySelector<HTMLElement>('summary')?.focus();
+  @HostListener('document:keydown.escape', ['$event'])
+  closeMenusOnEscape(event: KeyboardEvent): void {
+    if (this.directory) {
+      event.preventDefault();
+      this.closeDirectory();
+    } else if (this.mobileOpen) {
+      this.closeNavMenus();
+      this.menuToggle.nativeElement.focus();
+    }
   }
 }

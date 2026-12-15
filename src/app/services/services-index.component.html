@@ -11,7 +11,7 @@
   </section>
 
   <nav class="service-jump" aria-label="Service categories">
-    <a href="#pest-control">Pest control</a><a href="#termite-services">Termite services</a><a href="#property-services">Property services</a>
+    <a [routerLink]="[]" fragment="pest-control">Pest control</a><a [routerLink]="[]" fragment="termite-services">Termite services</a><a [routerLink]="[]" fragment="property-services">Property services</a>
   </nav>
 
   <section class="service-group" *ngFor="let group of groups; let index = index" [id]="index === 0 ? 'pest-control' : index === 1 ? 'termite-services' : 'property-services'">

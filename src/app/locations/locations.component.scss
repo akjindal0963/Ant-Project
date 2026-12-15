@@ -67,7 +67,7 @@
 .location-breadcrumbs a { color: inherit; }
 .location-hero-image { width: min(390px,34vw); max-height: 390px; object-fit: cover; border: 1px solid rgba(255,255,255,.25); border-radius: 22px; }
 .location-detail-hero { display: flex; justify-content: space-between; align-items: center; gap: 48px; }
-.location-price { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 4px 12px; margin-top: 24px; }
+.location-price { display: grid; grid-template-columns: max-content 1fr; align-items: baseline; gap: 4px 12px; margin-top: 24px; }
 .location-price span { color: #d0d6dd; }
 .location-price strong { color: #fff; font-size: 30px; }
 .location-price small { grid-column: 1/-1; color: #c3cad3; font-size: 13px; }

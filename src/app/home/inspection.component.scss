@@ -1,0 +1,230 @@
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+}
+
+.scene, .photograph {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene {
+  --plan-width: min(45vw, 665px);
+  --plan-right: max(4vw, (100vw - 1300px)/2);
+  --reveal-delay: 1.15s;
+  background: radial-gradient(ellipse 42% 75% at 75% 45%, #204679, transparent);
+  &::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background-image: linear-gradient(#a6ccff15 1px, transparent 1px),
+                      linear-gradient(90deg,#a6ccff15 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 44% 80% at 75% 45%, #000 40%, transparent);
+  }
+}
+
+.plan {
+  position: absolute;
+  width: var(--plan-width);
+  right: var(--plan-right);
+  top: 48%;
+  translate: 0 -50%;
+}
+
+.elevation { position: relative; }
+.house { display: block; width: 100%; overflow: visible; }
+
+.photograph {
+  pointer-events: none;
+  background: #18202b;
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  mask-image: linear-gradient(90deg, transparent 1%, #0003 23%, #000 59%);
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(0deg, #10182482, transparent 20%);
+  }
+}
+
+.explore-home {
+  position: absolute;
+  z-index: 2;
+  bottom: 28px;
+  right: max(90px, var(--site-inset));
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #ffffff69;
+  border-radius: 40px;
+  padding: 0 18px;
+  min-height: 46px;
+  background: rgba(20, 31, 47, .79);
+  backdrop-filter: blur(14px);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background .25s, border-color .25s;
+  &[hidden] { display: none; }
+  svg { color: #c1d7ff; }
+  span { margin-left: 6px; font-size: 22px; font-weight: 400; transition: transform .3s var(--ease-out); }
+  &:hover {
+    background: #164fbd;
+    border-color: #bdd2ff;
+    span { transform: rotate(90deg); }
+  }
+}
+
+.exploring {
+  .photograph { visibility: hidden; }
+  .plan { top: 45%; }
+}
+
+.spot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  translate: -50% -50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: white;
+  span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font: 500 14px/1 var(--font-body);
+    background: #192c48;
+    border: 1.5px solid #b8d7ff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #0f203c77;
+    transition: background .23s, box-shadow .23s, scale .23s;
+  }
+  &[aria-pressed=true] span, &:hover span {
+    scale: 1.1;
+    background: #225edf;
+    border-color: #fff;
+    box-shadow: 0 0 0 6px #78adff55, 0 0 22px 6px #4785ff59;
+  }
+}
+
+.insight {
+  min-height: 106px;
+  padding-inline: 7%;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.4;
+  strong { font: 400 26px/1.2 var(--font-display); }
+  p { color: #e0eafd; margin: 5px 0 3px; }
+  a { color: #b5d2ff; font-weight: 500; }
+  a:hover { color: #fff; }
+}
+
+/* Light expands from the torch on the floor, in the photo's native coordinates. */
+@media (prefers-reduced-motion: no-preference) {
+  .guides { animation: develop .55s ease-out both; }
+  .envelope path {
+    stroke-dasharray: 1;
+    animation: draft 1.05s var(--ease-out) both;
+  }
+  .texture { animation: develop .75s .3s both; }
+  .joinery { animation: develop .6s .47s both; }
+  .scene:not(.ready) .photograph { visibility: hidden; }
+  .ready:not(.exploring) .photograph {
+    background: transparent;
+    animation: cover-drawing .5s calc(var(--reveal-delay) + .75s) both;
+  }
+  .ready:not(.exploring) .frame img { animation: reveal 1.35s var(--reveal-delay) cubic-bezier(.55,.03,.16,1) backwards; }
+  .ready:not(.exploring) .beam {
+    position: absolute;
+    left: 92.4%;
+    top: 82.5%;
+    width: 20%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, transparent 88%, #fffdf642 97%, #fff 99%, transparent);
+    animation: illuminate 1.35s var(--reveal-delay) cubic-bezier(.55,.03,.16,1) both;
+  }
+  .exploring {
+    .house { animation: develop .4s ease-out; }
+    .spot, .insight { animation: develop .35s .12s backwards; }
+  }
+  .replaying { --reveal-delay: 0s; }
+}
+
+@keyframes draft { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes develop { from { opacity: 0; } }
+@keyframes cover-drawing { from { background: transparent; } to { background: #18202b; } }
+@keyframes reveal { from { clip-path: circle(0% at 92.4% 82.5%); } to { clip-path: circle(130% at 92.4% 82.5%); } }
+@keyframes illuminate {
+  0% { scale: 0; opacity: 1; }
+  100% { scale: 11.05; opacity: 0; }
+}
+
+@media (min-width: 761px) and (max-width: 1200px) {
+  .photograph { mask-image: linear-gradient(90deg,transparent 32%,#0004 45%,#000 61%); }
+  .frame { mask-image: linear-gradient(90deg,transparent 16%,#000 58%); }
+  .ready:not(.exploring) .plan { transition: opacity .3s calc(var(--reveal-delay) + .65s); opacity: 0; }
+  .scene { background: radial-gradient(ellipse 35% 75% at 79% 45%, #204679, transparent); }
+  .insight { font-size: 16px; }
+}
+
+@media (max-width: 760px) {
+  :host {
+    position: relative;
+    width: 100%;
+    height: clamp(350px, 89vw, 470px);
+    margin-top: 6px;
+  }
+  .scene {
+    --plan-width: min(96%, 450px);
+    --plan-right: calc((100% - var(--plan-width)) / 2);
+    background: radial-gradient(ellipse 68% 62% at center, #204679, transparent);
+    &::before { mask-image: radial-gradient(ellipse 72% 55%, black 12%, transparent); }
+  }
+  .frame {
+    mask-image: linear-gradient(0deg,#000 74%,transparent);
+    min-width: 100%;
+    img { object-fit: cover; }
+  }
+  .explore-home {
+    left: var(--site-inset);
+    bottom: 16px;
+    right: auto;
+    font-size: 14px;
+    min-height: 44px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .spot span { width: 29px; height: 29px; font-size: 13px; }
+  .insight {
+    padding-inline: 4%;
+    font-size: 15px;
+    min-height: 100px;
+    strong { font-size: 21px; }
+  }
+  .exploring .plan { top: calc(50% - 30px); width: min(95%, 450px); right: 50%; translate: 50% -50%; }
+  .exploring .elevation { margin-inline: auto; width: min(100%, calc((max(350px,89vw) - 186px)*1.7)); }
+}
