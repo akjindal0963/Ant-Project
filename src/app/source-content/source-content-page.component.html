@@ -1,4 +1,4 @@
-<main class="source-page" id="main-content" *ngIf="page as content; else unavailable">
+<main class="source-page" id="main-content" *ngIf="page as content; else unavailable" [attr.data-page-number]="content.pageNumber">
   <header class="source-hero">
     <div class="source-hero-inner">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span><a routerLink="/services">Services</a><span aria-hidden="true">/</span><span>{{ content.sourceLabel }}</span></nav>
