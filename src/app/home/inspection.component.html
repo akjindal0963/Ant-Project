@@ -1,97 +1,89 @@
-<div class="scene" [class.replaying]="replaying" [class.exploring]="exploring" [class.ready]="photoReady"
-  (keydown.escape)="exploring = photoFailed; toggle.focus()">
-  <button #toggle type="button" class="explore-home" [hidden]="photoFailed"
-    aria-controls="inspection-plan" [attr.aria-expanded]="exploring"
-    (click)="toggle.focus({preventScroll: true}); replaying = true; exploring = !exploring">
-    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      @if (exploring) {
-        <path d="M4 12a8 8 0 1 0 2-5L3 10m0-6v6h6"/>
-      } @else {
-        <path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7"/>
-      }
-    </svg>
-    {{ exploring ? 'Show inspection photo' : 'Where we inspect' }}
-    @if (!exploring) { <span aria-hidden="true">+</span> }
-  </button>
-  <div class="plan" id="inspection-plan" [attr.aria-hidden]="!exploring">
-    <!-- A front elevation in three layers: guides, the building envelope and joinery. -->
-    <div class="elevation">
-      <svg class="house" viewBox="0 0 680 400" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
-        <defs>
-          <pattern id="siding" width="10" height="10" patternUnits="userSpaceOnUse">
-            <path d="M0 0h10" stroke="#80afff" opacity=".45"/>
-          </pattern>
-          <pattern id="roof" width="9" height="10" patternTransform="skewX(-20)" patternUnits="userSpaceOnUse">
-            <path d="M0 0v10" stroke="#b2d9ff" opacity=".5"/>
-          </pattern>
-          <pattern id="base" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-            <path d="M0 0v7" stroke="#95bcff" opacity=".65" stroke-width="2"/>
-          </pattern>
-          <g id="sash">
-            <path d="M0 0h46v85H0zM-3 85h52v4H-3z" fill="#1e3554"/>
-            <path d="M4 5h38v75H4zM4 37h38m-38 4h38M23 5v32M4 20h38"/>
-            <path d="m11 62 10-10m-9 18 17-17" opacity=".5"/>
-          </g>
-          <g id="grass">
-            <path d="M0 0q-3-22-22-37Q-2-29 5-8q-8-25 0-45 7 21 5 42 2-20 22-31Q17-23 15-10q6-10 22-12Q22-14 19 0Z" fill="#203b5d"/>
-          </g>
-        </defs>
-        <g class="guides" stroke="#82b7ff" opacity=".65" stroke-width="1">
-          <path d="M44 50h597M23 184h646M26 338h630M77 12v367M294 30v347M410 70v308M614 84v295" stroke-dasharray="9 6 1 6"/>
-          <path d="M77 364h537M70 371l14-14m203 14 14-14m102 14 14-14m190 14 14-14M40 50v288m-7-281 14-14M33 191l14-14M33 345l14-14M77 27h217m-224 7 14-14m203 14 14-14"/>
-          <path d="M184 13v340m-14-302h28M57 133l152-99m105 100L160 34" opacity=".55"/>
-        </g>
-        <g class="texture">
-          <path d="M251 86h265l107 98H298v-44Z" fill="url(#roof)"/>
-          <path d="M78 185v134h216V134L184 64 78 136Z M296 218h111v100H296Z" fill="url(#siding)"/>
-          <path d="M77 322h538v15H77Z" fill="url(#base)"/>
-          <path d="M423 213h177v104H423z" fill="#213d62"/>
-          <path d="M292 191h116l10 18H291Z" fill="url(#roof)"/>
-        </g>
-        <g class="envelope" stroke="#d5e7ff" stroke-width="2.5">
-          <path pathLength="1" d="M15 338H665M78 338V136L184 65l110 71v187M294 185h336L518 80H231"/>
-          <path pathLength="1" d="M60 144 184 50l130 94-6 7L184 63 66 151Z M614 185v153M410 185v139M77 321h537"/>
-          <path pathLength="1" d="M409 182 476 80m-182 111h328v-6m-327 6 117 0 9 20H294M294 217h124v-6M424 321V208h176v113M318 321V226h56v95"/>
-          <path pathLength="1" d="M519 82V52h35v60M514 45h45v8h-45ZM520 40h33v5H520ZM330 80h-45M78 182h216M78 188h216"/>
-        </g>
-        <g class="joinery" stroke="#a9d3ff" stroke-width="1.6">
-          <path d="M90 143 184 79l98 64M105 132v47m159-47v47m-80-98v100m-54-65v64m109-64v64M78 147h216m-216 5h216"/>
-          <path d="M137 182l47-31 48 31M294 194h120m-8 24v102m-6-102v102M85 190v130m202-130v130"/>
-          <use href="#sash" x="113" y="208"/><use href="#sash" x="163" y="208"/><use href="#sash" x="213" y="208"/>
-          <path d="M323 232h46v88h-46zm5 6h36v26h-36zM346 238v26m-18-13h36m-36 24h36v38h-36zM305 325h83v6h-83zm-6 6h95v6h-95z" fill="#1e3554"/>
-          <circle cx="362" cy="270" r="2"/>
-          <path d="M429 319V214h166v105ZM429 235h166m-166 21h166m-166 21h166m-166 21h166M423 203h177M522 85l93 91M245 87h271M294 176h320"/>
-          <path d="M387 234h8l-2 14h-4zM386 233l5-5 5 5ZM298 218q4 20 19 22m81-22q-4 20-23 22"/>
-          <path d="M14 345h142m56 0h198m54 0h173M60 351h53m427 0h38" opacity=".6"/>
-          <use href="#grass" x="65" y="337"/><use href="#grass" x="111" y="337"/>
-          <use href="#grass" x="262" y="337"/><use href="#grass" x="612" y="337"/>
-          <path d="M633 306q-6-39 6-66m-6 46-18-21m21-8 11-15M619 274c-19-3-17-24-8-32-5-14 2-24 11-28-3-22 28-27 30-3 11 3 15 14 9 27 17 11 4 38-19 40" fill="#203b5d"/>
-        </g>
-      </svg>
-      @if (exploring) {
+<div class="scene" [class.with-detail]="selected" role="group" aria-label="Explore a home inspection">
+  <div class="stage" [attr.inert]="showingPhoto ? '' : null">
+    <div class="model" #model [class.touring]="touring && hasPlayed">
+      <img class="house" [src]="house" width="1200" height="960"
+        alt="Model of a weatherboard home with inspection points at the roof, entrance and foundations"
+        fetchpriority="high" decoding="async"
+        (error)="modelFailed = true; endTour(); showingPhoto = !photoFailed" [hidden]="modelFailed">
+
+      <video #film [attr.aria-hidden]="!touring" muted playsinline disablePictureInPicture preload="none"
+        aria-label="A cutaway of the house reveals a possible termite path from the soil to the kitchen."
+        (playing)="onPlaying()" (ended)="endTour()" (error)="filmFailed = true; endTour()"></video>
+
+      @if (!touring && !showingPhoto) {
+        @if (selected && !selected.view) {
+          <svg class="entry" viewBox="0 0 1000 800" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M194 454V352l158 35v102zM451 504V399l80 18v105ZM581 493V408l99 21v86Z"/>
+          </svg>
+        }
         @for (spot of spots; track spot.path; let i = $index) {
+          @if (selected === spot && spot.view) {
+            <img #cutaway class="cutaway" [src]="'/assets/inspection/' + spot.view + '.webp'" width="1120" height="896"
+              alt="" decoding="async" (load)="cutaway.classList.add('revealed')">
+          }
           <button #point class="spot" type="button" [style.left.%]="spot.x" [style.top.%]="spot.y"
-            [attr.aria-label]="spot.title" [attr.aria-pressed]="selected === spot" (click)="point.focus({preventScroll: true}); selected = spot">
-            <span>0{{ i + 1 }}</span>
+            [style.--index]="i" [attr.aria-label]="spot.title" [attr.aria-expanded]="selected === spot"
+            [attr.aria-controls]="selected === spot ? 'inspection-detail' : null" (click)="inspect(spot, point)">
+            <span class="pin" aria-hidden="true"></span>
+            <span class="hint" aria-hidden="true">{{ spot.title }}</span>
           </button>
         }
       }
     </div>
-    @if (exploring) {
-      <div class="insight" aria-live="polite">
-        <strong>{{ selected.title }}</strong>
-        <p>{{ selected.text }}</p>
-        <a [routerLink]="['/services', selected.path]">{{ selected.link }} <span aria-hidden="true">↗</span></a>
+
+    @if (selected; as spot) {
+      <div class="insight" id="inspection-detail" aria-live="polite">
+        <strong>{{ spot.title }}</strong>
+        <p>{{ spot.text }}</p>
+        <a [routerLink]="['/services', spot.path]">{{ spot.link }}
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+        <button type="button" class="close" aria-label="Close inspection detail" (click)="closeDetail()">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg>
+        </button>
       </div>
     }
   </div>
-
-  <div class="photograph" [attr.aria-hidden]="exploring">
-    <div class="frame">
-      <img src="/assets/technician-inspection.png" fetchpriority="high" width="1536" height="1024"
+  @if (showingPhoto) {
+    <div class="photograph">
+      <img src="/assets/technician.webp" decoding="async"
+        srcset="/assets/navigation/inspection.webp 768w, /assets/technician.webp 1536w" sizes="(max-width: 760px) 100vw, 78vw" width="1536" height="1024"
         alt="Technician checking the skirting boards in a kitchen with a torch"
-        (load)="photoReady = true" (error)="photoFailed = true; exploring = true">
-      <div class="beam"></div>
+        (error)="photoFailed = true; showingPhoto = false; syncPlayback()">
     </div>
+  }
+
+  <div class="controls" [class.on-photo]="showingPhoto" [hidden]="selected">
+    @if (!showingPhoto && !filmFailed && !modelFailed) {
+      <div class="transport">
+        <button #play type="button" class="playback" (click)="togglePlayback()">
+          @if (playback === 'playing') {
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+            Pause
+          } @else if (playback === 'paused') {
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg>
+            Resume
+          } @else {
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+            {{ hasPlayed ? 'Replay inspection' : 'Play inspection' }}
+          }
+        </button>
+        @if (touring) {
+          <button class="skip" type="button" aria-label="Skip animation" title="Skip animation"
+            (click)="endTour(); play.focus({preventScroll: true})">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 5 10 7-10 7zM19 5v14"/></svg>
+          </button>
+        }
+      </div>
+    }
+    <button #photoToggle class="photo-toggle" type="button" (click)="togglePhoto()" [hidden]="photoFailed || modelFailed">
+      @if (showingPhoto) {
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7"/></svg>
+        Where we inspect
+      } @else {
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+        View photo
+      }
+    </button>
   </div>
 </div>

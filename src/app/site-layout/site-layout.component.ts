@@ -1,10 +1,11 @@
-import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, ViewChild } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
-import { serviceGroups, servicePages } from '../service-page/service-pages.data';
-import { serviceAreas, serviceAreaGroups } from '../locations/locations.data';
+import { serviceGroups, serviceList } from '../service-page/service-list';
+import { areaList, serviceAreaGroups } from '../locations/area-list';
 import { filter, Subscription } from 'rxjs';
+import { MenuVisibility } from './menu-visibility';
 
 type DirectoryLink = { label: string; path: string; keywords?: string };
 type Directory = {
@@ -12,7 +13,7 @@ type Directory = {
   all: string;
   path: string;
   prompt: string;
-  groups: { title: string; links: DirectoryLink[] }[];
+  groups: { title: string; short: string; links: DirectoryLink[] }[];
 };
 
 // Keep succinct menu labels while matching the full service titles in searches.
@@ -28,12 +29,13 @@ const serviceNames: Record<string, string> = {
   'residential-pest-control': 'Residential pest control', 'commercial-pest-control': 'Commercial pest control'
 };
 
-const serviceSlugs = new Set(servicePages.map(service => service.slug));
+const serviceSlugs = new Set<string>(serviceList.map(service => service.slug));
 const directories: Directory[] = [
   {
     title: 'Services', all: 'All pest control services', path: '/services', prompt: 'Search services',
     groups: serviceGroups.map(group => ({
       title: group.title,
+      short: group.title === 'Termite services' ? 'Termites' : group.title.replace(' services', ''),
       links: group.services.map(service => ({
         label: serviceNames[service.slug] ?? service.title,
         path: '/services/' + service.slug,
@@ -45,7 +47,9 @@ const directories: Directory[] = [
     title: 'Locations', all: 'All Melbourne service areas', path: '/content/service-areas', prompt: 'Search by suburb',
     groups: serviceAreaGroups.map(region => ({
       title: region,
-      links: serviceAreas.filter(area => area.region === region).map(area => ({
+      short: { 'Western suburbs': 'West', 'Northern suburbs': 'North', 'Eastern suburbs': 'East',
+        'South-eastern suburbs': 'South east', 'Inner Melbourne': 'Inner' }[region],
+      links: areaList.filter(area => area.region === region).map(area => ({
         label: area.name, path: '/service-areas/' + area.slug, keywords: region
       })).sort((a, b) => a.label.localeCompare(b.label))
     }))
@@ -59,7 +63,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   private lastPage?: string;
   private navigationSubscription: Subscription;
 
-  constructor(private router: Router, scroller: ViewportScroller) {
+  constructor(private router: Router, scroller: ViewportScroller, private menu: MenuVisibility, private zone: NgZone) {
     scroller.setOffset(() => [0, this.header?.nativeElement.offsetHeight ?? 0]);
     this.navigationSubscription = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -89,6 +93,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
     cancelAnimationFrame(this.fitFrame);
     this.markerObserver?.disconnect();
     this.revealObserver?.disconnect();
+    this.menu.open.set(false);
     this.navigationSubscription.unsubscribe();
     if (this.revealFrame) cancelAnimationFrame(this.revealFrame);
   }
@@ -96,9 +101,12 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   private schedulePageReveal(): void {
     if (typeof requestAnimationFrame === 'undefined') return;
     if (this.revealFrame) cancelAnimationFrame(this.revealFrame);
-    this.revealFrame = requestAnimationFrame(() => {
-      this.revealFrame = 0;
-      this.watchPageContent();
+    // These observers update DOM styles only. Scrolling should not recheck forms and routes.
+    this.zone.runOutsideAngular(() => {
+      this.revealFrame = requestAnimationFrame(() => {
+        this.revealFrame = 0;
+        this.watchPageContent();
+      });
     });
   }
 
@@ -140,8 +148,11 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
 
   @ViewChild('header') private header!: ElementRef<HTMLElement>;
   @ViewChild('navLinks') private navLinks!: ElementRef<HTMLElement>;
+  @ViewChild('marker') private marker!: ElementRef<HTMLElement>;
   @ViewChild('menuToggle') private menuToggle!: ElementRef<HTMLButtonElement>;
   @ViewChild('resultGrid') private resultGrid?: ElementRef<HTMLElement>;
+  @ViewChild('back') private back?: ElementRef<HTMLButtonElement>;
+  @ViewChild('quickFind') private quickFind?: ElementRef<HTMLInputElement>;
   @ViewChild('search') private search?: ElementRef<HTMLInputElement>;
 
   readonly navigation = [
@@ -149,6 +160,12 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
     { label: 'Residential', path: '/services/residential-pest-control' },
     { label: 'Commercial', path: '/services/commercial-pest-control' }, { label: 'FAQs', path: '/faqs' }
   ];
+  // Keyboard order follows the two illustrated directories, then the direct links.
+  readonly mobileNavigation = [
+    ...this.navigation.filter(link => !link.path),
+    ...this.navigation.filter(link => link.path)
+  ];
+  private swipeStart?: Touch;
   current = '';
   mobileOpen = false;
   directory?: Directory;
@@ -159,6 +176,10 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   resultPage = 0;
   private pageSize = 0;
   private fitFrame = 0;
+
+  get searching(): boolean {
+    return this.mobileOpen && !this.directory && !!this.query.trim();
+  }
 
   get visibleResults(): DirectoryLink[] {
     if (!this.pageSize) return this.results;
@@ -172,7 +193,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
 
   // Measure after the category buttons wrap and when the on-screen keyboard changes the viewport.
   private readonly fitResults = (): void => {
-    if (!this.mobileOpen || !this.directory) return;
+    if (!this.mobileOpen || !(this.directory || this.searching)) return;
     cancelAnimationFrame(this.fitFrame);
     this.fitFrame = requestAnimationFrame(() => {
       const grid = this.resultGrid?.nativeElement;
@@ -206,10 +227,10 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   }
 
   moveMarker(target: EventTarget | null): void {
-    const nav = this.navLinks.nativeElement;
+    if (this.mobileOpen) return;
     const item = target instanceof HTMLElement ? target : undefined;
-    nav.style.setProperty('--marker-x', (item?.offsetLeft ?? 0) + 'px');
-    nav.style.setProperty('--marker-width', (item?.offsetWidth ?? 0) + 'px');
+    this.marker.nativeElement.style.transform =
+      `translateX(${item?.offsetLeft ?? 0}px) scaleX(${item?.offsetWidth ?? 0})`;
   }
 
   restoreMarker(): void {
@@ -219,18 +240,24 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
 
   toggleMobile(): void {
     if (this.mobileOpen) this.closeNavMenus();
-    else this.mobileOpen = true;
+    else {
+      this.mobileOpen = true;
+      this.menu.open.set(true);
+    }
   }
 
   toggleDirectory(title: string): void {
     if (this.directory?.title === title) return this.closeDirectory();
     this.pageSize = 0;
     this.directory = directories.find(menu => menu.title === title);
+    this.menu.open.set(!!this.directory || this.mobileOpen);
     this.query = '';
     this.selectGroup(0);
     this.restoreMarker();
-    // Avoid opening the on-screen keyboard on touch devices.
-    if (!this.mobileOpen && window.matchMedia('(pointer: fine)').matches) {
+    // Move focus into the directory without bringing up a touch keyboard.
+    if (this.mobileOpen) {
+      requestAnimationFrame(() => this.back?.nativeElement.focus({ preventScroll: true }));
+    } else if (window.matchMedia('(pointer: fine)').matches) {
       requestAnimationFrame(() => this.search?.nativeElement.focus({ preventScroll: true }));
     }
   }
@@ -246,12 +273,40 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
     this.query = value;
     const normalise = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
     const term = normalise(value);
-    if (!term) return this.selectGroup(this.selectedGroup);
+    if (!value.trim()) return this.selectGroup(this.selectedGroup);
     this.resultPage = 0;
-    this.results = this.directory?.groups.flatMap(group => group.links)
+    const sources = this.directory ? [this.directory] : directories;
+    this.results = term ? sources.flatMap(menu => menu.groups.flatMap(group => group.links))
       .filter(link => [link.label, link.keywords ?? '', link.path.split('/').pop() ?? '']
-        .some(field => normalise(field).includes(term))) ?? [];
+        .some(field => normalise(field).includes(term)))
+      .sort((a, b) => Number(normalise(b.label).startsWith(term)) - Number(normalise(a.label).startsWith(term))) : [];
     this.fitResults();
+  }
+
+  clearQuickSearch(): void {
+    this.filterDirectory('');
+    this.quickFind?.nativeElement.focus({ preventScroll: true });
+  }
+
+  focusFirstMatch(event: Event): void {
+    const link = this.resultGrid?.nativeElement.querySelector('a');
+    if (!link) return;
+    event.preventDefault();
+    link.focus({ preventScroll: true });
+  }
+
+  beginSwipe(event: TouchEvent): void {
+    this.swipeStart = this.mobileOpen && event.touches.length === 1 && !(event.target instanceof HTMLInputElement)
+      ? event.touches[0] : undefined;
+  }
+
+  finishSwipe(event: TouchEvent): void {
+    const start = this.swipeStart;
+    this.swipeStart = undefined;
+    const end = event.changedTouches[0];
+    if (!start || !end || end.clientX - start.clientX < 80 || Math.abs(end.clientY - start.clientY) > 40) return;
+    if (this.directory) this.closeDirectory();
+    else this.clearQuickSearch();
   }
 
   openFirstMatch(): void {
@@ -261,15 +316,20 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   }
 
   closeDirectory(): void {
-    const index = this.navigation.findIndex(link => link.label === this.directory?.title);
+    const items = this.mobileOpen ? this.mobileNavigation : this.navigation;
+    const index = items.findIndex(link => link.label === this.directory?.title);
+    this.query = '';
     this.directory = undefined;
+    this.menu.open.set(this.mobileOpen);
     this.restoreMarker();
-    requestAnimationFrame(() => this.navLinks.nativeElement.querySelectorAll<HTMLElement>('.nav-item')[index]?.focus());
+    requestAnimationFrame(() => this.navLinks.nativeElement.querySelectorAll<HTMLElement>('.nav-item')[index]?.focus({ preventScroll: true }));
   }
 
   closeNavMenus(): void {
     this.directory = undefined;
+    this.query = '';
     this.mobileOpen = false;
+    this.menu.open.set(false);
     if (this.navLinks) this.restoreMarker();
   }
 
@@ -280,12 +340,15 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
 
   @HostListener('document:keydown.escape', ['$event'])
   closeMenusOnEscape(event: KeyboardEvent): void {
-    if (this.directory) {
+    if (this.searching) {
+      event.preventDefault();
+      this.clearQuickSearch();
+    } else if (this.directory) {
       event.preventDefault();
       this.closeDirectory();
     } else if (this.mobileOpen) {
       this.closeNavMenus();
-      this.menuToggle.nativeElement.focus();
+      this.menuToggle.nativeElement.focus({ preventScroll: true });
     }
   }
 }

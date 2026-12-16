@@ -1,7 +1,19 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 import { AppComponent } from './app/app.component';
-import { routes } from './app/app.routes';
+import { loadHome, routes } from './app/app.routes';
+import { houseImage } from './app/home/inspection-media';
+
+// Start both requests during bootstrap only for homepage visits. The router
+// shares the browser's module cache and handles any failed navigation.
+if (location.pathname === '/') {
+  void loadHome().catch(() => undefined);
+  const preload = document.createElement('link');
+  preload.rel = 'preload';
+  preload.as = 'image';
+  preload.href = houseImage();
+  document.head.append(preload);
+}
 
 const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
 if (navigation?.type === 'reload') {

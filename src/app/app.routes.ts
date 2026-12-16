@@ -1,8 +1,11 @@
 import { Routes } from '@angular/router';
+import { SiteLayoutComponent } from './site-layout/site-layout.component';
+
+export const loadHome = () => import('./home/home.component').then(m => m.HomeComponent);
 
 export const routes: Routes = [
-  { path: '', loadComponent: () => import('./site-layout/site-layout.component').then(m => m.SiteLayoutComponent), children: [
-    { path: '', loadComponent: () => import('./home/home.component').then(m => m.HomeComponent), title: 'Pest Control Melbourne | A1 Termite & Pest Control' },
+  { path: '', component: SiteLayoutComponent, children: [
+    { path: '', loadComponent: loadHome, title: 'Pest Control Melbourne | A1 Termite & Pest Control' },
     { path: 'services/ant-control', redirectTo: 'content/ant-control', pathMatch: 'full' },
     { path: 'ants.html', redirectTo: 'content/ant-control', pathMatch: 'full' },
     { path: 'index.html', redirectTo: '', pathMatch: 'full' },

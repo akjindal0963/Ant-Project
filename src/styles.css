@@ -170,7 +170,6 @@ body {
 }
 
 @media (hover: none) {
-    .service-card:active,
     .coverage-grid article:active,
     .species-card:active,
     .steps article:active,
@@ -253,7 +252,7 @@ body .info-page .info-hero::after {
     right: 0;
     width: 44%;
     height: 100%;
-    background: linear-gradient(90deg,#202a38 0%,rgba(32,42,56,.15) 44%,rgba(21,28,37,.1)),url('/assets/technician-inspection.png') 90% 42%/cover no-repeat;
+    background: linear-gradient(90deg,#202a38 0%,rgba(32,42,56,.15) 44%,rgba(21,28,37,.1)),url('/assets/technician.webp') 90% 42%/cover no-repeat;
     clip-path: polygon(18% 0,100% 0,100% 100%,0 100%);
     content: '';
     opacity: .84;
@@ -296,7 +295,7 @@ body .source-page .location-shortcuts a { padding: 11px 16px; border-radius: 999
 body .source-page .quote-section { grid-template-columns: minmax(280px,.76fr) minmax(0,1.24fr); padding: clamp(78px,9vw,126px) max(var(--page-gutter),calc((100% - 1120px)/2)); }
 body .source-page .quote-intro h2 { font-size: clamp(42px,5vw,68px); }
 body .source-page .source-related { min-height: 90px; background: #f4f7fc; }
-body .source-page[data-page-number="4"] .source-hero::after { width: 48%; background: linear-gradient(90deg,#202a38 0%,rgba(32,42,56,.08) 45%,rgba(21,28,37,.06)),url('/assets/home-living.jpg') center/cover no-repeat; clip-path: ellipse(76% 96% at 70% 52%); }
+body .source-page[data-page-number="4"] .source-hero::after { width: 48%; background: linear-gradient(90deg,#202a38 0%,rgba(32,42,56,.08) 45%,rgba(21,28,37,.06)),url('/assets/living.webp') center/cover no-repeat; clip-path: ellipse(76% 96% at 70% 52%); }
 body .source-page[data-page-number="5"] .source-hero { background: radial-gradient(ellipse at 23% 88%,rgba(40,104,232,.24),transparent 38%),linear-gradient(125deg,#111a28,#1b2a3c 58%,#152030); }
 body .source-page[data-page-number="27"] .source-hero { min-height: 440px; background: radial-gradient(circle at 50% 110%,rgba(40,104,232,.3),transparent 44%),linear-gradient(125deg,#151d29,#202c3a); }
 body .source-page[data-page-number="27"] .source-hero::after { display: none; }
@@ -328,7 +327,6 @@ body .services-page .group-heading { align-items: end; margin-bottom: 48px; }
 body .services-page .group-heading h2 { font-size: clamp(38px,4.5vw,58px); letter-spacing: -.035em; }
 body .services-page .service-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
 body .services-page .service-card { min-height: 248px; padding: 28px; border: 1px solid #dbe2eb; border-radius: 18px; background: linear-gradient(155deg,#fff 45%,#f3f7ff); box-shadow: 0 18px 40px -34px rgba(16,35,66,.38); }
-body .services-page .service-card:hover { transform: translateY(-4px); }
 body .services-page .services-contact { grid-template-columns: .9fr 1fr auto; padding: 80px max(var(--page-gutter),calc((100% - var(--content-max))/2)); background: radial-gradient(ellipse at 15% 10%,rgba(40,104,232,.22),transparent 48%),linear-gradient(125deg,#1b222c,#151b23); }
 body .location-detail .location-detail-hero { min-height: 610px; padding: 68px max(var(--page-gutter),calc((100% - var(--content-max))/2)); background: radial-gradient(ellipse at 16% 12%,rgba(48,107,229,.2),transparent 42%),linear-gradient(120deg,#151c25,#202a38 62%,#17202b); }
 body .location-detail .location-detail-copy { max-width: 700px; }
@@ -344,7 +342,7 @@ body .location-detail .location-reason-grid article { min-height: 190px; padding
 body .location-detail .location-pricing { padding: 78px max(var(--page-gutter),calc((100% - var(--content-max))/2)); background: radial-gradient(ellipse at 14% 5%,rgba(40,104,232,.23),transparent 44%),linear-gradient(125deg,#1b222c,#151b23); }
 body .location-detail .location-faqs { max-width: none; }
 body .location-detail .location-faqs details { border-radius: 16px; }
-body .locations-page .locations-hero { min-height: 540px; display: flex; align-items: center; padding: 70px max(var(--page-gutter),calc((100% - var(--content-max))/2)); background: linear-gradient(100deg,rgba(20,28,38,.98) 5%,rgba(20,28,38,.79) 52%,rgba(20,28,38,.15)),url('/assets/home-living.jpg') center 55%/cover no-repeat; }
+body .locations-page .locations-hero { min-height: 540px; display: flex; align-items: center; padding: 70px max(var(--page-gutter),calc((100% - var(--content-max))/2)); background: linear-gradient(100deg,rgba(20,28,38,.98) 5%,rgba(20,28,38,.79) 52%,rgba(20,28,38,.15)),url('/assets/living.webp') center 55%/cover no-repeat; }
 body .locations-page .locations-hero-copy { max-width: 700px; }
 body .locations-page .locations-hero h1 { font-size: clamp(48px,6vw,78px); letter-spacing: -.04em; }
 body .locations-page .locations-list { padding: clamp(76px,9vw,120px) max(var(--page-gutter),calc((100% - var(--content-max))/2)); }
@@ -367,7 +365,7 @@ body .ants-page .ant-quote-form-card { padding: clamp(26px,4vw,44px); border-rad
 body :is(.home-quote,.primary-action,.primary,.location-primary,.blue-action,.info-action,.header-quote,.quote-form button) { transition: transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,background-color .22s ease,filter .22s ease; }
 body :is(.home-quote,.primary-action,.primary,.location-primary,.blue-action,.info-action,.header-quote,.quote-form button):hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(21,73,174,.23); }
 body :is(.home-page,.service-detail,.source-page,.services-page,.locations-page,.location-detail,.ants-page,.info-page) :is(.service-card,.location-card,.location-service-card,.location-card-grid article,.location-reason-grid article,.ant-card-grid article,.info-sections article) { transition: transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease; }
-body :is(.home-page,.service-detail,.source-page,.services-page,.locations-page,.location-detail,.ants-page,.info-page) :is(.service-card,.location-card,.location-service-card,.ant-card-grid article):hover { box-shadow: 0 26px 54px -34px rgba(17,42,83,.3); }
+body :is(.home-page,.service-detail,.source-page,.services-page,.locations-page,.location-detail,.ants-page,.info-page) :is(.location-card,.location-service-card,.ant-card-grid article):hover { box-shadow: 0 26px 54px -34px rgba(17,42,83,.3); }
 body .site-footer { grid-template-columns: .8fr 1.2fr auto; gap: 30px 38px; padding-top: 64px; }
 body .site-footer .footer-links { gap: 11px 24px; }
 
@@ -540,11 +538,10 @@ main details summary:focus-visible { outline-offset: 0; border-radius: 5px; }
     main details[open]::details-content { block-size: auto; opacity: 1; }
 }
 
-main .explore b, main .primary-action span, main .location-service-card a span, main .home-quote :is(b, span) {
+main .primary-action span, main .location-service-card a span, main .home-quote :is(b, span) {
     display: inline-flex;
     transition: transform .25s var(--ease-out);
 }
-main a:hover .explore b, main a:focus-visible .explore b,
 main .primary-action:hover span, main .primary-action:focus-visible span,
 main .location-service-card a:hover span, main .location-service-card a:focus-visible span,
 main .home-quote:hover :is(b,span), main .home-quote:focus-visible :is(b,span) {
@@ -605,7 +602,7 @@ button:focus-visible {
 }
 
 /* Consistent, quiet motion for cards and controls across page types. */
-:where(.service-card, .location-card, .location-service-card, .location-card-grid article,
+:where(.location-card, .location-service-card, .location-card-grid article,
     .location-reason-grid article, .coverage-grid article, .steps-grid article,
     .questions details, .faq-list details, .copy-faq, .location-faqs details,
     .info-sections article) {
@@ -613,7 +610,7 @@ button:focus-visible {
         border-color .24s ease, background-color .24s ease;
 }
 
-:where(.service-card, .location-card, .location-service-card, .location-card-grid article,
+:where(.location-card, .location-service-card, .location-card-grid article,
     .location-reason-grid article, .coverage-grid article, .steps-grid article,
     .info-sections article):hover {
     transform: translateY(-4px);
@@ -648,4 +645,96 @@ button:focus-visible {
         .location-nearby-links a) {
         transition: none;
     }
+}
+
+/* The home and services grids share a stationary card. Trace the existing
+   divider into the Explore arrow, with the same end state on keyboard focus. */
+main .service-grid .service-card .explore {
+    --bend: 12px;
+    --arrow-radius: 7px;
+    border-top: 1px solid #e1e5ea;
+    transition: border-color .1s;
+    position: relative;
+    gap: 18px;
+}
+
+main .service-grid .service-card .explore::before,
+main .service-grid .service-card .explore::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    top: -1px;
+}
+
+main .service-grid .service-card .explore::before {
+    left: 0;
+    right: calc(var(--bend) + var(--arrow-radius));
+    height: 1px;
+    background: var(--brand-blue);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform .2s var(--ease-out) .06s;
+}
+
+main .service-grid .service-card .explore::after {
+    right: var(--arrow-radius);
+    width: var(--bend);
+    height: calc(50% + 2px);
+    box-sizing: border-box;
+    border-top: 1px solid var(--brand-blue);
+    border-right: 1px solid var(--brand-blue);
+    border-top-right-radius: var(--bend);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path .09s ease-in;
+}
+
+main .service-grid .service-card .explore b {
+    position: relative;
+    isolation: isolate;
+    flex: 0 0 14px;
+    color: var(--brand-blue);
+    transition: color .12s ease;
+}
+
+main .service-grid .service-card .explore b::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -8px;
+    border-radius: 50%;
+    background: var(--brand-blue);
+    transform: scale(.62);
+    opacity: 0;
+    transition: transform .18s var(--ease-out), opacity .14s ease;
+}
+
+main:is(.home-page, .services-page) .service-grid :is(.service-card:hover, .service-card:focus-visible, .service-card:active) {
+    border-color: #97baf7;
+    box-shadow: 0 14px 34px -22px #143d793d;
+}
+
+main .service-grid :is(.service-card:hover, .service-card:focus-visible, .service-card:active) .explore {
+    border-color: transparent;
+    transition-delay: .22s;
+}
+
+main .service-grid :is(.service-card:hover, .service-card:focus-visible, .service-card:active) .explore::before {
+    transform: scaleX(1);
+    transition: transform .28s cubic-bezier(.35, 0, .35, 1);
+}
+
+main .service-grid :is(.service-card:hover, .service-card:focus-visible, .service-card:active) .explore::after {
+    clip-path: inset(0);
+    transition: clip-path .15s ease-out .24s;
+}
+
+main .service-grid :is(.service-card:hover, .service-card:focus-visible, .service-card:active) .explore b {
+    color: #fff;
+    transition-delay: .26s;
+}
+
+main .service-grid :is(.service-card:hover, .service-card:focus-visible, .service-card:active) .explore b::before {
+    transform: scale(1);
+    opacity: 1;
+    transition-delay: .24s;
 }

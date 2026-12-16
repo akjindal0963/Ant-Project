@@ -4,7 +4,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { SourcePageData, sourcePages } from './source-pages.data';
-import { serviceAreas, serviceAreaGroups } from '../locations/locations.data';
+import { areaList, serviceAreaGroups } from '../locations/area-list';
 
 @Component({
   selector: 'app-source-content-page',
@@ -21,7 +21,7 @@ export class SourceContentPageComponent {
   submitted = false;
   readonly locationGroups = serviceAreaGroups.map(region => ({
     region,
-    areas: serviceAreas.filter(area => area.region === region && area.slug !== 'caroline-springs')
+    areas: areaList.filter(area => area.region === region && area.slug !== 'caroline-springs')
   }));
   readonly pestOptions = [
     ...sourcePages.filter(page => page.pageNumber >= 3 && page.pageNumber <= 25).map(page => page.sourceLabel),

@@ -217,6 +217,40 @@ h1 {
 
 
 
+/* On intermediate widths the full service name fits on one line. */
+@media (min-width: 481px) and (max-width: 760px) and (min-height: 501px) {
+  .home-hero { padding-top: 26px; }
+  .hero-copy h1 { font-size: min(8.4vw, 56px); margin: 12px 0; }
+  .hero-copy h1 br:first-of-type { display: none; }
+  .hero-actions { margin-top: 18px; }
+}
+
+@media (max-width: 480px) and (max-height: 745px) {
+  .home-hero { padding-top: 22px; }
+  .hero-copy h1 { font-size: clamp(39px, 11.4vw, 47px); margin: 12px 0; }
+  .hero-copy p { font-size: 16px; line-height: 1.4; }
+  .hero-actions { margin-top: 16px; }
+  .hero-actions a { min-height: 46px; }
+}
+
+@media (min-width: 640px) and (max-width: 1020px) and (max-height: 500px) {
+  .home-hero {
+    display: flex;
+    min-height: 335px;
+    padding: 20px 4vw;
+  }
+  .hero-copy {
+    width: 49%;
+    margin: 0;
+    .eyebrow { font-size: 10px; }
+    h1 { font-size: min(5.4vw, 44px); margin: 10px 0; }
+    p { font-size: 15px; line-height: 1.4; }
+  }
+  .hero-actions { gap: 7px; margin-top: 15px; }
+  .hero-actions a { font-size: 14px; gap: 5px; padding-inline: 9px; min-height: 44px; }
+  .hero-actions svg { width: 16px; }
+}
+
 /* ---------- Shared section rhythm ---------- */
 
 .section {
@@ -314,28 +348,7 @@ h1 {
   height: 3px;
   border-radius: 0 0 4px 4px;
   background: var(--grad-brass);
-  transition: width .35s ease;
 }
-
-.service-card:hover::before,
-.service-card:focus-visible::before {
-  width: calc(100% - 56px);
-}
-
-
-.service-card:hover {
-  border-color: var(--brass-300);
-  box-shadow: 0 22px 48px -28px rgba(14, 40, 59, .52);
-  background: linear-gradient(145deg, #3b5266, #304659);
-  transform: translateY(-5px);
-}
-
-.services .service-card:is(:hover,:focus-visible) .service-icon {
-  transform: translateY(-2px) rotate(-4deg);
-  background: #215fda;
-  color: white;
-}
-.service-icon { transition: transform .24s ease, background-color .24s, color .24s; }
 
 .service-card:focus-visible {
   outline: 2px solid var(--focus);
@@ -387,7 +400,6 @@ h1 {
   align-items: center;
   gap: 12px;
   padding-top: 18px;
-  border-top: 1px solid #547895;
   font-size: 15px;
   font-weight: 500;
   letter-spacing: .02em;
@@ -397,10 +409,6 @@ h1 {
 .explore b {
   display: inline-flex;
   color: var(--brass-500);
-}
-
-.service-card:hover .explore {
-  color: var(--on-dark);
 }
 
 /* ---------- Steps ---------- */
@@ -500,9 +508,6 @@ h1 {
   position: relative;
   min-height: 540px;
   overflow: hidden;
-  padding: 18px;
-  border: 1px solid rgba(157, 194, 216, .34);
-  border-radius: 34px;
   background: var(--surface-raised);
   box-shadow: 0 50px 80px -56px rgba(4, 16, 27, .7);
   transition: transform .45s ease, box-shadow .45s ease;
@@ -513,17 +518,14 @@ h1 {
   box-shadow: 0 58px 88px -52px rgba(4, 16, 27, .78), 0 0 0 1px rgba(111, 161, 241, .28);
 }
 
-.advice-image::before {
-  content: '';
+.advice-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
   position: absolute;
-  inset: 12px;
-  border: 4px solid rgba(174, 208, 231, .6);
-  border-radius: 22px;
-  background: url('/assets/home-living.jpg') 62% center/cover;
-}
-
-.advice-image::after {
-  display: none;
+  inset: 0;
+  border-radius: inherit;
 }
 
 .image-note {
@@ -653,12 +655,9 @@ h1 {
 
 .melbourne {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 8px 40px;
-  align-items: baseline;
   margin-top: 40px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(64, 90, 115, .28);
+  padding: clamp(16px, 4.8vw, 36px);
+  border: 1px solid #d8dee5;
 }
 
 .melbourne b {
@@ -890,7 +889,6 @@ h1 {
 
   .advice-image {
     min-height: 400px;
-    margin: 18px 0 0 18px;
   }
 
   .home-cta {
@@ -1027,11 +1025,6 @@ h1 {
 
   .advice-image {
     min-height: 300px;
-    margin: 14px 0 0 14px;
-  }
-
-  .advice-image::after {
-    display: none;
   }
 
   .coverage-grid {
@@ -1102,10 +1095,9 @@ h1 {
   color: #20252b;
   box-shadow: 0 16px 38px -30px rgba(24,35,48,.35);
 }
-.services .service-card:hover { background: #f6f8fb; border-color: #8db4ff; }
 .services .service-card h3 { color: #20252b; }
 .services .service-card p { color: #59636f; }
-.services .service-card .explore { border-color: #e1e5ea; color: #1d5fe4; }
+.services .service-card .explore { color: #1d5fe4; }
 .services .service-icon { background: #eaf1ff; color: #1d5fe4; }
 .all-services-link { background: #fff; }
 .all-services-link p { color: #56616d; }
@@ -1123,7 +1115,6 @@ h1 {
 .personal>div:last-child>p,
 .personal li { color: #56616d; }
 .personal li::marker { color: #1d5fe4; }
-.personal .advice-image { border-color: #d8dee5; }
 
 .coverage { background: #fff; color: #20252b; }
 .coverage h2,
@@ -1229,14 +1220,9 @@ h1 {
 
 /* Keep suburb chips and the coverage checker aligned as one responsive unit. */
 .melbourne {
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
-  align-items: center;
-  gap: 12px clamp(24px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
-.melbourne > b,
-.melbourne > p { grid-column: 1 / -1; }
-.melbourne > b { align-self: end; }
-.melbourne > p { align-self: start; }
 .home-area-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: 9px; margin-top: 8px; }
 .home-area-links a { min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 8px 10px; border-radius: 10px; text-align: center; font-size: 14px; line-height: 1.25; }
 .home-area-directory { grid-column: 1 / -1; gap: 12px; border-color: #c8d8fa !important; background: #eef4ff !important; font-weight: 650 !important; }
@@ -1270,17 +1256,23 @@ h1 {
 }
 .home-termite-links a::after { content: '↗'; flex: none; color: #1d5fe4; font-size: 15px; }
 .home-termite-links a:hover { transform: translateY(-2px); border-color: #8db4ff; box-shadow: 0 10px 24px rgba(32,37,43,.08); }
-.suburb-checker { align-self: center; width: 100%; margin-top: 8px; }
-@media (max-width: 900px) {
-  .melbourne { grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 10px; }
-  .melbourne > b,
-  .melbourne > p,
-  .melbourne > .home-area-links,
-  .melbourne > .suburb-checker { grid-column: 1; }
-  .suburb-checker { margin-top: 14px; }
+.suburb-checker { width: 100%; margin-top: 12px; }
+@media (min-width: 901px) {
+  .home-area-links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .home-area-directory { grid-column: span 2; }
+  .suburb-checker {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    column-gap: 28px;
+    align-items: center;
+  }
+  .suburb-checker > p { margin: 4px 0 0; }
+  .suburb-search-row { grid-area: 1 / 2 / 3 / 3; }
+  .suburb-checker .suburb-result { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .home-area-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .home-area-links a { padding-inline: 4px; overflow-wrap: anywhere; }
   .home-area-links a:nth-last-child(2) { grid-column: 1 / -1; }
   .home-termite-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1305,8 +1297,6 @@ h1 {
   box-shadow: 0 14px 36px -30px rgba(18,35,62,.4);
 }
 .services .service-card::before { left: 30px; height: 3px; width: 36px; border-radius: 0 0 4px 4px; }
-.services .service-card:hover::before { width: calc(100% - 60px); }
-.services .service-card:hover { transform: translateY(-6px); box-shadow: 0 24px 52px -34px rgba(18,35,62,.48); }
 .services .service-icon { border-radius: 16px; box-shadow: none; }
 .steps-grid article, .coverage-grid article, .melbourne, .suburb-checker { border-radius: 18px; }
 .steps-grid article { box-shadow: 0 12px 34px -28px rgba(18,35,62,.38); }

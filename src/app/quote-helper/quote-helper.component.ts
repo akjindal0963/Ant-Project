@@ -1,6 +1,6 @@
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, HostListener, Input, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, HostListener, Input, NgZone, OnDestroy } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 
 @Component({
@@ -18,15 +18,11 @@ export class QuoteHelperComponent implements AfterViewInit, OnDestroy {
   expanded = false;
   left: number | null = null;
   top: number | null = null;
-  private dragStartX = 0;
-  private dragStartY = 0;
-  private widgetStartX = 0;
-  private widgetStartY = 0;
-  private moved = false;
+  private finishDrag?: () => void;
   private suppressClick = false;
   private userMoved = false;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private zone: NgZone) {}
 
   ngAfterViewInit(): void {
     this.observeQuote();
@@ -36,6 +32,7 @@ export class QuoteHelperComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.finishDrag?.();
     this.navigation?.unsubscribe();
     this.observer?.disconnect();
   }
@@ -73,45 +70,50 @@ export class QuoteHelperComponent implements AfterViewInit, OnDestroy {
   }
 
   startDrag(event: PointerEvent): void {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
     const target = event.target as HTMLElement;
-    if (target.closest('.helper-launcher')) return;
-    if (!target.closest('.drag-handle') || target.closest('.toggle-button')) return;
-    const widget = (event.currentTarget as HTMLElement).closest('.quote-helper') as HTMLElement;
-    const bounds = widget.getBoundingClientRect();
-    this.left = bounds.left;
-    this.top = bounds.top;
-    this.dragStartX = event.clientX;
-    this.dragStartY = event.clientY;
-    this.widgetStartX = bounds.left;
-    this.widgetStartY = bounds.top;
-    this.moved = false;
-    this.userMoved = true;
-    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-  }
+    if (!event.isPrimary || event.button !== 0 || !target.closest('.drag-handle') || target.closest('.toggle-button')) return;
 
-  moveDrag(event: PointerEvent): void {
-    if (!((event.currentTarget as HTMLElement).hasPointerCapture(event.pointerId))) return;
-    const dx = event.clientX - this.dragStartX;
-    const dy = event.clientY - this.dragStartY;
-    if (!this.moved && Math.hypot(dx, dy) < 7) return;
-    this.moved = true;
-    event.preventDefault();
-    const widget = (event.currentTarget as HTMLElement).closest('.quote-helper') as HTMLElement;
-    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
-    const viewportHeight = document.documentElement.clientHeight || window.innerHeight;
-    this.left = Math.max(8, Math.min(viewportWidth - widget.offsetWidth - 8, this.widgetStartX + dx));
-    this.top = Math.max(8, Math.min(viewportHeight - widget.offsetHeight - 8, this.widgetStartY + dy));
+    const widget = event.currentTarget as HTMLElement;
+    const bounds = widget.getBoundingClientRect();
+    const maxX = document.documentElement.clientWidth - bounds.width - 8;
+    const maxY = document.documentElement.clientHeight - bounds.height - 8;
+    let x = bounds.left, y = bounds.top, frame = 0;
+    let moved = false;
+
+    // Snapshot layout once. Coalesce input outside Angular and commit the position on release.
+    const move = (pointer: PointerEvent) => {
+      if (pointer.pointerId !== event.pointerId) return;
+      const dx = pointer.clientX - event.clientX;
+      const dy = pointer.clientY - event.clientY;
+      if (!moved && Math.hypot(dx, dy) < 7) return;
+      moved = true;
+      x = Math.max(8, Math.min(maxX, bounds.left + dx));
+      y = Math.max(8, Math.min(maxY, bounds.top + dy));
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        widget.style.translate = `${x - bounds.left}px ${y - bounds.top}px`;
+      });
+    };
+    this.finishDrag = () => {
+      widget.removeEventListener('pointermove', move);
+      cancelAnimationFrame(frame);
+      widget.style.translate = '';
+      this.finishDrag = undefined;
+      if (moved) {
+        this.left = x;
+        this.top = y;
+        this.userMoved = true;
+        this.suppressClick = true;
+        setTimeout(() => this.suppressClick = false, 0);
+      }
+    };
+    widget.setPointerCapture(event.pointerId);
+    this.zone.runOutsideAngular(() => widget.addEventListener('pointermove', move, { passive: true }));
   }
 
   endDrag(event: PointerEvent): void {
-    const handle = event.currentTarget as HTMLElement;
-    if (!handle.hasPointerCapture(event.pointerId)) return;
-    handle.releasePointerCapture(event.pointerId);
-    if (this.moved) {
-      this.suppressClick = true;
-      setTimeout(() => this.suppressClick = false, 0);
-    }
+    if (event.isPrimary) this.finishDrag?.();
   }
 
   openFromLauncher(): void {

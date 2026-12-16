@@ -1384,7 +1384,7 @@
 .ants-copy .starting span,.ants-copy .starting small { color: rgba(255,255,255,.82); }
 .ants-copy .starting b { color: #76a9ff; }
 .ant-trust { display:flex; flex-wrap:wrap; gap:24px; color:#fff; font-size:14px; font-weight:600; }
-.ant-hero-image { position:relative; align-self:stretch; min-height:500px; border-radius:12px; overflow:hidden; background:#dce5f1 url('/assets/technician-inspection.png') center 42% / cover no-repeat; }
+.ant-hero-image { position:relative; align-self:stretch; min-height:500px; border-radius:12px; overflow:hidden; background:#dce5f1 url('/assets/technician.webp') center 42% / cover no-repeat; }
 .ant-hero-image::after { content:''; position:absolute; inset:55% 0 0; background:linear-gradient(transparent,rgba(22,32,45,.48)); }
 .image-caption { position:absolute; z-index:1; bottom:14px; right:14px; border-radius:3px; padding:5px 8px; color:#fff; background:#20252b; font-size:11px; }
 .ant-toc { padding:28px max(calc((100% - 1124px)/2),5%); background:#f3f5f7; border-bottom:1px solid #d8dee5; }

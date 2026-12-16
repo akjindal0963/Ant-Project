@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { serviceGroups } from '../service-page/service-pages.data';
+import { serviceGroups } from '../service-page/service-list';
 
 @Component({
   selector: 'app-services-index',

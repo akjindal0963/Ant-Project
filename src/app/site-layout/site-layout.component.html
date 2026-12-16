@@ -7,47 +7,85 @@
     <button #menuToggle type="button" class="menu-toggle" aria-controls="main-nav"
       [attr.aria-expanded]="mobileOpen" [attr.aria-label]="mobileOpen ? 'Close menu' : 'Open menu'"
       (click)="toggleMobile()"><span></span><span></span></button>
-    <nav id="main-nav" aria-label="Main navigation" [class.mobile-open]="mobileOpen" [class.browsing]="directory">
+    <nav id="main-nav" aria-label="Main navigation" [class.mobile-open]="mobileOpen" [class.browsing]="directory || searching">
+      @if (mobileOpen && !directory) {
+        <div class="nav-search quick-search">
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input #quickFind type="search" placeholder="Search pests, services or suburbs" aria-label="Search pests, services or suburbs"
+            autocomplete="off" enterkeyhint="go" [value]="query" (input)="filterDirectory(quickFind.value)"
+            (keydown.enter)="openFirstMatch()" (keydown.arrowdown)="focusFirstMatch($event)">
+          @if (query) {
+            <button type="button" (click)="clearQuickSearch()" aria-label="Clear search">
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg>
+            </button>
+          }
+        </div>
+      }
       <div class="nav-links" #navLinks (mouseleave)="restoreMarker()" (focusout)="restoreMarker()">
-        @for (link of navigation; track link.label) {
+        @for (link of mobileOpen ? mobileNavigation : navigation; track link.label; let i = $index) {
           @if (link.path) {
-            <a class="nav-item" [routerLink]="link.path" [fragment]="link.label === 'Home' ? 'top' : undefined"
+            <a class="nav-item" [style.--order]="i" [routerLink]="link.path" [fragment]="link.label === 'Home' ? 'top' : undefined"
               [attr.aria-current]="current === link.label ? 'page' : null"
               (mouseenter)="moveMarker($event.target)" (focus)="moveMarker($event.target)"
-              (click)="closeNavMenus()">{{ link.label }}</a>
+              (click)="closeNavMenus()">
+              @if (mobileOpen) {
+                <svg class="link-icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                  @switch (link.label) {
+                    @case ('Home') { <path d="m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9"/> }
+                    @case ('Residential') { <path d="M13 14a6 6 0 1 0-3-3L3 18v3h4v-3h3v-2z"/><circle cx="17" cy="7" r="1"/> }
+                    @case ('Commercial') { <path d="M3 21h18M5 21V3h10v18m0-11h5v11M8.5 7h.1m3 0h.1m-3.2 4h.1m3 0h.1M9 21v-6h2v6"/> }
+                    @case ('FAQs') { <path d="M21 11a9 9 0 0 1-12.6 8.3L3 21l1.6-5a9 9 0 1 1 16.4-5ZM9.5 9a2.5 2.5 0 1 1 4 2c-1 .6-1.5 1-1.5 2m0 3h.01"/> }
+                  }
+                </svg>
+              }
+              {{ link.label }}
+              @if (mobileOpen) {
+                <svg class="link-go" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+              }
+            </a>
           } @else {
-            <button type="button" class="nav-item" [class.current]="current === link.label"
+            <button type="button" class="nav-item" [style.--order]="i" [class.current]="current === link.label"
+              [class.inspection-photo]="link.label === 'Services'"
               [attr.aria-expanded]="directory?.title === link.label" [attr.aria-controls]="directory?.title === link.label ? 'nav-directory' : null"
               (mouseenter)="moveMarker($event.target)" (focus)="moveMarker($event.target)"
               (click)="toggleDirectory(link.label)">
               {{ link.label }}
-              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+              @if (mobileOpen) {
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+                <img alt="" [src]="link.label === 'Services' ? '/assets/navigation/inspection.webp' : '/assets/navigation/yarra.webp'">
+              } @else {
+                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+              }
             </button>
           }
         }
-        <span class="nav-marker" aria-hidden="true"></span>
+        <span #marker class="nav-marker" aria-hidden="true"></span>
       </div>
-      @if (directory; as menu) {
-        <section class="directory" id="nav-directory" [attr.aria-label]="menu.title">
-          <div class="directory-head">
-            <button type="button" class="back" (click)="closeDirectory()" aria-label="Back to main navigation">
-              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
-            </button>
-            <a [routerLink]="menu.path" (click)="closeNavMenus()">{{ menu.all }}
-              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
-            </a>
-            <label class="nav-search">
-              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-              <input #search type="search" [placeholder]="menu.prompt" [attr.aria-label]="menu.prompt"
-                [value]="query" (input)="filterDirectory(search.value)" (keydown.enter)="openFirstMatch()">
-            </label>
-          </div>
+      @if (directory || searching) {
+        <section class="directory" id="nav-directory" [attr.aria-label]="directory?.title ?? 'Search results'"
+          (touchstart)="beginSwipe($event)" (touchend)="finishSwipe($event)">
+          @if (directory; as menu) {
+            <div class="directory-head">
+              <button #back type="button" class="back" (click)="closeDirectory()" aria-label="Back to main navigation">
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+              </button>
+              <a [routerLink]="menu.path" (click)="closeNavMenus()">{{ menu.all }}
+                <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+              </a>
+              <label class="nav-search">
+                <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input #search type="search" [placeholder]="menu.prompt" [attr.aria-label]="menu.prompt"
+                  [value]="query" (input)="filterDirectory(search.value)" (keydown.arrowdown)="focusFirstMatch($event)" (keydown.enter)="openFirstMatch()">
+              </label>
+            </div>
+          }
           <div class="directory-body">
-            @if (!query.trim()) {
-              <div class="groups" [attr.aria-label]="menu.title + ' categories'" role="group">
-                @for (group of menu.groups; track group.title; let index = $index) {
-                  <button type="button" [attr.aria-pressed]="selectedGroup === index" (click)="selectGroup(index)">
-                    @if (menu.title === 'Locations') {
+            @if (directory && !query.trim()) {
+              <div class="groups" [attr.aria-label]="directory.title + ' categories'" role="group"
+                [style.--count]="directory.groups.length" [style.--selected]="selectedGroup">
+                @for (group of directory.groups; track group.title; let index = $index) {
+                  <button type="button" [attr.aria-label]="group.title" [attr.aria-pressed]="selectedGroup === index" (click)="selectGroup(index)">
+                    @if (directory.title === 'Locations') {
                       <svg class="group-symbol" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="9"/>
                         @if (index === 4) {
@@ -65,18 +103,29 @@
                         }
                       </svg>
                     }
-                    {{ group.title }}
+                    {{ mobileOpen ? group.short : group.title }}
                     <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
                   </button>
                 }
               </div>
             }
-            <div class="results" #resultGrid id="directory-results">
+            <div class="results" [class.mixed]="searching" #resultGrid id="directory-results">
               <span class="visually-hidden" role="status">{{ results.length }} results</span>
               @for (item of visibleResults; track item.path) {
                 <a [routerLink]="item.path" (click)="closeNavMenus()">
+                  @if (searching) {
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                      @if (item.path.startsWith('/service-areas/')) {
+                        <path d="M4 10a8 8 0 1 1 16 0q0 5-8 12-8-7-8-12Z"/><circle cx="12" cy="10" r="3"/>
+                      } @else {
+                        <path d="M12 3 4 6v6q0 6 8 10 8-4 8-10V6Zm-3 9 2 2 4-4"/>
+                      }
+                    </svg>
+                  }
                   {{ item.label }}
-                  <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5 5 5-5-5-5"/></svg>
+                  @if (!searching) {
+                    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5 5 5-5-5-5"/></svg>
+                  }
                 </a>
               } @empty {
                 <p>No matches. <a routerLink="/contact" (click)="closeNavMenus()">Contact A1</a> for help.</p>
@@ -98,7 +147,10 @@
           </div>
         </section>
       }
-      <a class="mobile-call" href="tel:+61406161308" (click)="closeNavMenus()">Call 0406 161 308</a>
+      <a class="mobile-call" href="tel:+61406161308" (click)="closeNavMenus()">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a2 2 0 0 0-2 2c.9 9 8 16 17 17a2 2 0 0 0 2-2v-3.2a2 2 0 0 0-1.4-1.9l-3.4-1.1a2 2 0 0 0-2 .5L13 15.5a16 16 0 0 1-5-5l1.2-1.2a2 2 0 0 0 .5-2l-1-3A2 2 0 0 0 7 3Z"/></svg>
+        Call 0406 161 308
+      </a>
     </nav>
     <div class="header-actions">
       <a class="header-phone" href="tel:+61406161308" aria-label="Call 0406 161 308" (click)="closeNavMenus()">

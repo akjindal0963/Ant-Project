@@ -22,7 +22,7 @@ export class ImageCreditsComponent {
 
   constructor(title: Title, meta: Meta) {
     title.setTitle('Image Credits | A1 Termite & Pest Control');
-    meta.updateTag({ name: 'description', content: 'Attribution for reference ant specimen photography used by A1 Termite & Pest Control.' });
+    meta.updateTag({ name: 'description', content: 'Credits for the Melbourne cityscape and ant specimen photography used by A1 Termite & Pest Control.' });
   }
 
   commonsUrl(file: string): string {
