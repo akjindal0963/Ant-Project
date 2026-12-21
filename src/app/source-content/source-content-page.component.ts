@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { SourcePageData, sourcePages } from './source-pages.data';
 import { areaList, serviceAreaGroups } from '../locations/area-list';
+import { sendContactEnquiry } from '../contact-enquiry';
 
 @Component({
   selector: 'app-source-content-page',
@@ -19,6 +20,8 @@ export class SourceContentPageComponent {
   form = { name: '', phone: '', email: '', suburb: '', service: '', propertyType: '', details: '' };
   submissionAttempted = false;
   submitted = false;
+  isSubmitting = false;
+  errorMessage = '';
   readonly locationGroups = serviceAreaGroups.map(region => ({
     region,
     areas: areaList.filter(area => area.region === region && area.slug !== 'caroline-springs')
@@ -45,13 +48,30 @@ export class SourceContentPageComponent {
     return !!this.page && this.page.pageNumber >= 3 && this.page.pageNumber <= 25;
   }
 
-  submitQuote(quoteForm: NgForm): void {
+  async submitQuote(quoteForm: NgForm): Promise<void> {
     this.submissionAttempted = true;
+    if (this.isSubmitting) return;
+    this.submitted = false;
+    this.errorMessage = '';
     if (quoteForm.invalid) {
       quoteForm.control.markAllAsTouched();
       return;
     }
-    this.submitted = true;
+    this.isSubmitting = true;
+    try {
+      await sendContactEnquiry({
+        name: this.form.name, email: this.form.email, phone: this.form.phone,
+        message: [`Service: ${this.form.service}`, `Suburb: ${this.form.suburb}`,
+          this.form.propertyType ? `Property type: ${this.form.propertyType}` : '', this.form.details].filter(Boolean).join('\n')
+      });
+      quoteForm.resetForm();
+      this.submissionAttempted = false;
+      this.submitted = true;
+    } catch {
+      this.errorMessage = 'Unable to submit your enquiry. Please try again.';
+    } finally {
+      this.isSubmitting = false;
+    }
   }
 
   private getRelatedLinks(pageNumber: number): { label: string; path: string }[] {

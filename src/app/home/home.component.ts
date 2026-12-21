@@ -1,5 +1,6 @@
 import { InspectionComponent } from './inspection.component';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { sendContactEnquiry } from '../contact-enquiry';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -14,17 +15,38 @@ export class HomeComponent {
   form = { name: '', phone: '', email: '', pest: '', suburb: '', propertyType: '', message: '' };
   submissionAttempted = false;
   submitted = false;
-  constructor(title: Title, meta: Meta) {
+  isSubmitting = false;
+  errorMessage = '';
+  constructor(title: Title, meta: Meta, private readonly changeDetector: ChangeDetectorRef) {
     title.setTitle('Pest Control Melbourne | A1 Termite & Pest Control');
     meta.updateTag({ name: 'description', content: 'Licensed and insured pest control across Melbourne. Residential and commercial treatments from $180, termite inspections and flexible appointments. Get a free quote.' });
   }
-  submitQuote(quoteForm: NgForm): void {
+  async submitQuote(quoteForm: NgForm): Promise<void> {
     this.submissionAttempted = true;
+    debugger
+    if (this.isSubmitting) return;
+    this.submitted = false;
+    this.errorMessage = '';
     if (quoteForm.invalid) {
       quoteForm.control.markAllAsTouched();
       return;
     }
-    this.submitted = true;
+    this.isSubmitting = true;
+    try {
+      await sendContactEnquiry({
+        name: this.form.name, email: this.form.email, phone: this.form.phone,
+        message: [`Service: ${this.form.pest}`, `Suburb: ${this.form.suburb}`,
+          this.form.propertyType ? `Property type: ${this.form.propertyType}` : '', this.form.message].filter(Boolean).join('\n')
+      });
+      quoteForm.resetForm();
+      this.submissionAttempted = false;
+      this.submitted = true;
+    } catch {
+      this.errorMessage = 'Unable to submit your enquiry. Please try again.';
+    } finally {
+      this.isSubmitting = false;
+      this.changeDetector.markForCheck();
+    }
   }
 
   checkSuburb(): void {

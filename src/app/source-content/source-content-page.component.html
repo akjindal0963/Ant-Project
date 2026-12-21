@@ -45,10 +45,11 @@
         <label>Property type<select name="propertyType" [(ngModel)]="form.propertyType"><option value="">Select property type</option><option>Home</option><option>Business</option><option>Rental</option><option>Other</option></select></label>
         <label class="full">Additional details <small>(optional)</small><textarea name="details" [(ngModel)]="form.details" rows="4"></textarea></label>
       </div>
-      <button type="submit">Request My Free Quote <span aria-hidden="true">↗</span></button>
-      <p class="form-validation" role="alert" *ngIf="submissionAttempted && quoteForm.invalid">Please complete the required fields to preview your enquiry.</p>
-      <p class="privacy-note">This preview form does not send or store your details yet. In the published form, details will be used to respond to your enquiry. See our <a routerLink="/privacy">Privacy Policy</a>.</p>
-      <p class="form-status" role="status" *ngIf="submitted">This preview form does not send enquiries yet. Please call 0406 161 308 to arrange a service.</p>
+      <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Submitting…' : 'Request My Free Quote' }} <span aria-hidden="true">↗</span></button>
+      <p class="form-validation" role="alert" *ngIf="submissionAttempted && quoteForm.invalid">Please complete the required fields.</p>
+      <p class="form-validation" role="alert" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <p class="privacy-note">Your details will be used to respond to your enquiry. See our <a routerLink="/privacy">Privacy Policy</a>.</p>
+      <p class="form-status" role="status" *ngIf="submitted">Thank you! Your enquiry has been submitted.</p>
     </form>
   </section>
 

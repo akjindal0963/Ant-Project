@@ -103,11 +103,12 @@
           <label>Email address <small>(optional)</small><input name="email" [(ngModel)]="form.email" type="email" autocomplete="email"></label>
           <label>Property type<select name="propertyType" [(ngModel)]="form.propertyType"><option value="">Select property type</option><option>Home</option><option>Business</option><option>Rental</option><option>Other</option></select></label>
           <label class="wide">Additional details <small>(optional)</small><textarea name="message" [(ngModel)]="form.message" rows="3"></textarea></label>
-          <label class="wide">Upload pest photo <small>(optional)</small><input name="photo" type="file" accept="image/*"></label>
         </div>
-        <button class="home-quote submit-quote" type="submit">{{ submitted ? 'Quote form preview' : 'Get my free quote' }}</button>
-        <p class="form-validation" role="alert" *ngIf="submissionAttempted && quoteForm.invalid">Please complete the required fields to preview your enquiry.</p>
-        <p class="privacy" role="status">{{ submitted ? 'This preview form does not send or store details. Please call 0406 161 308 to arrange service.' : 'This preview form does not send or store your details yet. Please call 0406 161 308 to arrange service.' }} <a routerLink="/privacy">Privacy Policy</a></p>
+        <button class="home-quote submit-quote" type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Submitting…' : 'Get my free quote' }}</button>
+        <p class="form-validation" role="alert" *ngIf="submissionAttempted && quoteForm.invalid">Please complete the required fields.</p>
+        <p class="form-validation" role="alert" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <p role="status" *ngIf="submitted">Thank you! Your enquiry has been submitted.</p>
+        <p class="privacy">Your details will be used to respond to your enquiry. <a routerLink="/privacy">Privacy Policy</a></p>
       </form>
     </section>
   </main>
