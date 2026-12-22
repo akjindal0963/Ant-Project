@@ -3,7 +3,7 @@ import { PageContent } from '../page-content.model';
 export const page: PageContent = {
   label: 'Pest protection plans', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
   title: 'Pest Protection Plans Melbourne', seoTitle: 'Pest Protection Plans Melbourne | A1 Termite & Pest Control',
-  metaDescription: 'Explore one-off, annual, regular and commercial pest protection options in Melbourne, including proposed service inclusions, frequency and follow-up terms.',
+  metaDescription: 'Explore one-off, annual, regular and commercial pest protection options in Melbourne, including service inclusions, frequency and follow-up terms.',
   hero: {
     lead: 'Choose one-off treatment or a preventative pest management plan tailored to your Melbourne home or business.',
     text: 'Compare service options and discuss the right level of ongoing protection for your property.',
@@ -29,33 +29,24 @@ export const page: PageContent = {
               title: 'Annual home protection',
               body: [
                 'A scheduled annual general pest service, a reminder for your next review and guidance on keeping common pests under control.',
-                { draft: 'Proposed $249/year — draft' },
-                'Draft inclusion: one scheduled visit and an activity review.'
+                '**Personalised quote**'
               ]
             },
             {
               title: 'Regular preventative protection',
               body: [
                 'For recurring activity or properties with elevated pest pressure. Scheduled inspections, targeted treatments when appropriate, and a review of property conditions.',
-                { draft: 'Proposed $420/year — draft' },
-                'Draft inclusion: two scheduled visits, approximately six months apart.'
+                '**Personalised quote**'
               ]
             },
             {
               title: 'Commercial pest protection',
               body: [
                 'Site-specific planned monitoring, agreed treatment, service records and prevention recommendations around your trading hours.',
-                { draft: 'Proposed from $110/visit — draft' }
+                '**Personalised quote**'
               ],
               links: [{ label: 'Explore commercial pest management', href: '/services/commercial-pest-control' }]
             }
-          ]
-        },
-        {
-          type: 'notice', title: 'Draft — confirm before launch',
-          text: [
-            'Owner to approve annual and regular plan prices, GST-inclusive consumer pricing, eligible property sizes, number of visits, commercial minimum charge, extra visits, payment arrangements and cancellation terms. The $180 general-treatment starting price is already advertised elsewhere on the site; its inclusions and GST status must still be verified.',
-            'Illustrative planning details only; not an advertised offer, guarantee or binding service term. Final written quotes and service terms will apply.'
           ]
         }
       ]
@@ -125,7 +116,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'Does an annual plan include unlimited call-outs?',
-              answer: ['No unlimited call-outs are included by default. Any proposed additional visit, included review or re-treatment is subject to the agreed written plan. Included follow-up terms to be confirmed — draft']
+              answer: ['No unlimited call-outs are included by default. Any proposed additional visit, included review or re-treatment is subject to the agreed written plan.']
             },
             {
               question: 'Are termites included in a general pest protection plan?',

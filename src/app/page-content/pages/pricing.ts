@@ -18,7 +18,7 @@ export const page: PageContent = {
           cards: [
             {
               title: 'General treatments',
-              body: ['The existing advertised starting price applies only to selected general treatments; confirm the final price for your property.'],
+              body: ['The advertised starting price applies only to selected general treatments; confirm the final price for your property.'],
               links: [{ label: 'General pest control', href: '/services/general-pest-control' }]
             },
             {

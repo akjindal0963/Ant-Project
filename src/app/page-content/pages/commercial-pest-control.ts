@@ -303,7 +303,7 @@ export const page: PageContent = {
               title: 'Pest control licence',
               body: ['Contact us to discuss licence requirements and the documentation applicable to your proposed service.']
             },
-            { title: 'Australian Business Number', body: ['Business registration details will be confirmed before launch.'] },
+            { title: 'Australian Business Number', body: ['Business registration details are available on request.'] },
             { title: 'Insurance', body: ['Contact us to discuss insurance documentation required for your site onboarding.'] }
           ],
           columns: 3

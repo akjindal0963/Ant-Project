@@ -39,8 +39,4 @@ export class ContentSectionsComponent {
   isList(part: ContentPart): part is RichText[] {
     return Array.isArray(part);
   }
-
-  isDraft(part: ContentPart): part is { draft: string } {
-    return typeof part === 'object' && 'draft' in part;
-  }
 }

@@ -98,16 +98,9 @@ h2 { max-width: 900px; margin: 0 0 13px; font-size: clamp(25px, 3vw, 35px); line
 .content-table tbody :is(th, td) { border-top: 1px solid #e1e6ed; }
 .content-table small { display: block; margin-top: 3px; color: #56616d; font-size: 15px; font-weight: 400; }
 
-/* Details the business still has to confirm */
-.draft-notice { margin: 26px 0 32px; padding: 16px 18px; border: 1px solid #d9a967; border-radius: 12px; color: #48351f; background: #fff8eb; font-size: 14px; line-height: 1.55; }
-.draft-notice p { margin: 6px 0 0; }
-.draft-notice+:is(.content-cards, .content-panel, .content-table) { margin-top: 0; }
-.content-section>.draft-notice:last-child { margin-bottom: 0; }
-.draft-tag, .content-card .draft-tag { display: inline-block; align-self: flex-start; padding: 4px 10px; border: 1px solid #d9a967; border-radius: 8px; color: #48351f; background: #fff8eb; font-size: 15px; line-height: 1.45; }
-
 app-service-area-links, app-suburb-checker { margin-top: 26px; }
 .copy-cta+:is(.content-cards, .content-panel) { margin-top: 34px; }
-.content-section>:is(app-suburb-checker, .location-shortcuts, .content-panel, .draft-notice):first-child { margin-top: 0; }
+.content-section>:is(app-suburb-checker, .location-shortcuts, .content-panel):first-child { margin-top: 0; }
 .copy-paragraph+:is(.content-cards, .content-panel, .location-shortcuts), h2+:is(.content-cards, .content-panel) { margin-top: 24px; }
 :is(.content-cards, .content-panel, .content-table, .content-group, .copy-list, .link-cards, app-service-area-links, app-suburb-checker)+.copy-paragraph { margin-top: 26px; }
 

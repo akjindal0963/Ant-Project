@@ -1,17 +1,13 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 30, label: 'Terms and Conditions — draft for business/legal review', title: 'Service Terms and Conditions',
+  pageNumber: 30, label: 'Terms and Conditions', title: 'Service Terms and Conditions',
   seoTitle: 'Service Terms & Conditions | A1 Termite & Pest Control',
-  metaDescription: 'Draft general service terms covering quotations, access, treatment preparation, follow-up and consumer rights for A1 pest control services.',
+  metaDescription: 'General service terms covering quotations, access, treatment preparation, follow-up and consumer rights for A1 pest control services.',
   hero: {},
   sections: [
     {
       blocks: [
-        {
-          type: 'notice', title: 'Draft for business and legal review.',
-          text: ['Please confirm the business details, data practices and service terms before publishing this page.']
-        },
         {
           type: 'text',
           text: 'These general terms describe how A1 Termite & Pest Control arranges and delivers pest control services. The agreed quotation, inspection agreement or service-specific conditions provide the details of the work to be undertaken.'

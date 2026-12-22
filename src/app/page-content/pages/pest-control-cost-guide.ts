@@ -16,37 +16,35 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'The advertised starting price applies only to selected general pest treatments. Other figures below are proposed planning examples for the final website review, not market averages or confirmed A1 prices.'
+          text: 'The advertised starting price applies only to selected general pest treatments. All other services are quoted individually, and the price is confirmed before booking.'
         },
         {
           type: 'table', columns: ['Service', 'Price or quotation'],
           rows: [
             {
               label: '[General pest control](/services/general-pest-control)',
-              note: 'Selected standard treatments; size, areas and covered pests to be confirmed.',
-              value: 'From $180 (existing advertised starting price)'
+              note: 'Selected standard treatments; property size, areas and covered pests are confirmed in your quote.',
+              value: 'From $180'
             },
             {
               label: '[Specialist German cockroach control](/services/cockroach-control)',
-              note: 'Pricing depends on infestation, property and required visits.', value: 'Proposed from $250 — draft', draft: true
+              note: 'Pricing depends on infestation, property and required visits.', value: 'Personalised quote'
             },
             {
               label: '[Rodent control](/services/rodent-control)',
-              note: 'Assessment and agreed controls; monitoring visits may be separate.', value: 'Proposed from $220 — draft',
-              draft: true
+              note: 'Assessment and agreed controls; monitoring visits may be separate.', value: 'Personalised quote'
             },
             {
               label: '[Bed bug treatment](/services/bed-bug-control)',
-              note: 'Room scope and repeat-visit programme assessed separately.', value: 'Proposed from $350 per room — draft',
-              draft: true
+              note: 'Room scope and repeat-visit programme assessed separately.', value: 'Personalised quote'
             },
             {
               label: '[Flea and tick control](/services/flea-control)', note: 'Indoor/outdoor scope and preparation affect the quote.',
-              value: 'Proposed from $200 — draft', draft: true
+              value: 'Personalised quote'
             },
             {
               label: '[Termite inspection](/services/termite-inspections)',
-              note: 'Building accessibility and inspection scope affect pricing.', value: 'Proposed from $250 — draft', draft: true
+              note: 'Building accessibility and inspection scope affect pricing.', value: 'Personalised quote'
             },
             {
               label: '[Termite treatment and prevention](/services/termite-treatment)',
@@ -54,15 +52,8 @@ export const page: PageContent = {
             },
             {
               label: '[Commercial pest management](/services/commercial-pest-control)',
-              note: 'Site size, reporting, access and service frequency.', value: 'Proposed from $110 per visit — draft', draft: true
+              note: 'Site size, reporting, access and service frequency.', value: 'Personalised quote'
             }
-          ]
-        },
-        {
-          type: 'notice', title: 'Draft — confirm before launch',
-          text: [
-            'All proposed figures to be confirmed before launch, including GST-inclusive consumer prices, property-size limits, included pests, treatment areas, travel, extra rooms, follow-ups and any minimum charge. Confirm whether the currently advertised $180 is the total consumer price. No example is a binding price.',
-            'Illustrative planning details only; not an advertised offer, guarantee or binding service term. Final written quotes and service terms will apply.'
           ]
         }
       ]

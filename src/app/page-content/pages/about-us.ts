@@ -43,7 +43,7 @@ export const page: PageContent = {
               title: 'Pest control licence',
               body: ['Applicable licence and authorisation requirements are confirmed before accepting regulated work.']
             },
-            { title: 'ABN', body: ['Business registration details will be confirmed before launch.'] },
+            { title: 'ABN', body: ['Business registration details are available on request.'] },
             { title: 'Insurance', body: ['Insurance information available on request, including for commercial onboarding.'] }
           ],
           columns: 3
@@ -94,7 +94,7 @@ export const page: PageContent = {
             },
             {
               title: 'Melbourne locations', body: ['Explore our complete suburb directory or search your location below.'],
-              links: [{ label: 'Explore melbourne locations', href: '/content/service-areas' }]
+              links: [{ label: 'Explore Melbourne locations', href: '/content/service-areas' }]
             }
           ],
           columns: 3

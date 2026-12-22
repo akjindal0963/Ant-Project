@@ -19,13 +19,26 @@ The Wix reference site could be opened this time, so its 76 pages were compared 
 
 **Left out on purpose:** the reference's map, its extra photos and their captions and credits, the "Loading enquiry form" message, and links that point back to the page they are on. "The form at the top of this page" reads "the form on this page", because our form is at the bottom.
 
-**To confirm before launch** (the reference has these as placeholders, so ours does too)
+**Changed for launch.** The reference still shows placeholders. Ours does not:
 
-- Draft prices: annual plan $249, regular plan $420, commercial from $110 a visit, and the proposed figures in the cost guide.
-- Proposed 90-day and 30-day follow-up periods, response target and arrival window.
-- Licence number, ABN and insurance details, shown as "to be added".
-- The privacy page says enquiries use Wix form services. Our form posts to the A1 website's own address, so that sentence needs correcting.
-- The reference has no publication notices on bees, mealybugs, possums, pre-purchase inspections or privacy, so ours no longer show. The checks behind them still apply, including the Wildlife Controller Licence for possum work.
+| On the reference | On our site |
+|---|---|
+| Draft prices: annual plan $249, regular plan $420, commercial from $110 a visit, and six figures in the cost guide | "Personalised quote" |
+| Proposed response target, arrival window, and 90-day and 30-day follow-up periods | Left out of the service commitment page |
+| Licence number, ABN and insurer "to be added" | "Available on request" |
+| Privacy page says enquiries use Wix forms | "Website, form and email services", and it now mentions visitor statistics, because the live site uses Cloudflare Web Analytics |
+
+The internal notices on the terms and termite management systems pages were also removed.
+
+**Still to confirm with the business**
+
+- The licence number, ABN and insurer. They go in `credentials` in `src/app/home/home.component.ts`.
+- That $180 is the full price including GST.
+- That the terms page has had its business and legal review. It was marked as a draft waiting for one.
+- Training and product accreditation for termite management systems, and the qualifications, agreement and cover for pre-purchase inspections.
+- A Wildlife Controller Licence, if A1 ever offers possum trapping itself. The page currently says A1 is not offering that.
+
+**Opening pages directly.** The live site runs on Cloudflare, which only serves files that exist. Until this update, every page except the home page gave a blank 404 when opened directly or refreshed, and `/services` redirected to itself. The rules in `src/legacy-routes/_redirects` fix both. A mistyped address elsewhere still gets Cloudflare's blank 404. Setting `not_found_handling` to `single-page-application` in the Cloudflare project shows our own not-found page instead.
 
 ## Sources reviewed
 

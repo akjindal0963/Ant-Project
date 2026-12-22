@@ -25,12 +25,13 @@
 - [x] Add the report's initial About, Pricing, Contact, Privacy, Terms and custom not found pages.
 - [x] Add a termite information feature, clear quote guidance, six Home FAQs and a scrolling tagline reveal.
 - [x] Match the wording of every page to the Wix reference site and add its 15 missing pages.
+- [x] Remove draft prices, placeholders and internal notices for launch, and make every page open directly on Cloudflare.
 
 ## Pending
 
 - [ ] Choose and connect the quote form to an email/API/CRM destination.
 - [ ] Confirm actual serviceable suburbs, phone number, price and appointment details before publishing.
 - [ ] Confirm privacy policy text and image attribution requirements.
-- [ ] Replace the draft prices, follow-up periods and "to be added" credentials listed in `CONTENT_AUDIT.md`.
+- [ ] Get the licence number, ABN, insurer and any approved plan prices from the business, and have the terms page reviewed (see `CONTENT_AUDIT.md`).
 - [ ] Complete final desktop/mobile visual review and client approval.
 - [ ] Configure and deploy the site when hosting/domain details are available.

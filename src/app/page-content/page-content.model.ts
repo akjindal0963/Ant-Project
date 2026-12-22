@@ -14,8 +14,8 @@ export interface ContentLink {
   text?: string;
 }
 
-/** A paragraph, a list (written as an array), or a detail the business still has to confirm. */
-export type ContentPart = RichText | RichText[] | { draft: string };
+/** A paragraph, or a list (written as an array). */
+export type ContentPart = RichText | RichText[];
 
 export interface ContentCard {
   title: string;
@@ -48,9 +48,7 @@ export type ContentBlock =
   | { type: 'links'; label?: string; links: ContentLink[] }
   /** A titled set of links, each with its own description. */
   | { type: 'group'; label: string; title: string; text: string; links: ContentLink[] }
-  | { type: 'table'; columns: string[]; rows: { label: RichText; note?: string; value: string; draft?: boolean }[] }
-  /** A remark the business has to settle before launch. */
-  | { type: 'notice'; title: string; text: RichText[] }
+  | { type: 'table'; columns: string[]; rows: { label: RichText; note?: string; value: string }[] }
   | { type: 'faqs'; items: { question: string; answer: RichText[] }[] }
   /** Blocks shared by many pages. */
   | { type: 'areas' }

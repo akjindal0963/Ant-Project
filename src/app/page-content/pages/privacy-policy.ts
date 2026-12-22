@@ -9,7 +9,7 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Updated 27 October 2026. This page explains how A1 Termite & Pest Control handles information you provide when contacting us through this website.'
+          text: 'Updated 22 December 2026. This page explains how A1 Termite & Pest Control handles information you provide when contacting us through this website.'
         }
       ]
     },
@@ -18,7 +18,7 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'When you request a quote or contact us, we may collect your name, contact details, property or site address, and information you provide about the pest problem. Website service providers may also process technical information needed to operate the site and form.'
+          text: 'When you request a quote or contact us, we may collect your name, contact details, property or site address, and information you provide about the pest problem. Website service providers may also process technical information needed to operate the site and form and to measure visits.'
         }
       ]
     },
@@ -36,7 +36,7 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We use Wix website and form services to help receive and manage enquiries. Other providers may be involved in hosting, administration or business communications. Their systems may process or store information outside Australia.'
+          text: 'We use website, form and email services to help receive and manage enquiries. Other providers may be involved in hosting, administration or business communications. Their systems may process or store information outside Australia.'
         }
       ]
     },

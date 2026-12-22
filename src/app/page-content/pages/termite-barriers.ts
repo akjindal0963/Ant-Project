@@ -9,10 +9,6 @@ export const page: PageContent = {
     {
       blocks: [
         {
-          type: 'notice', title: 'Publication check needed.',
-          text: ['Verify training, product accreditation, applicable building requirements and documentation for each offered system.']
-        },
-        {
           type: 'text',
           text: 'A termite management system is not a one-size-fits-all product. The building design, foundation, access, site conditions and stage of construction influence which systems may be suitable. Our technicians can assess your requirements and discuss the available options.'
         }

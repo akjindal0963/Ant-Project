@@ -19,7 +19,7 @@
                 @if (block.numbered) {<span class="card-number" aria-hidden="true">{{ i < 9 ? '0' : '' }}{{ i + 1 }}</span>}
                 <h3>{{ card.title }}</h3>
                 @for (part of card.body; track $index) {
-                  @if (isList(part)) {<ul>@for (item of part; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>} @else if (isDraft(part)) {<p class="draft-tag">{{ part.draft }}</p>} @else {<p><app-rich-text [text]="part" /></p>}
+                  @if (isList(part)) {<ul>@for (item of part; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>} @else {<p><app-rich-text [text]="part" /></p>}
                 }
                 @if (card.more; as more) {
                   <details><summary>{{ more.label }}<span aria-hidden="true">+</span></summary>@for (text of more.text; track $index) {<p><app-rich-text [text]="text" /></p>}</details>
@@ -38,7 +38,7 @@
               @if (block.title) {<h3>{{ block.title }}</h3>}
               @if (block.price) {<strong class="panel-price">{{ block.price }}</strong>}
               @for (part of block.body; track $index) {
-                @if (isList(part)) {<ul>@for (item of part; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>} @else if (isDraft(part)) {<p class="draft-tag">{{ part.draft }}</p>} @else {<p><app-rich-text [text]="part" /></p>}
+                @if (isList(part)) {<ul>@for (item of part; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>} @else {<p><app-rich-text [text]="part" /></p>}
               }
             </div>
             @if (block.actions) {
@@ -76,16 +76,10 @@
             <thead><tr>@for (column of block.columns; track $index) {<th scope="col">{{ column }}</th>}</tr></thead>
             <tbody>
               @for (row of block.rows; track $index) {
-                <tr><th scope="row"><app-rich-text [text]="row.label" />@if (row.note) {<small>{{ row.note }}</small>}</th><td>@if (row.draft) {<span class="draft-tag">{{ row.value }}</span>} @else {{{ row.value }}}</td></tr>
+                <tr><th scope="row"><app-rich-text [text]="row.label" />@if (row.note) {<small>{{ row.note }}</small>}</th><td>{{ row.value }}</td></tr>
               }
             </tbody>
           </table>
-        }
-        @case ('notice') {
-          <aside class="draft-notice" role="note">
-            <strong>{{ block.title }}</strong>
-            @if (block.text.length === 1) {&ngsp;<app-rich-text [text]="block.text[0]" />} @else {@for (text of block.text; track $index) {<p><app-rich-text [text]="text" /></p>}}
-          </aside>
         }
         @case ('faqs') {
           @for (faq of block.items; track $index) {

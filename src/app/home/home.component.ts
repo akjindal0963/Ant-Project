@@ -30,11 +30,11 @@ export class HomeComponent {
     ['Consideration for your household', 'We discuss preparation and precautions for children, pets, occupants and sensitive areas.'],
     ['Practical prevention and aftercare', 'We explain what to expect after treatment and offer advice to reduce recurring activity.']
   ];
-  /** Placeholders on the reference site too: replace them with the real details before launch. */
+  /** Show the licence number, ABN and insurer here once the business supplies them. */
   readonly credentials = [
-    ['Victorian Licensed Pest Control', 'Licence number: To be added'],
-    ['ABN Registered', 'ABN: To be added'],
-    ['Public Liability Insurance', 'Insurer and cover details: To be added']
+    ['Victorian Licensed Pest Control', 'Licence details available on request'],
+    ['ABN Registered', 'Business details available on request'],
+    ['Public Liability Insurance', 'Insurance information available on request']
   ];
   readonly industries: { title: string; text: string; path: string; link?: string }[] = [
     { title: 'Restaurants & cafés', path: '/services/commercial-restaurant-pest-control', text: 'Help protect food preparation areas, kitchens and storage from pest activity. Discuss scheduled inspections, targeted treatments and service timing around trading hours.' },
@@ -67,7 +67,6 @@ export class HomeComponent {
   }
   async submitQuote(quoteForm: NgForm): Promise<void> {
     this.submissionAttempted = true;
-    debugger
     if (this.isSubmitting) return;
     this.submitted = false;
     this.errorMessage = '';
