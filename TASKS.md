@@ -25,6 +25,7 @@
 - [x] Add the report's initial About, Pricing, Contact, Privacy, Terms and custom not found pages.
 - [x] Add a termite information feature, clear quote guidance, six Home FAQs and a scrolling tagline reveal.
 - [x] Match the wording of every page to the Wix reference site and add its 15 missing pages.
+- [x] Add Commercial and Resources menus to the header.
 - [x] Remove draft prices, placeholders and internal notices for launch, and make every page open directly on Cloudflare.
 
 ## Pending

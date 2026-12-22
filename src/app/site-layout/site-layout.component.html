@@ -24,19 +24,12 @@
       <div class="nav-links" #navLinks (mouseleave)="restoreMarker()" (focusout)="restoreMarker()">
         @for (link of mobileOpen ? mobileNavigation : navigation; track link.label; let i = $index) {
           @if (link.path) {
-            <a class="nav-item" [style.--order]="i" [routerLink]="link.path" [fragment]="link.label === 'Home' ? 'top' : undefined"
+            <a class="nav-item row" [style.--order]="i" [routerLink]="link.path" [fragment]="link.label === 'Home' ? 'top' : undefined"
               [attr.aria-current]="current === link.label ? 'page' : null"
               (mouseenter)="moveMarker($event.target)" (focus)="moveMarker($event.target)"
               (click)="closeNavMenus()">
               @if (mobileOpen) {
-                <svg class="link-icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
-                  @switch (link.label) {
-                    @case ('Home') { <path d="m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9"/> }
-                    @case ('Residential') { <path d="M13 14a6 6 0 1 0-3-3L3 18v3h4v-3h3v-2z"/><circle cx="17" cy="7" r="1"/> }
-                    @case ('Commercial') { <path d="M3 21h18M5 21V3h10v18m0-11h5v11M8.5 7h.1m3 0h.1m-3.2 4h.1m3 0h.1M9 21v-6h2v6"/> }
-                    @case ('FAQs') { <path d="M21 11a9 9 0 0 1-12.6 8.3L3 21l1.6-5a9 9 0 1 1 16.4-5ZM9.5 9a2.5 2.5 0 1 1 4 2c-1 .6-1.5 1-1.5 2m0 3h.01"/> }
-                  }
-                </svg>
+                <svg class="link-icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="link.icon"/></svg>
               }
               {{ link.label }}
               @if (mobileOpen) {
@@ -45,14 +38,17 @@
             </a>
           } @else {
             <button type="button" class="nav-item" [style.--order]="i" [class.current]="current === link.label"
-              [class.inspection-photo]="link.label === 'Services'"
+              [class.photo]="link.photo" [class.row]="!link.photo" [class.inspection-photo]="link.label === 'Services'"
               [attr.aria-expanded]="directory?.title === link.label" [attr.aria-controls]="directory?.title === link.label ? 'nav-directory' : null"
               (mouseenter)="moveMarker($event.target)" (focus)="moveMarker($event.target)"
               (click)="toggleDirectory(link.label)">
+              @if (mobileOpen && link.icon) {
+                <svg class="link-icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="link.icon"/></svg>
+              }
               {{ link.label }}
               @if (mobileOpen) {
-                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
-                <img alt="" [src]="link.label === 'Services' ? '/assets/navigation/inspection.webp' : '/assets/navigation/yarra.webp'">
+                <svg class="link-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+                @if (link.photo) {<img alt="" [src]="link.photo">}
               } @else {
                 <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
               }
@@ -62,25 +58,27 @@
         <span #marker class="nav-marker" aria-hidden="true"></span>
       </div>
       @if (directory || searching) {
-        <section class="directory" id="nav-directory" [attr.aria-label]="directory?.title ?? 'Search results'"
+        <section class="directory" id="nav-directory" [class.short]="directory && !directory.prompt" [attr.aria-label]="directory?.title ?? 'Search results'"
           (touchstart)="beginSwipe($event)" (touchend)="finishSwipe($event)">
           @if (directory; as menu) {
             <div class="directory-head">
               <button #back type="button" class="back" (click)="closeDirectory()" aria-label="Back to main navigation">
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
               </button>
-              <a [routerLink]="menu.path" (click)="closeNavMenus()">{{ menu.all }}
+              <a #allPages [routerLink]="menu.path" (click)="closeNavMenus()">{{ menu.all }}
                 <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
               </a>
-              <label class="nav-search">
-                <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-                <input #search type="search" [placeholder]="menu.prompt" [attr.aria-label]="menu.prompt"
-                  [value]="query" (input)="filterDirectory(search.value)" (keydown.arrowdown)="focusFirstMatch($event)" (keydown.enter)="openFirstMatch()">
-              </label>
+              @if (menu.prompt) {
+                <label class="nav-search">
+                  <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                  <input #search type="search" [placeholder]="menu.prompt" [attr.aria-label]="menu.prompt"
+                    [value]="query" (input)="filterDirectory(search.value)" (keydown.arrowdown)="focusFirstMatch($event)" (keydown.enter)="openFirstMatch()">
+                </label>
+              }
             </div>
           }
           <div class="directory-body">
-            @if (directory && !query.trim()) {
+            @if (directory && directory.groups.length > 1 && !query.trim()) {
               <div class="groups" [attr.aria-label]="directory.title + ' categories'" role="group"
                 [style.--count]="directory.groups.length" [style.--selected]="selectedGroup">
                 @for (group of directory.groups; track group.title; let index = $index) {
@@ -121,6 +119,8 @@
                         <path d="M12 3 4 6v6q0 6 8 10 8-4 8-10V6Zm-3 9 2 2 4-4"/>
                       }
                     </svg>
+                  } @else if (item.icon) {
+                    <svg class="page-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon"/></svg>
                   }
                   {{ item.label }}
                   @if (!searching) {

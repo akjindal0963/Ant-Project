@@ -5,14 +5,23 @@ import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
 import { serviceGroups, serviceList } from '../service-page/service-list';
 import { areaList, serviceAreaGroups } from '../locations/area-list';
 import { filter, Subscription } from 'rxjs';
+import { commercialPages, DirectoryLink, resourcePages } from './menu-pages';
 import { MenuVisibility } from './menu-visibility';
 
-type DirectoryLink = { label: string; path: string; keywords?: string };
+type NavigationLink = {
+  label: string;
+  /** Links without a path open the directory of the same name. */
+  path?: string;
+  /** Shown as a picture tile in the mobile menu. The other links are rows with an icon. */
+  photo?: string;
+  icon?: string;
+};
 type Directory = {
   title: string;
   all: string;
   path: string;
-  prompt: string;
+  /** Search field of a long directory. The short ones have none and show all their pages at once. */
+  prompt?: string;
   groups: { title: string; short: string; links: DirectoryLink[] }[];
 };
 
@@ -30,6 +39,7 @@ const serviceNames: Record<string, string> = {
 };
 
 const serviceSlugs = new Set<string>(serviceList.map(service => service.slug));
+const resourceSlugs = new Set(['pest-control-guides', ...resourcePages.map(page => page.path.split('/').pop())]);
 const directories: Directory[] = [
   {
     title: 'Services', all: 'All pest control services', path: '/services', prompt: 'Search services',
@@ -53,6 +63,14 @@ const directories: Directory[] = [
         label: area.name, path: '/service-areas/' + area.slug, keywords: region
       })).sort((a, b) => a.label.localeCompare(b.label))
     }))
+  },
+  {
+    title: 'Commercial', all: 'All commercial pest control', path: '/services/commercial-pest-control',
+    groups: [{ title: 'Industries', short: 'Industries', links: commercialPages }]
+  },
+  {
+    title: 'Resources', all: 'Pest advice & guides', path: '/content/pest-control-guides',
+    groups: [{ title: 'Resources', short: 'Resources', links: resourcePages }]
   }
 ];
 
@@ -195,17 +213,22 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   @ViewChild('back') private back?: ElementRef<HTMLButtonElement>;
   @ViewChild('quickFind') private quickFind?: ElementRef<HTMLInputElement>;
   @ViewChild('search') private search?: ElementRef<HTMLInputElement>;
+  @ViewChild('allPages') private allPages?: ElementRef<HTMLAnchorElement>;
 
   readonly footerGroups = footerGroups;
-  readonly navigation = [
-    { label: 'Home', path: '/' }, { label: 'Services' }, { label: 'Locations' },
-    { label: 'Residential', path: '/services/residential-pest-control' },
-    { label: 'Commercial', path: '/services/commercial-pest-control' }, { label: 'FAQs', path: '/faqs' }
+  readonly navigation: NavigationLink[] = [
+    { label: 'Home', path: '/', icon: 'm2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9' },
+    { label: 'Services', photo: '/assets/navigation/inspection.webp' },
+    { label: 'Locations', photo: '/assets/navigation/yarra.webp' },
+    { label: 'Residential', path: '/services/residential-pest-control',
+      icon: 'M13 14a6 6 0 1 0-3-3L3 18v3h4v-3h3v-2zM16 7a1 1 0 1 0 2 0 1 1 0 1 0-2 0' },
+    { label: 'Commercial', icon: 'M3 21h18M5 21V3h10v18m0-11h5v11M8.5 7h.1m3 0h.1m-3.2 4h.1m3 0h.1M9 21v-6h2v6' },
+    { label: 'Resources', icon: 'M12 6c-2-2-5-3-9-3v15c4 0 7 1 9 3 2-2 5-3 9-3V3c-4 0-7 1-9 3zM12 6v15' }
   ];
-  // Keyboard order follows the two illustrated directories, then the direct links.
+  // Keyboard order follows the two illustrated directories, then the rows.
   readonly mobileNavigation = [
-    ...this.navigation.filter(link => !link.path),
-    ...this.navigation.filter(link => link.path)
+    ...this.navigation.filter(link => link.photo),
+    ...this.navigation.filter(link => !link.photo)
   ];
   private swipeStart?: Touch;
   current = '';
@@ -258,13 +281,13 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
 
   private setCurrentPage(): void {
     const path = this.router.url.split(/[?#]/)[0];
-    const slug = path.split('/').pop();
+    const slug = path.split('/').pop() ?? '';
     if (path === '/') this.current = 'Home';
-    else if (slug === 'faqs') this.current = 'FAQs';
     else if (slug === 'residential-pest-control') this.current = 'Residential';
-    else if (slug?.startsWith('commercial-')) this.current = 'Commercial';
+    else if (slug.startsWith('commercial-')) this.current = 'Commercial';
+    else if (resourceSlugs.has(slug)) this.current = 'Resources';
     else if (path.startsWith('/service-areas/') || slug === 'service-areas') this.current = 'Locations';
-    else if (path === '/services' || (slug && serviceSlugs.has(slug))) this.current = 'Services';
+    else if (path === '/services' || serviceSlugs.has(slug)) this.current = 'Services';
     else this.current = '';
   }
 
@@ -300,7 +323,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
     if (this.mobileOpen) {
       requestAnimationFrame(() => this.back?.nativeElement.focus({ preventScroll: true }));
     } else if (window.matchMedia('(pointer: fine)').matches) {
-      requestAnimationFrame(() => this.search?.nativeElement.focus({ preventScroll: true }));
+      requestAnimationFrame(() => (this.search ?? this.allPages)?.nativeElement.focus({ preventScroll: true }));
     }
   }
 

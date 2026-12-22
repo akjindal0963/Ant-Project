@@ -8,7 +8,7 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 
 - Angular 17 standalone application with lazy-loaded routes.
 - Shared responsive header, footer and quote navigation across Home, Ant Control, the Services directory, service detail pages and service area pages.
-- Header links directly to Home, Services, Locations, Residential and Commercial pages. There is no Services dropdown.
+- The header links directly to Home and Residential. Services, Locations, Commercial and Resources open menus. The pages in the last two are listed in `src/app/site-layout/menu-pages.ts`.
 - Home page includes responsive hero and natural-color interior photography, service cards, process steps, residential/commercial information, service area links and quote form.
 - Service area hub at `/service-areas` links to Melton, Caroline Springs, Tarneit, Truganina and Werribee. Pages ask customers to confirm address-level availability; no local reviews or completed-job claims are invented.
 - Ant Control page at `/services/ant-control` includes a compact hero, CSS ant illustration, treatment process, species cards, FAQs and quote form.
@@ -77,7 +77,7 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 
 - Use the charcoal, white, cool-gray and electric-blue palette defined by tokens in `src/styles.css`. Keep the existing Marcellus/Jost typography.
 - Headings use Marcellus; body text, UI and every numeral use Jost. Marcellus has old-style figures, so a "1" reads as "I" (A1, $180, phone numbers).
-- Keep Services as a direct link to `/services`; do not add a dropdown.
+- Keep Services, Locations, Commercial and Resources as menus in the header, in one shared style.
 - Keep one shared header/footer across all routes.
 - Keep Home as the main landing page, Ant Control as its dedicated page and all other service pages discoverable from `/services`.
 - Prioritize mobile usability and fit all content to device width. Check navigation, cards, forms, and the footer at narrow widths.
