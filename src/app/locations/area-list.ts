@@ -36,3 +36,9 @@ export const areaList = [
 ] as const;
 
 export const serviceAreaGroups = ['Western suburbs', 'Northern suburbs', 'Eastern suburbs', 'South-eastern suburbs', 'Inner Melbourne'] as const;
+
+/** The 32 featured suburbs by region. Caroline Springs has a page too, reached from the menu and the suburb search. */
+export const featuredAreas = serviceAreaGroups.map(region => ({
+  region,
+  areas: areaList.filter(area => area.region === region && area.slug !== 'caroline-springs').sort((a, b) => a.name.localeCompare(b.name))
+}));

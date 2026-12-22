@@ -4,14 +4,58 @@ import { sendContactEnquiry } from '../contact-enquiry';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { areaList } from '../locations/area-list';
+import { featuredAreas } from '../locations/area-list';
+import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
 import { Meta, Title } from '@angular/platform-browser';
 
-@Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CommonModule, RouterLink, FormsModule], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
+@Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CommonModule, RouterLink, FormsModule, SuburbCheckerComponent], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
 export class HomeComponent {
-  areas = areaList;
-  suburbQuery = '';
-  suburbResult?: { areaName?: string; slug?: string; query: string };
+  readonly moreServices = [
+    { title: 'Termite & timber pest services', services: [
+      { slug: 'termite-treatment', label: 'Termite treatment' }, { slug: 'termite-prevention', label: 'Termite prevention' },
+      { slug: 'pre-purchase-inspection', label: 'Pre-purchase timber pest inspection' }] },
+    { title: 'Specialist indoor treatments', services: [
+      { slug: 'carpet-beetle-control', label: 'Carpet beetle control' }, { slug: 'flea-control', label: 'Flea & tick control' },
+      { slug: 'silverfish-control', label: 'Silverfish control' }] },
+    { title: 'Outdoor & specialist enquiries', services: [
+      { slug: 'bee-management', label: 'Bee management' }, { slug: 'mealybug-control', label: 'Mealybug management' },
+      { slug: 'millipede-control', label: 'Millipede control' }, { slug: 'possum-management', label: 'Possum management' },
+      { slug: 'wasp-control', label: 'Wasp management' }] }
+  ];
+  readonly benefits = [
+    ['Licensed local technicians', 'Work with a Melbourne pest control business that understands local properties and common pest problems.'],
+    ['Fast response when you need it', 'Ask about the earliest available appointment, including same-day, emergency and weekend services.'],
+    ['Treatment tailored to your property', 'We investigate the source of pest activity and select a treatment designed for the problem.'],
+    ['No surprises with pricing', 'Receive an upfront quote, with the scope and any additional visits discussed before work starts.'],
+    ['Consideration for your household', 'We discuss preparation and precautions for children, pets, occupants and sensitive areas.'],
+    ['Practical prevention and aftercare', 'We explain what to expect after treatment and offer advice to reduce recurring activity.']
+  ];
+  /** Show the licence number, ABN and insurer here once the business supplies them. */
+  readonly credentials = [
+    ['Victorian Licensed Pest Control', 'Licence details available on request'],
+    ['ABN Registered', 'Business details available on request'],
+    ['Public Liability Insurance', 'Insurance information available on request']
+  ];
+  readonly industries: { title: string; text: string; path: string; link?: string }[] = [
+    { title: 'Restaurants & cafés', path: '/services/commercial-restaurant-pest-control', text: 'Help protect food preparation areas, kitchens and storage from pest activity. Discuss scheduled inspections, targeted treatments and service timing around trading hours.' },
+    { title: 'Warehouses & logistics', path: '/services/commercial-warehouse-pest-control', text: 'Manage pest activity around stock, loading docks, storage areas and access points, with monitoring and reporting suited to your site.' },
+    { title: 'Childcare centres', path: '/services/commercial-childcare-pest-control', text: 'Plan pest control around children, educators, occupancy and sensitive areas. Arrange service timing and preparation to suit your centre.' },
+    { title: 'Schools & education', path: '/services/commercial-school-pest-control', text: 'Support the management of classrooms, amenities, food areas and grounds with a treatment schedule suited to your campus and school calendar.' },
+    { title: 'Offices & retail', path: '/services/commercial-office-retail-pest-control', text: 'Address recurring pest activity in shared workplaces, customer areas, staff kitchens and storage spaces while planning around business hours.' },
+    { title: 'Property managers & strata', path: '/services/commercial-property-manager-pest-control', text: 'Coordinate pest inspections and treatments across rental properties, common areas and managed buildings, with clear communication about access and scope.' },
+    { title: 'Hotels & accommodation', path: '/services/commercial-hotel-pest-control', text: 'Manage pest concerns in guest rooms, shared areas and service zones. Discuss prompt response and planned visits around occupancy and operations.' },
+    { title: 'Food manufacturing', path: '/services/commercial-food-manufacturing-pest-control', text: 'Discuss pest monitoring and treatments suited to production, storage and dispatch areas, with service reporting based on your site requirements.' },
+    { title: 'Need pest control for another type of business?', path: '/services/commercial-pest-control', link: 'Explore commercial pest control', text: 'Tell us about your premises and requirements. We’ll discuss a suitable service plan, whether you need a one-off visit or regular pest management.' }
+  ];
+  readonly faqs = [
+    ['How much will pest control cost?', 'Selected general pest treatments start from $180. Your quote depends on the pest, property size, extent of activity and treatment required. Specialist treatments are individually quoted.'],
+    ['Can I book a same-day appointment?', 'Call us to check our earliest availability. Same-day, after-hours and weekend appointments depend on the service and schedule.'],
+    ['Do I need more than one visit?', 'Some pest problems need monitoring or a series of visits. We explain the expected approach and whether follow-up visits are included or quoted separately.'],
+    ['What about children and pets?', 'Tell us about children, pets and aquariums before your visit. Precautions depend on the treatment and product used. We explain preparation, access restrictions and when treated areas can be used again.'],
+    ['Can you work outside business hours?', 'Ask about after-hours or weekend appointments. Availability depends on the service, site access and our schedule.'],
+    ['I’m not sure which pest I have. Can you help?', 'Describe what you’ve seen and where it is appearing. Identification may require an inspection before we can recommend a treatment.']
+  ];
+  readonly areaGroups = featuredAreas;
   form = { name: '', phone: '', email: '', pest: '', suburb: '', propertyType: '', message: '' };
   submissionAttempted = false;
   submitted = false;
@@ -19,11 +63,10 @@ export class HomeComponent {
   errorMessage = '';
   constructor(title: Title, meta: Meta, private readonly changeDetector: ChangeDetectorRef) {
     title.setTitle('Pest Control Melbourne | A1 Termite & Pest Control');
-    meta.updateTag({ name: 'description', content: 'Licensed and insured pest control across Melbourne. Residential and commercial treatments from $180, termite inspections and flexible appointments. Get a free quote.' });
+    meta.updateTag({ name: 'description', content: 'Termite and pest services for Melbourne homes and businesses. Clear advice, targeted treatments and free personalised quotes. Call 0406 161 308.' });
   }
   async submitQuote(quoteForm: NgForm): Promise<void> {
     this.submissionAttempted = true;
-    debugger
     if (this.isSubmitting) return;
     this.submitted = false;
     this.errorMessage = '';
@@ -47,21 +90,5 @@ export class HomeComponent {
       this.isSubmitting = false;
       this.changeDetector.markForCheck();
     }
-  }
-
-  checkSuburb(): void {
-    const query = this.suburbQuery.trim();
-    if (!query) {
-      this.suburbResult = undefined;
-      return;
-    }
-
-    const normalizedQuery = this.normalizeSuburb(query);
-    const area = this.areas.find(item => this.normalizeSuburb(item.name) === normalizedQuery);
-    this.suburbResult = area ? { areaName: area.name, slug: area.slug, query } : { query };
-  }
-
-  private normalizeSuburb(value: string): string {
-    return value.toLocaleLowerCase().replace(/[^a-z0-9]/g, '');
   }
 }

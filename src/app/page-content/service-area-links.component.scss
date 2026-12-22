@@ -1,0 +1,10 @@
+:host { display: grid; gap: 25px; padding: 28px; border-radius: 24px; background: #eef3fb; }
+h3 { margin: 0 0 10px; color: #20252b; font: 400 23px/1.2 var(--font-display); letter-spacing: -.018em; }
+.location-shortcuts { display: flex; flex-wrap: wrap; gap: 10px; }
+.location-shortcuts a { padding: 11px 16px; border: 1px solid #dce1e7; border-radius: 999px; color: #1d5fe4; background: #fff; line-height: 1.4; }
+
+@media (max-width: 560px) {
+  :host { padding: 22px 18px; border-radius: 20px; }
+  .location-shortcuts { gap: 8px; }
+  .location-shortcuts a { padding: 9px 13px; }
+}

@@ -35,6 +35,7 @@
 .services-hero h1 { margin: 18px 0; font-size: clamp(46px, 5.4vw, 72px); line-height: 1.04; }
 .services-hero h1 em { color: var(--link); font-weight: 400; }
 .services-hero-copy>p { max-width: 38em; color: var(--muted); font-size: 18px; line-height: 1.7; }
+.services-hero-copy>p+p { margin-top: -8px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .primary,.call { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 14px 24px; font-size: 15px; font-weight: 500; }
 .primary { color: var(--on-dark); background: var(--grad-action); }
@@ -45,6 +46,10 @@
 .services-hero-note b { font: 400 17px/1.3 var(--font-display); }
 .services-hero-note small { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
+.service-directory { padding: 48px 5% 20px; background: #eef3fb; color: #20252b; text-align: center; }
+.service-directory h2 { margin: 0 0 8px; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; }
+.service-directory p { margin: 0 0 8px; color: #56616d; }
+.services-coverage { padding: 0 max(var(--page-gutter), calc((100% - var(--content-max))/2)) clamp(60px, 7vw, 96px); }
 .service-jump { display: flex; justify-content: center; gap: 36px; padding: 20px 5%; border-bottom: 1px solid var(--line-on-light); background: var(--surface-raised); }
 .service-jump a { color: var(--ink-on-light); font-size: 14px; font-weight: 500; transition: color .2s ease; }
 .service-jump a:hover { color: var(--brass-500); }
@@ -58,7 +63,7 @@
 .service-group:nth-of-type(even) .eyebrow { color: var(--brass-300); }
 .group-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
 .group-heading .eyebrow { margin: 0 0 12px; }
-.group-heading h2 { margin: 0; font-size: clamp(32px, 4vw, 48px); }
+.group-heading h2 { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; }
 .group-heading>p { max-width: 34em; margin: 0 0 4px; color: var(--muted-on-light); }
 .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .service-card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 248px; padding: 26px; border: 1px solid #5c7184; border-radius: 20px; background: linear-gradient(145deg, #30475c, #26394b); color: var(--on-dark); box-shadow: var(--shadow-card); transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease; }
@@ -68,18 +73,11 @@
 .service-card p { margin: 0 0 22px; color: var(--on-dark-muted); font-size: 15px; line-height: 1.6; }
 .explore { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 15px; color: #c3dcf2; font-size: 14px; font-weight: 500; }
 .explore b { display: inline-flex; color: var(--brass-500); transition: transform .22s ease; }
-.services-contact { display: grid; grid-template-columns: 1fr 1.2fr auto; align-items: center; gap: 38px; padding: 76px max(calc((100% - 1120px)/2), 6%); background: var(--midnight); color: var(--on-dark); }
-.services-contact .eyebrow { margin: 0 0 14px; color: var(--on-dark-muted); }
-.services-contact h2 { margin: 0; color: var(--on-dark); font-size: clamp(32px, 3.8vw, 46px); line-height: 1.1; }
-.services-contact>p { margin: 0; color: var(--on-dark-muted); line-height: 1.7; }
-.services-contact .primary { white-space: nowrap; }
 
 @media (max-width: 900px) {
   .services-hero { min-height: 420px; }
   .services-hero-note { right: 5%; }
   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .services-contact { grid-template-columns: 1fr 1fr; }
-  .services-contact .primary { justify-self: start; }
 }
 
 @media (max-width: 620px) {
@@ -93,7 +91,6 @@
   .group-heading>p { margin-top: 12px; }
   .service-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .service-card { min-height: 210px; padding: 22px; }
-  .services-contact { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 64px 22px; }
 }
 
 /* Match the clean charcoal and blue reference across the service directory. */
@@ -121,5 +118,3 @@
 .service-card p { color: #59636f; }
 .explore { color: #1d5fe4; }
 .card-number { color: #1d5fe4; }
-.services-contact { background: #20252b; }
-.services-contact .eyebrow { color: #a9c6ff; }

@@ -1,7 +1,14 @@
 import { Routes } from '@angular/router';
+import { resolvePage } from './page-content/page-loaders';
 import { SiteLayoutComponent } from './site-layout/site-layout.component';
 
 export const loadHome = () => import('./home/home.component').then(m => m.HomeComponent);
+
+// Reference pages whose address stays the same apart from the folder and ending.
+const businessPages = ['restaurant', 'warehouse', 'childcare', 'school', 'office-retail', 'property-manager', 'hotel', 'food-manufacturing']
+  .map(industry => `commercial-${industry}-pest-control`);
+const advicePages = ['pest-protection-plans', 'service-commitment', 'pest-control-guides', 'pest-control-cost-guide',
+  'how-often-pest-control', 'prepare-for-pest-control', 'early-signs-termites'];
 
 export const routes: Routes = [
   { path: '', component: SiteLayoutComponent, children: [
@@ -17,6 +24,9 @@ export const routes: Routes = [
     { path: 'pest-control-truganina.html', redirectTo: 'service-areas/truganina', pathMatch: 'full' },
     { path: 'pest-control-werribee.html', redirectTo: 'service-areas/werribee', pathMatch: 'full' },
     ...['point-cook', 'hoppers-crossing', 'sunshine', 'craigieburn', 'epping', 'reservoir', 'bundoora', 'preston', 'thomastown', 'south-morang', 'box-hill', 'doncaster', 'ringwood', 'blackburn', 'glen-waverley', 'bayswater', 'dandenong', 'clayton', 'cranbourne', 'berwick', 'pakenham', 'frankston', 'melbourne-cbd', 'richmond', 'carlton', 'brunswick', 'southbank', 'port-melbourne'].map(slug => ({ path: `pest-control-${slug}.html`, redirectTo: `service-areas/${slug}`, pathMatch: 'full' as const })),
+    ...businessPages.map(slug => ({ path: `${slug}.html`, redirectTo: `services/${slug}`, pathMatch: 'full' as const })),
+    ...advicePages.map(slug => ({ path: `${slug}.html`, redirectTo: `content/${slug}`, pathMatch: 'full' as const })),
+    { path: 'pest-control-pricing.html', redirectTo: 'pricing', pathMatch: 'full' },
     { path: 'pest-control-:slug.html', loadComponent: () => import('./locations/location-page.component').then(m => m.LocationPageComponent) },
     { path: 'bed-bug-control.html', redirectTo: 'content/bed-bug-control', pathMatch: 'full' },
     { path: 'cockroach-control.html', redirectTo: 'content/cockroach-control', pathMatch: 'full' },
@@ -31,19 +41,25 @@ export const routes: Routes = [
     { path: 'possum-removal.html', redirectTo: 'content/possum-management', pathMatch: 'full' },
     { path: 'termite-inspection.html', redirectTo: 'content/termite-inspections', pathMatch: 'full' },
     { path: 'faqs.html', redirectTo: 'content/faqs', pathMatch: 'full' },
+    { path: 'about-us.html', redirectTo: 'content/about-us', pathMatch: 'full' },
+    { path: 'contact-us.html', redirectTo: 'content/contact-us', pathMatch: 'full' },
+    { path: 'general-pest-control.html', redirectTo: 'services/general-pest-control', pathMatch: 'full' },
+    { path: 'millipede-control.html', redirectTo: 'services/millipede-control', pathMatch: 'full' },
+    { path: 'pre-purchase-timber-pest-inspection.html', redirectTo: 'services/pre-purchase-inspection', pathMatch: 'full' },
     { path: 'privacy.html', redirectTo: 'content/privacy-policy', pathMatch: 'full' },
     { path: 'terms.html', redirectTo: 'content/terms-and-conditions', pathMatch: 'full' },
     { path: 'residential-pest-control.html', redirectTo: 'content/residential-pest-control', pathMatch: 'full' },
     { path: 'commercial-pest-control.html', redirectTo: 'content/commercial-pest-control', pathMatch: 'full' },
     { path: 'image-credits.html', loadComponent: () => import('./image-credits/image-credits.component').then(m => m.ImageCreditsComponent) },
     { path: 'image-credits', loadComponent: () => import('./image-credits/image-credits.component').then(m => m.ImageCreditsComponent) },
-    { path: 'services', pathMatch: 'full', loadComponent: () => import('./services/services-index.component').then(m => m.ServicesIndexComponent), title: 'Pest Control Services | A1 Termite & Pest Control' },
+    { path: 'services', pathMatch: 'full', loadComponent: () => import('./services/services-index.component').then(m => m.ServicesIndexComponent), title: 'Pest Control Services Melbourne | A1 Termite & Pest Control' },
     { path: 'service-areas', redirectTo: 'content/service-areas', pathMatch: 'full' },
     { path: 'service-areas/:slug', loadComponent: () => import('./locations/location-page.component').then(m => m.LocationPageComponent) },
-    { path: 'content/:slug', loadComponent: () => import('./source-content/source-content-page.component').then(m => m.SourceContentPageComponent) },
-    { path: 'services/:slug', loadComponent: () => import('./source-content/source-content-page.component').then(m => m.SourceContentPageComponent) },
+    { path: 'content/home', redirectTo: '', pathMatch: 'full' },
+    { path: 'content/:slug', loadComponent: () => import('./source-content/source-content-page.component').then(m => m.SourceContentPageComponent), resolve: { page: resolvePage } },
+    { path: 'services/:slug', loadComponent: () => import('./source-content/source-content-page.component').then(m => m.SourceContentPageComponent), resolve: { page: resolvePage } },
     { path: 'about', redirectTo: 'content/about-us', pathMatch: 'full' },
-    { path: 'pricing', loadComponent: () => import('./info-pages/info-page.component').then(m => m.InfoPageComponent), data: { pageKey: 'pricing' } },
+    { path: 'pricing', loadComponent: () => import('./source-content/source-content-page.component').then(m => m.SourceContentPageComponent), data: { slug: 'pricing' }, resolve: { page: resolvePage } },
     { path: 'contact', redirectTo: 'content/contact-us', pathMatch: 'full' },
     { path: 'privacy', redirectTo: 'content/privacy-policy', pathMatch: 'full' },
     { path: 'terms', redirectTo: 'content/terms-and-conditions', pathMatch: 'full' },
@@ -75,7 +91,7 @@ export const routes: Routes = [
     { path: 'contact-us', redirectTo: 'content/contact-us', pathMatch: 'full' },
     { path: 'privacy-policy', redirectTo: 'content/privacy-policy', pathMatch: 'full' },
     { path: 'terms-and-conditions', redirectTo: 'content/terms-and-conditions', pathMatch: 'full' },
-    { path: ':slug.html', loadComponent: () => import('./source-content/source-content-page.component').then(m => m.SourceContentPageComponent) },
+    { path: ':slug.html', loadComponent: () => import('./source-content/source-content-page.component').then(m => m.SourceContentPageComponent), resolve: { page: resolvePage } },
     { path: '**', loadComponent: () => import('./info-pages/info-page.component').then(m => m.InfoPageComponent), data: { pageKey: 'not-found' } }
   ] },
 ];

@@ -1,0 +1,25 @@
+# Cloudflare only serves files that exist, but the pages of this site are drawn by the app.
+# These rules open the app at every page address, so refreshing or sharing a page works.
+# Exact addresses come first; a new page under /services, /service-areas or /content needs no rule.
+/services                  /  200
+/service-areas             /  200
+/pricing                   /  200
+/image-credits             /  200
+/image-credits/            /  200
+/about                     /  200
+/contact                   /  200
+/privacy-policy            /  200
+/terms                     /  200
+/terms-and-conditions      /  200
+/ant-control               /  200
+/bee-management            /  200
+/carpet-moth-control       /  200
+/flea-control              /  200
+/possum-management         /  200
+/pre-purchase-inspection   /  200
+/termite-barriers          /  200
+/termite-inspections       /  200
+/wasp-control              /  200
+/services/*                /  200
+/service-areas/*           /  200
+/content/*                 /  200

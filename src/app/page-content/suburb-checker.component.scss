@@ -1,0 +1,29 @@
+:host { display: block; min-width: 0; }
+
+.suburb-checker { padding: 24px; border: 1px solid #d8dee5; border-radius: 18px; color: #20252b; background: #fff; }
+h3 { margin: 0; color: #20252b; font: 600 18px/1.4 var(--font-body); }
+.suburb-checker>p { margin: 4px 0 0; color: #56616d; font-size: 14px; line-height: 1.6; }
+.suburb-search { margin-top: 16px; }
+label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; }
+.suburb-search-row { display: flex; gap: 10px; }
+input { flex: 1 1 auto; min-width: 0; padding: 12px 14px; border: 1px solid #c4ccd5; border-radius: 8px; color: #20252b; background: #fff; font-size: 16px; }
+input:focus { border-color: #2868e8; outline: 0; box-shadow: 0 0 0 4px rgba(40,104,232,.12); }
+input::placeholder { color: #6b7580; }
+button { flex: 0 0 auto; padding: 12px 17px; border: 0; border-radius: 8px; color: #fff; background: #1d5fe4; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+button:hover { background: #174fc1; }
+.suburb-result { margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: #eef4ff; }
+.suburb-result p { margin: 6px 0 0; color: #414b56; font-size: 15px; line-height: 1.6; }
+.suburb-result .suburb-next { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; }
+.suburb-next a, .suburb-source a { color: #1d5fe4; font-weight: 600; }
+.suburb-checker>.suburb-source { margin-top: 14px; font-size: 13px; }
+
+@media (min-width: 901px) {
+  .suburb-checker { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 28px; align-content: center; }
+  .suburb-search { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
+  .suburb-result, .suburb-checker>.suburb-source { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .suburb-checker { padding: 18px 17px; }
+  .suburb-search-row { flex-direction: column; }
+  button { min-height: 46px; }
+}

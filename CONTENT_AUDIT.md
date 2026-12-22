@@ -1,5 +1,45 @@
 # A1 website content migration audit
 
+## Update, 22 December 2026: matched to the reference site
+
+The Wix reference site could be opened this time, so its 76 pages were compared with ours page by page. Its wording now replaces the DOCX wording wherever the reference has the page. The sections below this one describe the earlier DOCX migration and are kept for history.
+
+**Where the text lives now**
+
+| Content | File |
+|---|---|
+| Services, commercial industries, advice, company and legal pages | `src/app/page-content/pages/<slug>.ts`, one file per page |
+| Suburb pages | `src/app/locations/locations.data.ts`; the list of suburbs is in `area-list.ts` |
+| List of 19 services in four groups | `src/app/page-content/service-categories.ts` |
+| Home and the services directory | `src/app/home/home.component.*`, `src/app/services/services-index.component.*` |
+
+**Added:** 8 commercial industry pages and 7 advice and pricing pages that we did not have.
+
+**Only on our site, so left in their own words:** carpet moths, termite management systems, Caroline Springs, FAQs, and terms.
+
+**Left out on purpose:** the reference's map, its extra photos and their captions and credits, the "Loading enquiry form" message, and links that point back to the page they are on. "The form at the top of this page" reads "the form on this page", because our form is at the bottom.
+
+**Changed for launch.** The reference still shows placeholders. Ours does not:
+
+| On the reference | On our site |
+|---|---|
+| Draft prices: annual plan $249, regular plan $420, commercial from $110 a visit, and six figures in the cost guide | "Personalised quote" |
+| Proposed response target, arrival window, and 90-day and 30-day follow-up periods | Left out of the service commitment page |
+| Licence number, ABN and insurer "to be added" | "Available on request" |
+| Privacy page says enquiries use Wix forms | "Website, form and email services", and it now mentions visitor statistics, because the live site uses Cloudflare Web Analytics |
+
+The internal notices on the terms and termite management systems pages were also removed.
+
+**Still to confirm with the business**
+
+- The licence number, ABN and insurer. They go in `credentials` in `src/app/home/home.component.ts`.
+- That $180 is the full price including GST.
+- That the terms page has had its business and legal review. It was marked as a draft waiting for one.
+- Training and product accreditation for termite management systems, and the qualifications, agreement and cover for pre-purchase inspections.
+- A Wildlife Controller Licence, if A1 ever offers possum trapping itself. The page currently says A1 is not offering that.
+
+**Opening pages directly.** The live site runs on Cloudflare, which only serves files that exist. Until this update, every page except the home page gave a blank 404 when opened directly or refreshed, and `/services` redirected to itself. The rules in `src/legacy-routes/_redirects` fix both. A mistyped address elsewhere still gets Cloudflare's blank 404. Setting `not_found_handling` to `single-page-application` in the Cloudflare project shows our own not-found page instead.
+
 ## Sources reviewed
 
 All Markdown files in the project root and the revised Word document were reviewed. The DOCX contains 30 page briefs, shared navigation and footer copy, form text, launch notes, and editorial references.

@@ -286,14 +286,8 @@ body .service-detail .faq-list details p { color: #56616d; }
 body .source-page .source-hero { min-height: 510px; }
 body .source-page .source-hero .eyebrow { font-weight: 500; font-size: 12px; }
 body .source-page .source-copy { width: min(900px,calc(100% - 2*var(--page-gutter))); padding-block: clamp(68px,8vw,112px); }
-body .source-page .source-copy h2 { margin-top: 54px; font-size: clamp(30px,3vw,42px); }
-body .source-page .source-copy .copy-paragraph { font-size: 18px; line-height: 1.82; }
-body .source-page .source-copy .copy-list { padding: 24px 28px 24px 48px; border: 1px solid #dce4ef; border-radius: 18px; background: #f4f7fc; }
-body .source-page .copy-faq { margin: 12px 0; padding-inline: 24px; border-color: #d9e1ec; border-radius: 16px; background: #f4f7fc; }
-body .source-page .location-directory { border: 0; border-radius: 24px; background: #eef3fb; }
-body .source-page .location-shortcuts a { padding: 11px 16px; border-radius: 999px; background: #fff; }
-body .source-page .quote-section { grid-template-columns: minmax(280px,.76fr) minmax(0,1.24fr); padding: clamp(78px,9vw,126px) max(var(--page-gutter),calc((100% - 1120px)/2)); }
-body .source-page .quote-intro h2 { font-size: clamp(42px,5vw,68px); }
+body .source-page .source-copy.wide { --section-gap: clamp(50px,5vw,72px); width: min(1120px,calc(100% - 2*var(--page-gutter))); }
+body .source-page .source-hero h1.long-title { max-width: min(20ch, 49vw); font-size: clamp(40px, 4vw, 58px); }
 body .source-page .source-related { min-height: 90px; background: #f4f7fc; }
 body .source-page[data-page-number="4"] .source-hero::after { width: 48%; background: linear-gradient(90deg,#202a38 0%,rgba(32,42,56,.08) 45%,rgba(21,28,37,.06)),url('/assets/living.webp') center/cover no-repeat; clip-path: ellipse(76% 96% at 70% 52%); }
 body .source-page[data-page-number="5"] .source-hero { background: radial-gradient(ellipse at 23% 88%,rgba(40,104,232,.24),transparent 38%),linear-gradient(125deg,#111a28,#1b2a3c 58%,#152030); }
@@ -319,7 +313,7 @@ body .services-page .hero-actions a { border-radius: 10px; }
 body .services-page .services-hero .eyebrow { font-family: var(--font-body); }
 body .services-page .services-hero h1 em { font-style: normal; }
 body .services-page .service-jump a:hover { border-color: #96b6f1; color: #1652ca; }
-body .services-page .service-jump { justify-content: center; gap: 10px; padding: 16px; background: #eef3fb; }
+body .services-page .service-jump { justify-content: center; flex-wrap: wrap; gap: 10px; padding: 16px; border: 0; background: #eef3fb; }
 body .services-page .service-jump a { padding: 11px 18px; border: 1px solid #d5e0f1; border-radius: 999px; background: #fff; }
 body .services-page .service-group { padding: clamp(78px,9vw,124px) max(var(--page-gutter),calc((100% - var(--content-max))/2)); }
 body .services-page .service-group:nth-of-type(even) { background: #f0f4fa; }
@@ -327,7 +321,6 @@ body .services-page .group-heading { align-items: end; margin-bottom: 48px; }
 body .services-page .group-heading h2 { font-size: clamp(38px,4.5vw,58px); letter-spacing: -.035em; }
 body .services-page .service-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
 body .services-page .service-card { min-height: 248px; padding: 28px; border: 1px solid #dbe2eb; border-radius: 18px; background: linear-gradient(155deg,#fff 45%,#f3f7ff); box-shadow: 0 18px 40px -34px rgba(16,35,66,.38); }
-body .services-page .services-contact { grid-template-columns: .9fr 1fr auto; padding: 80px max(var(--page-gutter),calc((100% - var(--content-max))/2)); background: radial-gradient(ellipse at 15% 10%,rgba(40,104,232,.22),transparent 48%),linear-gradient(125deg,#1b222c,#151b23); }
 body .location-detail .location-detail-hero { min-height: 610px; padding: 68px max(var(--page-gutter),calc((100% - var(--content-max))/2)); background: radial-gradient(ellipse at 16% 12%,rgba(48,107,229,.2),transparent 42%),linear-gradient(120deg,#151c25,#202a38 62%,#17202b); }
 body .location-detail .location-detail-copy { max-width: 700px; }
 body .location-detail .location-detail-copy h1 { font-size: clamp(46px,5.8vw,76px); letter-spacing: -.04em; line-height: 1; }
@@ -364,7 +357,7 @@ body .ants-page .ant-quote-form-card { padding: clamp(26px,4vw,44px); border-rad
 /* Interaction polish and motion that stays out of the way. */
 body :is(.home-quote,.primary-action,.primary,.location-primary,.blue-action,.info-action,.header-quote,.quote-form button) { transition: transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,background-color .22s ease,filter .22s ease; }
 body :is(.home-quote,.primary-action,.primary,.location-primary,.blue-action,.info-action,.header-quote,.quote-form button):hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(21,73,174,.23); }
-body :is(.home-page,.service-detail,.source-page,.services-page,.locations-page,.location-detail,.ants-page,.info-page) :is(.service-card,.location-card,.location-service-card,.location-card-grid article,.location-reason-grid article,.ant-card-grid article,.info-sections article) { transition: transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease; }
+body :is(.home-page,.service-detail,.source-page,.services-page,.locations-page,.location-detail,.ants-page,.info-page) :is(.service-card,.location-card,.location-service-card,.location-card-grid article,.location-reason-grid article,.ant-card-grid article,.info-sections article,.content-card) { transition: transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease; }
 body :is(.home-page,.service-detail,.source-page,.services-page,.locations-page,.location-detail,.ants-page,.info-page) :is(.location-card,.location-service-card,.ant-card-grid article):hover { box-shadow: 0 26px 54px -34px rgba(17,42,83,.3); }
 body .site-footer { grid-template-columns: .8fr 1.2fr auto; gap: 30px 38px; padding-top: 64px; }
 body .site-footer .footer-links { gap: 11px 24px; }
@@ -377,8 +370,8 @@ body .site-footer .footer-links { gap: 11px 24px; }
     body .info-page .info-hero::after { width: 40%; opacity: .55; }
     body .services-page .services-hero { display: block; }
     body .services-page .services-hero-note { position: static; margin-top: 28px; }
-    body .source-page .quote-section, body .home-page .home-cta { grid-template-columns: minmax(0,1fr); gap: 38px; }
-    body :is(.home-page .home-form, .source-page .quote-form) { width: 100%; }
+    body .home-page .home-cta { grid-template-columns: minmax(0,1fr); gap: 38px; }
+    body .home-page .home-form { width: 100%; }
     body .service-detail .service-content { grid-template-columns: minmax(0,1fr); }
     body .service-detail .content-heading { position: static; }
     body .services-page .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -402,6 +395,7 @@ body .site-footer .footer-links { gap: 11px 24px; }
     body .service-detail .service-hero::after,body .source-page .source-hero::after,body .services-page .services-hero::after,body .info-page .info-hero::after { top: auto; bottom: 0; width: 48%; height: 55%; opacity: .28; }
     body .service-detail .service-hero h1,body .source-page .source-hero h1,body .services-page .services-hero h1,body .info-page .info-hero h1 { max-width: 100%; font-size: clamp(36px,9.8vw,58px); }
     body .location-detail .location-detail-copy h1 { font-size: clamp(36px,9.8vw,58px); overflow-wrap: anywhere; }
+    body .source-page .source-hero h1.long-title { max-width: 100%; font-size: clamp(34px,8.6vw,52px); }
     body .source-page[data-page-number="4"] .source-hero::after { opacity: .21; }
     body .services-page .services-hero-copy>p, body .info-page .info-intro { max-width: 100%; }
 
@@ -409,12 +403,10 @@ body .site-footer .footer-links { gap: 11px 24px; }
     body .services-page .service-jump a { padding: 9px 12px; }
     body .service-detail .service-hero-note,body .services-page .services-hero-note { position: relative; inset: auto; margin: 36px 0 0 auto; }
     body .service-detail .service-content,body .service-detail .service-faq,body .service-detail .service-quote { padding: 68px 24px; }
-    body .source-page .source-copy { width: calc(100% - 48px); padding-block: 58px; }
-    body .source-page .quote-section { grid-template-columns: minmax(0,1fr); padding: 60px 24px; }
+    body .source-page .source-copy, body .source-page .source-copy.wide { width: calc(100% - 48px); padding-block: 58px; }
     body .info-page .info-sections { grid-template-columns: minmax(0,1fr); padding: 58px 24px; }
     body .info-page .info-sections article { min-height: auto; padding: 26px; border-width: 1px 0 0; }
     body .services-page .service-group { padding: 68px 24px; }
-    body .services-page .services-contact { grid-template-columns: minmax(0,1fr); padding: 64px 24px; }
     body .location-detail .location-detail-hero { min-height: 0; display: grid; grid-template-columns: minmax(0,1fr); padding: 56px 24px; }
     body .location-detail .location-hero-image { width: min(100%,500px); height: 340px; justify-self: end; border-radius: 180px 180px 22px 22px; }
     body .location-detail .location-section,body .location-detail .location-pricing { padding: 64px 24px; }
@@ -433,8 +425,8 @@ body .site-footer .footer-links { gap: 11px 24px; }
     body .home-page .advice-image { min-height: 320px; }
     body .service-detail .service-hero,body .source-page .source-hero,body .services-page .services-hero,body .info-page .info-hero { padding: 44px 20px 54px; }
     body .service-detail .service-hero::after,body .source-page .source-hero::after,body .services-page .services-hero::after,body .info-page .info-hero::after { width: 58%; height: 44%; }
-    body .source-page .source-copy { width: calc(100% - 40px); }
-    body .services-page .service-group,body .service-detail .service-content,body .service-detail .service-faq,body .service-detail .service-quote,body .source-page .quote-section,body .info-page .info-sections,body .location-detail .location-detail-hero,body .locations-page .locations-hero,body .locations-page .locations-list,body .location-detail .location-section,body .location-detail .location-pricing,body .ants-page .ants-hero,body .ants-page .ant-content,body .ants-page .ant-final-cta { padding-inline: 20px; }
+    body .source-page .source-copy, body .source-page .source-copy.wide { width: calc(100% - 40px); }
+    body .services-page .service-group,body .service-detail .service-content,body .service-detail .service-faq,body .service-detail .service-quote,body .info-page .info-sections,body .location-detail .location-detail-hero,body .locations-page .locations-hero,body .locations-page .locations-list,body .location-detail .location-section,body .location-detail .location-pricing,body .ants-page .ants-hero,body .ants-page .ant-content,body .ants-page .ant-final-cta { padding-inline: 20px; }
     body .ants-page .ant-hero-image { min-height: 320px; border-radius: 150px 150px 20px 20px; }
     body .site-footer { grid-template-columns: minmax(0,1fr); }
 }
@@ -550,7 +542,7 @@ main .home-quote:hover :is(b,span), main .home-quote:focus-visible :is(b,span) {
 main form :is(input, textarea, select) { transition: border-color .2s, box-shadow .2s; }
 main form.ng-submitted :is(input, textarea, select).ng-invalid { border-color: #b42318; }
 main :is(.suburb-result, .form-status, .form-validation) { animation: arrive .25s var(--ease-out); }
-main :is(.source-related, .info-related, .home-termite-links, .location-shortcuts, .home-area-links, .location-nearby-links) a:hover {
+main :is(.source-related, .info-related, .location-shortcuts, .home-area-links, .location-nearby-links) a:hover {
     color: #154bb3;
     background-color: #edf3ff;
     border-color: #94b6f5;
@@ -603,7 +595,7 @@ button:focus-visible {
 
 /* Consistent, quiet motion for cards and controls across page types. */
 :where(.location-card, .location-service-card, .location-card-grid article,
-    .location-reason-grid article, .coverage-grid article, .steps-grid article,
+    .location-reason-grid article, .coverage-grid article, .steps-grid article, .content-card,
     .questions details, .faq-list details, .copy-faq, .location-faqs details,
     .info-sections article) {
     transition: transform .24s cubic-bezier(.2,.75,.25,1), box-shadow .24s ease,
@@ -611,7 +603,7 @@ button:focus-visible {
 }
 
 :where(.location-card, .location-service-card, .location-card-grid article,
-    .location-reason-grid article, .coverage-grid article, .steps-grid article,
+    .location-reason-grid article, .coverage-grid article, .steps-grid article, .content-card,
     .info-sections article):hover {
     transform: translateY(-4px);
     box-shadow: 0 20px 44px -32px rgba(18, 38, 70, .38);
@@ -640,7 +632,7 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
     :where(.service-card, .location-card, .location-service-card, .location-card-grid article,
-        .location-reason-grid article, .coverage-grid article, .steps-grid article,
+        .location-reason-grid article, .coverage-grid article, .steps-grid article, .content-card,
         .info-sections article, .home-area-links a, .location-shortcuts a,
         .location-nearby-links a) {
         transition: none;
