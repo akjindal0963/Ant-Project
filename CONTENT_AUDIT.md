@@ -1,5 +1,32 @@
 # A1 website content migration audit
 
+## Update, 22 December 2026: matched to the reference site
+
+The Wix reference site could be opened this time, so its 76 pages were compared with ours page by page. Its wording now replaces the DOCX wording wherever the reference has the page. The sections below this one describe the earlier DOCX migration and are kept for history.
+
+**Where the text lives now**
+
+| Content | File |
+|---|---|
+| Services, commercial industries, advice, company and legal pages | `src/app/page-content/pages/<slug>.ts`, one file per page |
+| Suburb pages | `src/app/locations/locations.data.ts`; the list of suburbs is in `area-list.ts` |
+| List of 19 services in four groups | `src/app/page-content/service-categories.ts` |
+| Home and the services directory | `src/app/home/home.component.*`, `src/app/services/services-index.component.*` |
+
+**Added:** 8 commercial industry pages and 7 advice and pricing pages that we did not have.
+
+**Only on our site, so left in their own words:** carpet moths, termite management systems, Caroline Springs, FAQs, and terms.
+
+**Left out on purpose:** the reference's map, its extra photos and their captions and credits, the "Loading enquiry form" message, and links that point back to the page they are on. "The form at the top of this page" reads "the form on this page", because our form is at the bottom.
+
+**To confirm before launch** (the reference has these as placeholders, so ours does too)
+
+- Draft prices: annual plan $249, regular plan $420, commercial from $110 a visit, and the proposed figures in the cost guide.
+- Proposed 90-day and 30-day follow-up periods, response target and arrival window.
+- Licence number, ABN and insurance details, shown as "to be added".
+- The privacy page says enquiries use Wix form services. Our form posts to the A1 website's own address, so that sentence needs correcting.
+- The reference has no publication notices on bees, mealybugs, possums, pre-purchase inspections or privacy, so ours no longer show. The checks behind them still apply, including the Wildlife Controller Licence for possum work.
+
 ## Sources reviewed
 
 All Markdown files in the project root and the revised Word document were reviewed. The DOCX contains 30 page briefs, shared navigation and footer copy, form text, launch notes, and editorial references.

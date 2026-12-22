@@ -153,3 +153,21 @@
   .location-card { padding: 21px; }
   .location-service-grid, .location-card-grid, .location-reason-grid { gap: 12px; }
 }
+
+/* Two and four cards fill the row without leaving a gap. */
+.location-card-grid.two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.location-card-links { display: flex; flex-wrap: wrap; gap: 2px 22px; }
+.location-card-links a { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; color: #1d5fe4; font-size: 15px; font-weight: 600; }
+:is(.location-expectations, .location-guide, .location-process) .location-card-grid article { min-height: 0; }
+.location-more+.location-service-grid>.location-service-card:last-child { min-height: 0; grid-column: 1 / -1; }
+.location-more { margin: 42px 0 0; font: 400 clamp(24px,2.6vw,32px)/1.2 var(--font-display); letter-spacing: -.02em; }
+.location-section>.location-process-links { margin-top: 24px; }
+.location-nearby app-service-area-links { margin: 24px 0 12px; }
+.location-nearby app-suburb-checker { margin-top: 28px; }
+.location-section>.location-faq-help { margin: 24px 0 0; }
+.location-faq-help strong { color: #20252b; }
+.location-faq-help a { margin-left: 8px; color: #1d5fe4; font-weight: 600; }
+
+@media (max-width: 480px) {
+  .location-card-grid.two { grid-template-columns: minmax(0,1fr); }
+}

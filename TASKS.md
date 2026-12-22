@@ -24,11 +24,13 @@
 - [x] Remove the blue tint and image filters from existing Home photography.
 - [x] Add the report's initial About, Pricing, Contact, Privacy, Terms and custom not found pages.
 - [x] Add a termite information feature, clear quote guidance, six Home FAQs and a scrolling tagline reveal.
+- [x] Match the wording of every page to the Wix reference site and add its 15 missing pages.
 
 ## Pending
 
 - [ ] Choose and connect the quote form to an email/API/CRM destination.
 - [ ] Confirm actual serviceable suburbs, phone number, price and appointment details before publishing.
 - [ ] Confirm privacy policy text and image attribution requirements.
+- [ ] Replace the draft prices, follow-up periods and "to be added" credentials listed in `CONTENT_AUDIT.md`.
 - [ ] Complete final desktop/mobile visual review and client approval.
 - [ ] Configure and deploy the site when hosting/domain details are available.

@@ -1,0 +1,105 @@
+@for (section of sections; track $index) {
+  <section class="content-section" [attr.id]="section.id ?? null">
+    @if (section.title) {<h2>{{ section.title }}</h2>}
+    @for (block of section.blocks; track $index) {
+      @switch (block.type) {
+        @case ('text') {
+          <p class="copy-paragraph"><app-rich-text [text]="block.text" /></p>
+        }
+        @case ('subheading') {
+          <h3 class="copy-subheading">{{ block.text }}</h3>
+        }
+        @case ('list') {
+          <ul class="copy-list">@for (item of block.items; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>
+        }
+        @case ('cards') {
+          <div class="content-cards" [class.three]="block.columns === 3">
+            @for (card of block.cards; track i; let i = $index) {
+              <article class="content-card">
+                @if (block.numbered) {<span class="card-number" aria-hidden="true">{{ i < 9 ? '0' : '' }}{{ i + 1 }}</span>}
+                <h3>{{ card.title }}</h3>
+                @for (part of card.body; track $index) {
+                  @if (isList(part)) {<ul>@for (item of part; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>} @else if (isDraft(part)) {<p class="draft-tag">{{ part.draft }}</p>} @else {<p><app-rich-text [text]="part" /></p>}
+                }
+                @if (card.more; as more) {
+                  <details><summary>{{ more.label }}<span aria-hidden="true">+</span></summary>@for (text of more.text; track $index) {<p><app-rich-text [text]="text" /></p>}</details>
+                }
+                @if (card.links) {
+                  <div class="card-links" [class.stacked]="card.links.length > 2">@for (link of card.links; track $index) {<a [contentLink]="target(link)">{{ link.label }} @if (!isPhone(link)) {<span aria-hidden="true">↗</span>}</a>}</div>
+                }
+              </article>
+            }
+          </div>
+        }
+        @case ('panel') {
+          <div class="content-panel" [class.dark]="block.tone === 'dark'" [attr.id]="block.id ?? null">
+            <div>
+              @if (block.label) {<p class="panel-label">{{ block.label }}</p>}
+              @if (block.title) {<h3>{{ block.title }}</h3>}
+              @if (block.price) {<strong class="panel-price">{{ block.price }}</strong>}
+              @for (part of block.body; track $index) {
+                @if (isList(part)) {<ul>@for (item of part; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>} @else if (isDraft(part)) {<p class="draft-tag">{{ part.draft }}</p>} @else {<p><app-rich-text [text]="part" /></p>}
+              }
+            </div>
+            @if (block.actions) {
+              <div class="copy-cta">@for (link of block.actions; track $index) {<a [class]="isPhone(link) ? 'call-action' : 'primary-action'" [contentLink]="target(link)">{{ link.label }} @if (!isPhone(link)) {<span aria-hidden="true">↗</span>}</a>}</div>
+            }
+          </div>
+        }
+        @case ('actions') {
+          <div class="copy-cta">@for (link of block.links; track $index) {<a [class]="isPhone(link) ? 'call-action' : 'primary-action'" [contentLink]="target(link)">{{ link.label }} @if (!isPhone(link)) {<span aria-hidden="true">↗</span>}</a>}</div>
+        }
+        @case ('links') {
+          <nav class="location-shortcuts" [attr.aria-label]="block.label ?? section.title ?? null">
+            @if (block.label) {<span class="shortcuts-label">{{ block.label }}</span>}
+            @for (link of block.links; track $index) {<a [contentLink]="target(link)">{{ link.label }}</a>}
+          </nav>
+        }
+        @case ('group') {
+          <div class="content-group">
+            <p class="panel-label">{{ block.label }}</p>
+            <h3>{{ block.title }}</h3>
+            <p>{{ block.text }}</p>
+            <div class="link-cards">
+              @for (link of block.links; track link.href) {<a class="link-card" [contentLink]="link.href"><strong>{{ link.label }}</strong><span class="link-text">{{ link.text }}</span><span class="link-arrow" aria-hidden="true">↗</span></a>}
+            </div>
+          </div>
+        }
+        @case ('other-services') {
+          <div class="link-cards three">
+            @for (link of otherServices; track link.href) {<a class="link-card" [contentLink]="link.href"><strong>{{ link.label }}</strong><span class="link-text">{{ link.text }}</span><span class="link-more">Explore service <span aria-hidden="true">↗</span></span></a>}
+            <a class="link-card" contentLink="/services"><strong>All Pest Control Services</strong><span class="link-text">Explore the complete service directory and find the right treatment for your property.</span><span class="link-more">Explore all services <span aria-hidden="true">↗</span></span></a>
+          </div>
+        }
+        @case ('table') {
+          <table class="content-table">
+            <thead><tr>@for (column of block.columns; track $index) {<th scope="col">{{ column }}</th>}</tr></thead>
+            <tbody>
+              @for (row of block.rows; track $index) {
+                <tr><th scope="row"><app-rich-text [text]="row.label" />@if (row.note) {<small>{{ row.note }}</small>}</th><td>@if (row.draft) {<span class="draft-tag">{{ row.value }}</span>} @else {{{ row.value }}}</td></tr>
+              }
+            </tbody>
+          </table>
+        }
+        @case ('notice') {
+          <aside class="draft-notice" role="note">
+            <strong>{{ block.title }}</strong>
+            @if (block.text.length === 1) {&ngsp;<app-rich-text [text]="block.text[0]" />} @else {@for (text of block.text; track $index) {<p><app-rich-text [text]="text" /></p>}}
+          </aside>
+        }
+        @case ('faqs') {
+          @for (faq of block.items; track $index) {
+            <details class="copy-faq"><summary>{{ faq.question }}<span aria-hidden="true">+</span></summary>@for (text of faq.answer; track $index) {<p><app-rich-text [text]="text" /></p>}</details>
+          }
+        }
+        @case ('areas') {
+          <app-service-area-links />
+          @if (slug !== 'service-areas') {<p class="all-areas"><a contentLink="/content/service-areas">Explore all Melbourne locations <span aria-hidden="true">↗</span></a></p>}
+        }
+        @case ('suburb-checker') {
+          <app-suburb-checker id="suburb-checker" [quoteLink]="quoteLink" />
+        }
+      }
+    }
+  </section>
+}

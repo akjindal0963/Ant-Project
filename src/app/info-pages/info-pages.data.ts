@@ -27,18 +27,6 @@ export const infoPages: Record<string, InfoPageData> = {
     ],
     action: 'Explore pest services', actionPath: '/services'
   },
-  pricing: {
-    title: 'A clear quote before treatment.',
-    eyebrow: 'PRICING & QUOTES',
-    intro: 'Pest control costs depend on the pest, property size, level of activity, access and treatment requirements. A1 explains the proposed work and its cost before proceeding.',
-    description: 'How pest control quotes are prepared for Melbourne properties.',
-    sections: [
-      { heading: 'What affects the quote?', body: 'The pest species, location of activity, property layout, infestation level, access and any specialist treatment requirements can change the scope and price.' },
-      { heading: 'Know what is included', body: 'Before work begins, confirm the areas covered, treatment approach, preparation instructions and any follow up arrangements in the written or verbal quote.' },
-      { heading: 'Ask about your situation', body: 'Share the property suburb, pest concern and any access needs. We can confirm service availability and explain the next step for your enquiry.' }
-    ],
-    action: 'Request a free quote', actionPath: '/', actionFragment: 'quote'
-  },
   contact: {
     title: 'Tell us what you have noticed.',
     eyebrow: 'CONTACT A1',

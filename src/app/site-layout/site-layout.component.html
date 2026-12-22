@@ -170,14 +170,14 @@
   <footer class="site-footer"><a class="site-brand" routerLink="/" fragment="top"
       aria-label="A1 Pest Control home"><span class="brand-mark">A<span>1</span></span><span class="brand-name">TERMITE
         &<br>PEST CONTROL</span></a>
-    <p>A1 Termite &amp; Pest Control — Residential and commercial pest management across metropolitan Melbourne.</p><a href="tel:+61406161308">0406 161 308</a><small>© 2026 A1
-      Termite & Pest Control</small>
-    <nav class="footer-links" aria-label="Footer navigation">
-      <a routerLink="/">Home</a><a routerLink="/services">Pest control services</a><a routerLink="/services/termite-inspections">Termites</a><a routerLink="/services/commercial-pest-control">Commercial pest control</a><a routerLink="/services/residential-pest-control">Residential pest control</a><a routerLink="/content/service-areas">Service areas</a><a routerLink="/about">About us</a><a routerLink="/faqs">FAQs</a><a routerLink="/contact">Contact</a><a routerLink="/privacy">Privacy Policy</a><a routerLink="/terms">Terms &amp; Conditions</a><a routerLink="/image-credits">Image credits</a>
-    </nav>
-    <nav class="footer-links" aria-label="Pest control services">
-      <a routerLink="/services/ant-control">Ant Control</a><a routerLink="/services/cockroach-control">Cockroach Control</a><a routerLink="/services/spider-control">Spider Control</a><a routerLink="/services/rodent-control">Rodent Control</a><a routerLink="/services/bed-bug-control">Bed Bug Treatment</a><a routerLink="/services/general-pest-control">General Pest Control</a><a routerLink="/services/flea-control">Flea Treatments</a>
-    </nav>
+    <p>Professional pest management for Melbourne homes and businesses.</p><a href="tel:+61406161308">0406 161 308</a><small>© 2026 A1
+      Termite & Pest Control · Service photos are illustrative.</small>
+    @for (group of footerGroups; track group.title) {
+      <nav class="footer-links" [attr.aria-label]="group.title">
+        <span class="footer-title">{{ group.title }}</span>
+        <div>@for (link of group.links; track link.label) {<a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a>}</div>
+      </nav>
+    }
   </footer>
 </div>
 <app-quote-helper [quotePath]="quotePath" />

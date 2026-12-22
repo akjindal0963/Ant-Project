@@ -56,11 +56,52 @@ const directories: Directory[] = [
   }
 ];
 
+const footerGroups: { title: string; links: { label: string; path: string; fragment?: string }[] }[] = [
+  { title: 'Our services', links: [
+    { label: 'Residential pest control', path: '/services/residential-pest-control' },
+    { label: 'General pest control', path: '/services/general-pest-control' },
+    { label: 'Ant control', path: '/services/ant-control' },
+    { label: 'Cockroach control', path: '/services/cockroach-control' },
+    { label: 'Rodent control', path: '/services/rodent-control' },
+    { label: 'Termite inspections', path: '/services/termite-inspections' },
+    { label: 'Termite treatment', path: '/services/termite-treatment' },
+    { label: 'Bed bug control', path: '/services/bed-bug-control' },
+    { label: 'End-of-lease pest control', path: '/services/end-of-lease-pest-control' },
+    { label: 'View all 19 services', path: '/services' }
+  ] },
+  { title: 'Commercial pest control', links: [
+    { label: 'Restaurants and cafes', path: '/services/commercial-restaurant-pest-control' },
+    { label: 'Childcare centres', path: '/services/commercial-childcare-pest-control' },
+    { label: 'Warehouses and logistics', path: '/services/commercial-warehouse-pest-control' },
+    { label: 'Property managers and strata', path: '/services/commercial-property-manager-pest-control' },
+    { label: 'View all 8 industries', path: '/services/commercial-pest-control' }
+  ] },
+  { title: 'Resources', links: [
+    { label: 'Pricing and quotations', path: '/pricing' },
+    { label: 'Prepare for pest control', path: '/content/prepare-for-pest-control' },
+    { label: 'Protection plans', path: '/content/pest-protection-plans' },
+    { label: 'Service commitment', path: '/content/service-commitment' },
+    { label: 'Pest advice & guides', path: '/content/pest-control-guides' },
+    { label: 'FAQs', path: '/faqs' }
+  ] },
+  { title: 'Company', links: [
+    { label: 'About us', path: '/about' },
+    { label: 'Contact us', path: '/contact' },
+    { label: 'Request a quote', path: '/content/contact-us', fragment: 'quote' },
+    { label: 'Privacy', path: '/privacy' },
+    { label: 'Terms & Conditions', path: '/terms' },
+    { label: 'Image credits', path: '/image-credits' }
+  ] },
+  { title: 'Service areas', links: [{ label: 'View all 32 service areas', path: '/content/service-areas' }] }
+];
+
 @Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
 export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   private revealObserver?: IntersectionObserver;
   private revealFrame = 0;
   private lastPage?: string;
+  /** Pages without a quote form of their own send visitors to the contact page. */
+  private pageHasQuote = true;
   private navigationSubscription: Subscription;
 
   constructor(private router: Router, scroller: ViewportScroller, private menu: MenuVisibility, private zone: NgZone) {
@@ -105,6 +146,8 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
     this.zone.runOutsideAngular(() => {
       this.revealFrame = requestAnimationFrame(() => {
         this.revealFrame = 0;
+        const found = !!document.getElementById('quote');
+        if (found !== this.pageHasQuote) this.zone.run(() => this.pageHasQuote = found);
         this.watchPageContent();
       });
     });
@@ -116,8 +159,9 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
 
     const items = document.querySelectorAll<HTMLElement>([
       '.service-grid .service-card', '.steps-grid article', '.home-why-grid article', '.coverage-grid article',
-      '.additional-home-service-grid a', '.home-tagline .tagline-word', '.advice-image',
+      '.additional-home-service-grid article', '.home-price-grid article', '.home-tagline .tagline-word', '.advice-image',
       '.location-service-card', '.location-card-grid article', '.location-reason-grid article', '.location-region',
+      '.content-card', '.content-panel', '.link-card', '.content-group h3',
       '.info-sections article', '.section-head', '.source-copy h2', '.location-section h2', '.group-heading'
     ].join(','));
 
@@ -140,10 +184,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   }
 
   get quotePath(): string {
-    const path = this.router.url.split(/[?#]/)[0];
-    if (path === '/') return '/';
-    const serviceBrief = path.startsWith('/content/') && serviceSlugs.has(path.slice(9));
-    return path.startsWith('/services/') || serviceBrief ? path : '/content/contact-us';
+    return this.pageHasQuote ? this.router.url.split(/[?#]/)[0] : '/content/contact-us';
   }
 
   @ViewChild('header') private header!: ElementRef<HTMLElement>;
@@ -155,6 +196,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   @ViewChild('quickFind') private quickFind?: ElementRef<HTMLInputElement>;
   @ViewChild('search') private search?: ElementRef<HTMLInputElement>;
 
+  readonly footerGroups = footerGroups;
   readonly navigation = [
     { label: 'Home', path: '/' }, { label: 'Services' }, { label: 'Locations' },
     { label: 'Residential', path: '/services/residential-pest-control' },
@@ -220,7 +262,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
     if (path === '/') this.current = 'Home';
     else if (slug === 'faqs') this.current = 'FAQs';
     else if (slug === 'residential-pest-control') this.current = 'Residential';
-    else if (slug === 'commercial-pest-control') this.current = 'Commercial';
+    else if (slug?.startsWith('commercial-')) this.current = 'Commercial';
     else if (path.startsWith('/service-areas/') || slug === 'service-areas') this.current = 'Locations';
     else if (path === '/services' || (slug && serviceSlugs.has(slug))) this.current = 'Services';
     else this.current = '';
