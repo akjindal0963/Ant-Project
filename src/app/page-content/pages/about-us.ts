@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 2, label: 'About Us', title: 'About A1 Termite & Pest Control',
+  label: 'About us', parent: null, title: 'About A1 Termite & Pest Control',
   seoTitle: 'About Us | A1 Termite & Pest Control Melbourne',
   metaDescription: 'Learn about A1\'s approach to professional pest control for Melbourne homes, rental properties and businesses.',
   hero: {

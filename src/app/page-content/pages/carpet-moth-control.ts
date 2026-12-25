@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 16, label: 'Carpet Moth Control', title: 'Carpet and Clothes Moth Treatment in Melbourne',
+  label: 'Carpet moth control', title: 'Carpet and clothes moth treatment in Melbourne',
   seoTitle: 'Carpet & Clothes Moth Control Melbourne | A1 Pest Control',
   metaDescription: 'Professional assessment and treatment of carpet and clothes moth activity, including wool carpets, rugs and stored clothing.',
   hero: {},
@@ -20,7 +20,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Dealing With the Infestation',
+      title: 'Dealing with the infestation',
       blocks: [
         {
           type: 'text',
@@ -61,14 +61,14 @@ export const page: PageContent = {
             }
           ]
         },
-        { type: 'actions', links: [{ label: 'Book a Carpet or Clothes Moth Inspection', href: '#quote' }] }
+        { type: 'actions', links: [{ label: 'Book a carpet or clothes moth inspection', href: '#quote' }] }
       ]
     }
   ],
   quote: {
-    title: 'Tell us what you have noticed.',
+    title: 'Tell us what you have noticed',
     text: ['Share the property suburb and a brief description of the pest activity. We can discuss the service and appointment options.'],
-    formTitle: 'Tell us what’s happening.',
+    formTitle: 'Tell us what’s happening',
     formPrivacy: 'Your details will be used to respond to your enquiry. See our [privacy policy](/privacy-policy).',
     service: 'Carpet Moth Control'
   },

@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 3, label: 'General Pest Control', title: 'General Pest Control Melbourne',
+  label: 'General pest control', title: 'General pest control Melbourne',
   seoTitle: 'General Pest Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Targeted general pest control for Melbourne homes and businesses, with selected treatments from $180.',
   hero: {
@@ -16,9 +16,9 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional local pest control, with treatment matched to the pest and property.'] },
-            { title: 'Upfront Pricing', body: ['Covered pests, treatment inclusions and price agreed before work.'] },
-            { title: 'Prevention and Aftercare', body: ['Treatment-specific preparation, precautions and advice to reduce recurrence.'] }
+            { title: 'Licensed local technicians', body: ['Professional local pest control, with treatment matched to the pest and property.'] },
+            { title: 'Upfront pricing', body: ['Covered pests, treatment inclusions and price agreed before work.'] },
+            { title: 'Prevention and aftercare', body: ['Treatment-specific preparation, precautions and advice to reduce recurrence.'] }
           ],
           columns: 3
         }
@@ -214,7 +214,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'General Pest Control Pricing Melbourne',
+      title: 'General pest control pricing Melbourne',
       blocks: [
         { type: 'text', text: 'Transparent starting price for selected standard general pest treatments.' },
         {
@@ -295,12 +295,9 @@ export const page: PageContent = {
     {
       title: 'Pest control service areas across Melbourne',
       blocks: [
-        { type: 'text', text: 'Explore our 32 local service pages, grouped by Melbourne region.' },
-        { type: 'areas' },
-        {
-          type: 'links',
-          links: [{ label: 'View all service areas', href: '/content/service-areas' }, { label: 'Search your suburb', href: '#suburb-checker' }]
-        }
+        { type: 'text', text: 'Search your suburb or postcode, or explore our local service pages by region.' },
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -311,7 +308,6 @@ export const page: PageContent = {
         { type: 'links', links: [{ label: 'Protection plans', href: '/content/pest-protection-plans' }] }
       ]
     },
-    { blocks: [{ type: 'suburb-checker' }] },
     {
       title: 'Related pest management and advice',
       blocks: [

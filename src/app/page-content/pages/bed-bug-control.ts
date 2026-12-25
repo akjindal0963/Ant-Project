@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 10, label: 'Bed Bug Treatment', title: 'Bed Bug Treatment in Melbourne',
+  label: 'Bed bug treatment', title: 'Bed bug treatment in Melbourne',
   seoTitle: 'Bed Bug Treatment Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Bed bug inspections and treatment for Melbourne homes and accommodation. Clear preparation advice, targeted control and follow-up planning.',
   hero: {
@@ -11,7 +11,7 @@ export const page: PageContent = {
       label: 'Treatment pricing', value: 'Personalised quote',
       note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
     },
-    points: ['Residential & accommodation enquiries', 'Individual treatment plans'], call: 'Call now · 0406 161 308'
+    points: ['Residential & accommodation enquiries', 'Individual treatment plans']
   },
   sections: [
     {
@@ -20,10 +20,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Detailed Bed Bug Inspection', body: ['Check likely hiding areas and plan treatment.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Preparation & Follow-up', body: ['Guidance on preparation and any recommended visits.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Detailed bed bug inspection', body: ['Check likely hiding areas and plan treatment.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Preparation & follow-up', body: ['Guidance on preparation and any recommended visits.'] }
           ]
         }
       ]
@@ -59,7 +59,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why Bed Bug Treatment Should Not Wait',
+      title: 'Why bed bug treatment should not wait',
       blocks: [
         {
           type: 'cards',
@@ -73,11 +73,11 @@ export const page: PageContent = {
           ],
           columns: 3
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Our Bed Bug Treatment Methods',
+      id: 'methods', title: 'Our bed bug treatment methods',
       blocks: [
         {
           type: 'cards',
@@ -103,7 +103,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Bed Bug Treatment Process – What’s Included',
+      id: 'process', title: 'What’s included in our bed bug treatment process',
       blocks: [
         {
           type: 'text',
@@ -145,12 +145,12 @@ export const page: PageContent = {
               }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Bed Bug Treatment Pricing Melbourne',
+      id: 'pricing', title: 'Bed bug treatment pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -163,7 +163,7 @@ export const page: PageContent = {
             '**Accommodation properties** Hotels, rentals and managed accommodation are quoted according to affected rooms and operational requirements.',
             'Your price depends on the property, infestation and treatment required and is confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -215,7 +215,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Prepare carefully. Avoid spreading activity.',
+      id: 'preparation', title: 'Prepare carefully and avoid spreading activity',
       blocks: [
         {
           type: 'text',
@@ -249,7 +249,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Reduce the risk of bringing them home.',
+          type: 'panel', title: 'Reduce the risk of bringing them home',
           body: [
             [
               '**Check luggage after travel:** Luggage and belongings can carry bed bugs after staying in an affected room. Inspect luggage and clothing, and launder suitable items before putting them away.',
@@ -292,7 +292,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'What to look for around the bedroom.',
+      title: 'What to look for around the bedroom',
       blocks: [
         {
           type: 'text',
@@ -395,10 +395,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We provide residential and commercial bed bug treatment throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.'
+          text: 'We provide residential and commercial bed bug treatment throughout metropolitan Melbourne.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -454,18 +454,18 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Bed Bug Treatment Quote',
+    title: 'Request a bed bug treatment quote',
     text: [
       'Tell us which rooms are affected, whether you have found insects or spotting, and whether the property is occupied or used for guests.',
       'Tell us what you\'ve noticed, which rooms are affected and whether you\'ve found any insects or spotting. We\'ll discuss the next step and a suitable quote.'
     ],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments subject to availability.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments subject to availability.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We\'ll discuss the affected rooms, explain the next step and confirm your quote before treatment.',
       'Use the form on this page, or call to talk through the concern.'
     ],
-    formTitle: 'Tell us what you\'ve noticed.',
+    formTitle: 'Tell us what you\'ve noticed',
     formText: 'Leave your details and we\'ll contact you to discuss the suspected bed bug activity.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We\'ll use your details to respond to this enquiry. Read our [privacy policy](/privacy-policy).',

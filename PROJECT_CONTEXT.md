@@ -9,7 +9,7 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - Angular 17 standalone application with lazy-loaded routes.
 - Shared responsive header, footer and quote navigation across Home, Ant Control, the Services directory, service detail pages and service area pages.
 - The header links directly to Home and Residential. Services, Locations, Commercial and Resources open menus. The pages in the last two are listed in `src/app/site-layout/menu-pages.ts`.
-- Home page includes responsive hero and natural-color interior photography, service cards, process steps, residential/commercial information, service area links and quote form.
+- Home page includes the house model, the licence card, eight services with pest drawings, the suburb search with its map, process steps, commercial industries, prices, FAQs and the quote form.
 - Service area hub at `/service-areas` links to Melton, Caroline Springs, Tarneit, Truganina and Werribee. Pages ask customers to confirm address-level availability; no local reviews or completed-job claims are invented.
 - Ant Control page at `/services/ant-control` includes a compact hero, CSS ant illustration, treatment process, species cards, FAQs and quote form.
 - Quote links target the relevant page's form. The ant hero quote action scrolls to `#ant-quote` with sticky-header offset.
@@ -17,7 +17,8 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - Responsive layouts constrain service cards, forms and sections to the viewport and use compact mobile process cards.
 - Latest CSS refinement pass consolidated responsive rules into ordered breakpoint groups and removed obsolete styles from earlier header/footer and dropdown iterations.
 - Tablet navigation (761–960px) uses a dedicated two-row layout, with matching scroll offset for anchored sections.
-- Service cards use custom inline SVG icons and blue-gray badges; global keyboard focus indicators are visible.
+- Every service has its own pest drawing in `src/assets/pests.svg`, named after the service's address (`pests.svg#ant-control`). Keyboard focus indicators are visible everywhere.
+- The suburb search takes a suburb or a postcode on every page that has it, and in the header's Locations menu and phone search. A postcode lists every serviced suburb in it.
 - Reduced-motion preferences are respected by anchor scrolling and by page transitions/animations.
 - Latest iPhone Pro Max refinement reduced the Ant Control hero headline and centered/grouped the mobile navigation links.
 - Main headings on Home and Ant Control now use a slightly more restrained responsive scale. The Home mobile contact headline stays around 30–32px for a modest reduction while preserving its hierarchy.
@@ -40,9 +41,11 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - `src/app/locations/` contains the suburb page template and the text of 33 suburb pages. Suburbs share a property type (apartments, gardens, estates or industrial), and each adds its own details.
 - `src/legacy-routes/` holds two files the script writes: `_redirects`, which tells Cloudflare what to answer at each address, old Wix ones included, and `sitemap.xml`.
 - `src/app/page-content/` holds the text of all other content pages, one file per page in `pages/`, and the components that lay it out. In that text a link is written `[label](/path)` and bold is `**text**`. To add a page, create its file, list it in `page-loaders.ts` and run `npm run build`.
+- `src/app/page-content/serviced-suburbs.ts` lists the 555 suburb names A1 services with their postcodes and places on the map. To add one, add a line. It loads only when someone searches. `suburb-search.ts` holds the matching rules, `suburb-checker.component.*` the search, and `coverage-map.component.*` the map, which also opens each suburb page.
+- `tools/suburb-map.mjs` also runs before `npm run build` and draws `src/assets/melbourne-suburbs.svg` from that list.
 - `src/app/business-details.ts` holds the pest control licence number and the ABN. `src/app/certifications/` shows them on the home, About, Residential and Commercial pages, and the footer shows them everywhere.
-- `src/styles.css` contains the shared design tokens (colours, gradients and font stacks as CSS custom properties) plus global reset, typography and overflow rules. Component styles are in SCSS files and use those tokens.
-- The latest visual refinement touched `src/app/home/home.component.scss`, `src/app/ant-page/ant-page.component.scss`, `src/app/site-layout/site-layout.component.scss` and `src/styles.css`.
+- `src/styles.css` holds the design system every page shares: colours and fonts, buttons (`.button`), text links, section spacing, side-by-side texts (`.entries`), step lists (`.rows`), questions (`.faq`), forms (`.quote-form`), page openings (`.page-hero`) and page text with its title on the left (`.page-section`). Component styles add only what is special to them.
+- `ant-page`, `service-page` (except `service-list.ts`) and `locations-index` are no longer shown anywhere and do not follow the current design.
 - `src/assets/technician-inspection.png`, `src/assets/home-interior.jpg` and `src/assets/home-living.jpg` are local Home image assets. The hero uses the natural-color technician inspection photo; the residential advice section uses the natural-color home photo. Angular copies `src/assets` to the build output via `angular.json`.
 
 ## Files created or modified
@@ -80,12 +83,16 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 ## Decisions and instructions to preserve
 
 - Use the charcoal, white, cool-gray and electric-blue palette defined by tokens in `src/styles.css`. Keep the existing Marcellus/Jost typography.
-- Headings use Marcellus; body text, UI and every numeral use Jost. Marcellus has old-style figures, so a "1" reads as "I" (A1, $180, phone numbers).
+- Headings use Marcellus; body text, UI and every numeral use Jost. Marcellus has old-style figures, so a "1" reads as "I" (A1, $180, phone numbers). The font rule in `src/styles.css` leaves the numerals out of Marcellus, so this happens by itself.
 - Keep Services, Locations, Commercial and Resources as menus in the header, in one shared style.
 - Keep one shared header/footer across all routes.
 - Keep Home as the main landing page, Ant Control as its dedicated page and all other service pages discoverable from `/services`.
 - Prioritize mobile usability and fit all content to device width. Check navigation, cards, forms, and the footer at narrow widths.
 - Keep the visual style simple and professional. The user initially requested no animations; do not add decorative motion.
+- **Nothing that looks AI-made (user, 25 December 2026).** No small capital labels or lines around headings, no arrows, icons or emoji inside buttons and links, no 01/02/03 numbering, no ticks, middle dots or long dashes in the text, no rounded card boxes with soft shadows, no gradients, and no headings with one coloured word. Structure comes from type, space, photos and the pest drawings. Headings use sentence-style capitals and no full stop.
+- **Never say how many areas have a page.** A1 services more suburbs than the ones listed, and a number suggests otherwise. The search comes first, and a list of suburb pages says the rest of metropolitan Melbourne is serviced too.
+- The quote forms ask for the "Address of site" and offer Residential, Commercial, Rental or Other as the property type.
+- The footer lists its links in columns, each title above its own links.
 - Use the existing call number `0406 161 308` with international dial target `+61406161308`.
 - Quote forms remain preview-only until a real submission destination is supplied.
 - The suburb pages follow the initial locations prioritized in `deep-research-report.md`; confirm actual coverage before publishing and add genuine local proof when available.

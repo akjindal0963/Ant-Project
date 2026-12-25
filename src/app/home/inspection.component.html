@@ -38,9 +38,7 @@
       <div class="insight" id="inspection-detail" aria-live="polite">
         <strong>{{ spot.title }}</strong>
         <p>{{ spot.text }}</p>
-        <a [routerLink]="['/services', spot.path]">{{ spot.link }}
-          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
-        </a>
+        <a [routerLink]="['/services', spot.path]">{{ spot.link }}</a>
         <button type="button" class="close" aria-label="Close inspection detail" (click)="closeDetail()">
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg>
         </button>
@@ -60,33 +58,16 @@
     @if (!showingPhoto && !filmFailed && !modelFailed) {
       <div class="transport">
         <button #play type="button" class="playback" (click)="togglePlayback()">
-          @if (playback === 'playing') {
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
-            Pause
-          } @else if (playback === 'paused') {
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg>
-            Resume
-          } @else {
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
-            {{ hasPlayed ? 'Replay inspection' : 'Play inspection' }}
-          }
+          {{ playback === 'playing' ? 'Pause' : playback === 'paused' ? 'Resume' : hasPlayed ? 'Replay inspection' : 'Play inspection' }}
         </button>
         @if (touring) {
-          <button class="skip" type="button" aria-label="Skip animation" title="Skip animation"
-            (click)="endTour(); play.focus({preventScroll: true})">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 5 10 7-10 7zM19 5v14"/></svg>
-          </button>
+          <button class="skip" type="button" aria-label="Skip animation"
+            (click)="endTour(); play.focus({preventScroll: true})">Skip</button>
         }
       </div>
     }
     <button #photoToggle class="photo-toggle" type="button" (click)="togglePhoto()" [hidden]="photoFailed || modelFailed">
-      @if (showingPhoto) {
-        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7"/></svg>
-        Where we inspect
-      } @else {
-        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
-        View photo
-      }
+      {{ showingPhoto ? 'Where we inspect' : 'View photo' }}
     </button>
   </div>
 </div>

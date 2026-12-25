@@ -30,6 +30,9 @@
 - [x] Write every page out as plain HTML at build time.
 - [x] Show the licence number and ABN in a Certifications section and the footer.
 - [x] Publish a full privacy policy at `/privacy-policy`.
+- [x] Remove every detail that made the design look AI-made, on all pages, and rebuild the shared styles (25 December 2026).
+- [x] Make the suburb search its own section with a map, and accept postcodes everywhere a suburb can be searched.
+- [x] Put the footer links in vertical columns, and ask for the address of the site in the quote forms.
 
 ## Pending
 

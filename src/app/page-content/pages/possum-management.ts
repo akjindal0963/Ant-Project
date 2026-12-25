@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 19, label: 'Possum Management', title: 'Possum Management in Melbourne',
+  label: 'Possum management', title: 'Possum management in Melbourne',
   seoTitle: 'Possum Management Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Possum management enquiries in Melbourne. Identification, humane lawful exclusion options and authorised wildlife specialist guidance.',
   hero: {
@@ -9,8 +9,7 @@ export const page: PageContent = {
     text: 'Scratching or heavy movement in a roof cavity can be concerning. Possums are protected wildlife, so identification and lawful, humane management come before any trapping or exclusion.',
     price: { label: 'Specialist service', value: 'Personalised quote', note: 'Pricing depends on the assessment, property and agreed treatment scope.' },
     points: ['Melbourne property enquiries', 'Clear personalised quotes'],
-    note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.',
-    call: 'Call now · 0406 161 308'
+    note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.'
   },
   sections: [
     {
@@ -19,10 +18,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Melbourne-Based Service', body: ['Local advice for homes and businesses.'] },
-            { title: 'Roof & Entry Assessment', body: ['Investigate likely activity and access points.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Responsible Next Steps', body: ['Discuss lawful management or referral where needed.'] }
+            { title: 'Melbourne-based service', body: ['Local advice for homes and businesses.'] },
+            { title: 'Roof & entry assessment', body: ['Investigate likely activity and access points.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Responsible next steps', body: ['Discuss lawful management or referral where needed.'] }
           ]
         }
       ]
@@ -62,7 +61,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'When Possum Activity Needs Attention',
+      title: 'When possum activity needs attention',
       blocks: [
         {
           type: 'cards',
@@ -76,11 +75,11 @@ export const page: PageContent = {
           ],
           columns: 3
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Possum Management Options',
+      id: 'methods', title: 'Possum management options',
       blocks: [
         {
           type: 'cards',
@@ -103,7 +102,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Possum Management – What Happens Next',
+      id: 'process', title: 'What happens next with possum management',
       blocks: [
         { type: 'text', text: 'This information does not represent an offer of direct trapping or possum relocation by A1.' },
         {
@@ -132,12 +131,12 @@ export const page: PageContent = {
               more: { label: 'What this involves', text: ['Loose roof tiles, damaged eaves and other gaps may require a suitable roof tradesperson.'] }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Possum Management Pricing Melbourne',
+      id: 'pricing', title: 'Possum management pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -155,7 +154,7 @@ export const page: PageContent = {
             '**Specialist requirements** Wildlife authorisation and specialist availability must be confirmed before any regulated work.',
             '*A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -207,7 +206,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Avoid trapping an animal inside.',
+      id: 'preparation', title: 'Avoid trapping an animal inside',
       blocks: [
         { type: 'text', text: 'Avoid trapping or sealing suspected entry points before the animal and its access have been assessed.' },
         {
@@ -238,7 +237,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Proof roof access only after lawful clearance.',
+          type: 'panel', title: 'Proof roof access only after lawful clearance',
           body: [
             [
               '**Maintain roof and eaves:** Maintain roof tiles, vents and eaves.',
@@ -272,7 +271,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Signs of protected wildlife in a roof.',
+      title: 'Signs of protected wildlife in a roof',
       blocks: [
         { type: 'text', text: 'Note when and where noises occur; roof sounds alone cannot reliably distinguish possums from rodents.' },
         {
@@ -359,10 +358,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We welcome residential and commercial possum management enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation. Choose your suburb to explore local pest control services.'
+          text: 'We welcome residential and commercial possum management enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -418,15 +417,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Discuss Your Possum Management Enquiry',
+    title: 'Discuss your possum management enquiry',
     text: ['Tell us where the noises occur, when you hear them and whether you have seen an animal entering the roof. We will discuss appropriate next steps.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Possum Management'

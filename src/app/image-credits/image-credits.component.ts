@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PageHeadService } from '../page-head.service';
@@ -6,7 +5,7 @@ import { PageHeadService } from '../page-head.service';
 @Component({
   selector: 'app-image-credits',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './image-credits.component.html',
   styleUrl: './image-credits.component.scss'
 })
@@ -21,7 +20,7 @@ export class ImageCreditsComponent {
   ];
 
   constructor(head: PageHeadService) {
-    head.describe('Image Credits | A1 Termite & Pest Control', 'Credits for the Melbourne cityscape and ant specimen photography used by A1 Termite & Pest Control.');
+    head.describe('Image Credits | A1 Termite & Pest Control', 'Credits for the Melbourne cityscape, ant specimen photography and suburb map used by A1 Termite & Pest Control.');
   }
 
   commonsUrl(file: string): string {

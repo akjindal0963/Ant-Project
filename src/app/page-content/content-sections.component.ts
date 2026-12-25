@@ -1,17 +1,18 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { CertificationsComponent } from '../certifications/certifications.component';
 import { ContentLinkDirective } from './content-link.directive';
 import { ContentLink, ContentPart, ContentSection, RichText } from './page-content.model';
 import { RichTextComponent } from './rich-text.component';
 import { ServiceAreaLinksComponent } from './service-area-links.component';
-import { serviceCategories } from './service-categories';
+import { serviceCategories, ServiceSummary } from './service-categories';
 import { SuburbCheckerComponent } from './suburb-checker.component';
 
-/** Lays out the sections of a page in the site's editorial style. */
+/** Lays out the sections of a page: each title on the left, what it introduces on the right. */
 @Component({
   selector: 'app-content-sections',
   standalone: true,
-  imports: [CertificationsComponent, ContentLinkDirective, RichTextComponent, ServiceAreaLinksComponent, SuburbCheckerComponent],
+  imports: [NgTemplateOutlet, CertificationsComponent, ContentLinkDirective, RichTextComponent, ServiceAreaLinksComponent, SuburbCheckerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-sections.component.html',
   styleUrl: './content-sections.component.scss'
@@ -22,10 +23,13 @@ export class ContentSectionsComponent {
   @Input() slug = '';
   @Input() quoteLink = '#quote';
 
-  get otherServices(): ContentLink[] {
-    return serviceCategories.flatMap(category => category.services)
-      .filter(service => service.slug !== this.slug)
-      .map(service => ({ label: service.title, text: service.text, href: '/services/' + service.slug }));
+  get otherServices(): ServiceSummary[] {
+    return serviceCategories.flatMap(category => category.services).filter(service => service.slug !== this.slug);
+  }
+
+  /** Directories, suburb lists and texts in threes run across the page, below their title. */
+  isWide({ blocks }: ContentSection): boolean {
+    return blocks.some(block => block.type === 'other-services' || block.type === 'areas' || block.type === 'cards' && block.columns === 3 && !block.steps);
   }
 
   /** Quote buttons lead to the form on the page, or to the contact form where there is none. */

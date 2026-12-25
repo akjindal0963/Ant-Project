@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 8, label: 'Rodent Control', title: 'Rat & Mouse Control in Melbourne',
+  label: 'Rodent control', title: 'Rat & mouse control in Melbourne',
   seoTitle: 'Rat & Mouse Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Rat and mouse control in Melbourne. Rodent inspections, trapping, secured baiting, monitoring and practical entry prevention.',
   hero: {
@@ -11,7 +11,7 @@ export const page: PageContent = {
       label: 'Treatment pricing', value: 'Personalised quote',
       note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
     },
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'], call: 'Call now · 0406 161 308'
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -20,10 +20,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Targeted Rodent Management', body: ['Assess entry points and signs of rat or mouse activity.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Monitoring & Prevention', body: ['Guidance on exclusion and further monitoring.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Targeted rodent management', body: ['Assess entry points and signs of rat or mouse activity.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Monitoring & prevention', body: ['Guidance on exclusion and further monitoring.'] }
           ]
         }
       ]
@@ -60,7 +60,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why Rodent Control Should Not Wait',
+      title: 'Why rodent control should not wait',
       blocks: [
         {
           type: 'cards',
@@ -77,11 +77,11 @@ export const page: PageContent = {
             { title: 'Recurring access', body: ['Unaddressed openings and food sources can sustain activity or allow new rodents to enter.'] }
           ]
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Our Professional Rodent Control Methods',
+      id: 'methods', title: 'Our professional rodent control methods',
       blocks: [
         {
           type: 'cards',
@@ -108,7 +108,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Rat & Mouse Control Process – What’s Included',
+      id: 'process', title: 'What’s included in our rat & mouse control process',
       blocks: [
         { type: 'text', text: 'Rodent control is a site-management plan, not a permanent result from a one-time bait drop.' },
         {
@@ -147,12 +147,12 @@ export const page: PageContent = {
               }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Rat & Mouse Control Pricing Melbourne',
+      id: 'pricing', title: 'Rat & mouse control pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -170,7 +170,7 @@ export const page: PageContent = {
             '**Service scope** Monitoring and any recommended entry-point repairs or additional visits will be discussed before booking.',
             'Your price depends on the property, infestation and treatment required and is confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -222,7 +222,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Before the rodent inspection.',
+      id: 'preparation', title: 'Before the rodent inspection',
       blocks: [
         { type: 'text', text: 'Share the locations of suspected activity and keep children and pets away from affected areas.' },
         {
@@ -253,7 +253,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Keep rodents from returning.',
+          type: 'panel', title: 'Keep rodents from returning',
           body: [
             [
               '**Seal food and animal feed:** Seal gaps around pipes, doors and roof edges.',
@@ -287,7 +287,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Rodent control in different parts of a property.',
+      title: 'Rodent control in different parts of a property',
       blocks: [
         { type: 'text', text: 'The appropriate response depends on whether activity is in a roof, pantry, garage or commercial storage area.' },
         {
@@ -314,7 +314,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Clues that reveal rodent activity.',
+      title: 'Clues that reveal rodent activity',
       blocks: [
         { type: 'text', text: 'Droppings, gnaw marks and scratching sounds can help identify rodent activity and likely movement routes.' },
         {
@@ -401,10 +401,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We provide residential and commercial rat & mouse control throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.'
+          text: 'We provide residential and commercial rat & mouse control throughout metropolitan Melbourne.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -460,15 +460,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Rat & Mouse Control Quote',
+    title: 'Request a rat & mouse control quote',
     text: ['Tell us about droppings, noises, sightings and the areas affected. We will discuss a rodent control plan for your home or business.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Rodent Control'

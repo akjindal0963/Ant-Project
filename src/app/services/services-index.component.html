@@ -1,40 +1,41 @@
-<main class="services-page" id="main-content">
-  <section class="services-hero">
-    <div class="services-hero-copy">
-      <a class="crumb" routerLink="/">Home</a><span class="slash">/</span><span>Services</span>
-      <div class="eyebrow">MELBOURNE PEST CONTROL</div>
-      <h1>Pest control services<br><em>in Melbourne.</em></h1>
-      <p>Professional pest control services for Melbourne homes and businesses.</p>
+<main id="main-content">
+  <header class="page-hero on-dark">
+    <div class="page-hero-copy">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span><span>Services</span></nav>
+      <h1>Pest control services in Melbourne</h1>
+      <p class="lead">Professional pest control services for Melbourne homes and businesses.</p>
       <p>Find the pest or property concern you are dealing with. Each page explains what to look for, possible management approaches and how to request a quote.</p>
-      <div class="hero-actions"><a class="primary" [routerLink]="[]" fragment="all-services">Explore services</a><a class="call" href="tel:+61406161308">Call 0406 161 308</a></div>
+      <div class="actions"><a class="button" [routerLink]="[]" fragment="all-services">Explore services</a><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a></div>
     </div>
-    <div class="services-hero-note"><div><b>Not sure what pest it is?</b><small>Tell us what you have seen and we will discuss the next step.</small></div></div>
-  </section>
+    <div class="page-hero-image"><img src="/assets/technician.webp" srcset="/assets/navigation/inspection.webp 768w, /assets/technician.webp 1536w"
+      sizes="(max-width: 860px) 100vw, 1100px" width="1536" height="1024" alt="" fetchpriority="high"></div>
+  </header>
 
-  <div class="service-directory">
+  <div class="directory-intro">
     <h2>Explore all pest control services</h2>
-    <p>Choose a category or browse the complete directory below.</p>
-    <nav class="service-jump" aria-label="Service categories">
-      @for (category of categories; track category.id) {<a [routerLink]="[]" [fragment]="category.id">{{ category.title }}</a>}
-    </nav>
+    <div>
+      <p>Choose a category or browse the complete directory below.</p>
+      <nav class="text-links" aria-label="Service categories">
+        @for (category of categories; track category.id) {<a class="text-link" [routerLink]="[]" [fragment]="category.id">{{ category.title }}</a>}
+      </nav>
+    </div>
   </div>
 
   @for (category of categories; track category.id) {
-    <section class="service-group" [id]="category.id">
-      <div class="group-heading"><div><div class="eyebrow">A1 SERVICES</div><h2>{{ category.title }}</h2></div><p>{{ category.text }}</p></div>
-      <div class="service-grid">
-        @for (service of category.services; track service.slug; let index = $index) {
-          <a class="service-card" [routerLink]="['/services', service.slug]">
-            <span class="card-number">{{ (index + 1).toString().padStart(2, '0') }}</span>
+    <section class="page-section" [id]="category.id">
+      <div class="category"><h2>{{ category.title }}</h2><p>{{ category.text }}</p></div>
+      <div class="entries">
+        @for (service of category.services; track service.slug) {
+          <a class="service" [routerLink]="['/services', service.slug]">
+            <svg class="pest" aria-hidden="true"><use [attr.href]="'/assets/pests.svg#' + service.slug"/></svg>
             <h3>{{ service.title }}</h3>
             <p>{{ service.text }}</p>
-            <span class="explore">Explore service <b aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></b></span>
           </a>
         }
       </div>
     </section>
   }
 
-  <section class="services-coverage"><app-suburb-checker id="suburb-checker" /></section>
-  <app-quote-section eyebrow="NOT SURE WHERE TO START?" [content]="quote" />
+  <div class="coverage"><app-suburb-checker id="suburb-checker" /></div>
+  <app-quote-section [content]="quote" />
 </main>

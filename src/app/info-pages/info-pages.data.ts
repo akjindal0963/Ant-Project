@@ -5,7 +5,6 @@ export interface InfoSection {
 
 export interface InfoPageData {
   title: string;
-  eyebrow: string;
   intro: string;
   description: string;
   sections: InfoSection[];
@@ -17,7 +16,6 @@ export interface InfoPageData {
 export const infoPages: Record<string, InfoPageData> = {
   'not-found': {
     title: 'This page is not here.',
-    eyebrow: 'PAGE NOT FOUND',
     intro: 'The link may have changed. Browse pest services or return to the A1 home page to find what you need.',
     description: 'The requested A1 Termite & Pest Control page could not be found.',
     sections: [

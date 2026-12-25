@@ -1,7 +1,7 @@
 <div class="site-shell">
   <a class="skip-link" [routerLink]="[]" fragment="main-content">Skip to content</a>
   <header class="site-header" #header>
-    <a class="site-brand" routerLink="/" fragment="top" aria-label="A1 Pest Control home" (click)="closeNavMenus()">
+    <a class="site-brand" routerLink="/" fragment="top" aria-label="A1 Termite &amp; Pest Control home" (click)="closeNavMenus()">
       <span class="brand-mark">A<span>1</span></span><span class="brand-name">TERMITE &amp;<br>PEST CONTROL</span>
     </a>
     <button #menuToggle type="button" class="menu-toggle" aria-controls="main-nav"
@@ -27,31 +27,16 @@
             <a class="nav-item row" [style.--order]="i" [routerLink]="link.path" [fragment]="link.label === 'Home' ? 'top' : undefined"
               [attr.aria-current]="current === link.label ? 'page' : null"
               (mouseenter)="moveMarker($event.target)" (focus)="moveMarker($event.target)"
-              (click)="closeNavMenus()">
-              @if (mobileOpen) {
-                <svg class="link-icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="link.icon"/></svg>
-              }
-              {{ link.label }}
-              @if (mobileOpen) {
-                <svg class="link-go" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
-              }
-            </a>
+              (click)="closeNavMenus()">{{ link.label }}</a>
           } @else {
             <button type="button" class="nav-item" [style.--order]="i" [class.current]="current === link.label"
               [class.photo]="link.photo" [class.row]="!link.photo" [class.inspection-photo]="link.label === 'Services'"
               [attr.aria-expanded]="directory?.title === link.label" [attr.aria-controls]="directory?.title === link.label ? 'nav-directory' : null"
               (mouseenter)="moveMarker($event.target)" (focus)="moveMarker($event.target)"
               (click)="toggleDirectory(link.label)">
-              @if (mobileOpen && link.icon) {
-                <svg class="link-icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="link.icon"/></svg>
-              }
               {{ link.label }}
-              @if (mobileOpen) {
-                <svg class="link-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
-                @if (link.photo) {<img alt="" [src]="link.photo">}
-              } @else {
-                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-              }
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path [attr.d]="mobileOpen ? 'm6 3 5 5-5 5' : 'm3 6 5 5 5-5'"/></svg>
+              @if (mobileOpen && link.photo) {<img alt="" [src]="link.photo">}
             </button>
           }
         }
@@ -65,9 +50,7 @@
               <button #back type="button" class="back" (click)="closeDirectory()" aria-label="Back to main navigation">
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
               </button>
-              <a #allPages [routerLink]="menu.path" (click)="closeNavMenus()">{{ menu.all }}
-                <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
-              </a>
+              <a #allPages [routerLink]="menu.path" (click)="closeNavMenus()">{{ menu.all }}</a>
               @if (menu.prompt) {
                 <label class="nav-search">
                   <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -83,105 +66,58 @@
                 [style.--count]="directory.groups.length" [style.--selected]="selectedGroup">
                 @for (group of directory.groups; track group.title; let index = $index) {
                   <button type="button" [attr.aria-label]="group.title" [attr.aria-pressed]="selectedGroup === index" (click)="selectGroup(index)">
-                    @if (directory.title === 'Locations') {
-                      <svg class="group-symbol" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"/>
-                        @if (index === 4) {
-                          <circle cx="12" cy="12" r="3" fill="currentColor"/>
-                        } @else {
-                          <path [attr.transform]="'rotate(' + [-90, 0, 90, 135][index] + ' 12 12)'" d="M12 6 8 16l4-2 4 2Z" fill="currentColor"/>
-                        }
-                      </svg>
-                    } @else {
-                      <svg class="group-symbol" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                        @switch (group.title) {
-                          @case ('Pest control') { <path d="M12 3 4 6v6q0 6 8 10 8-4 8-10V6Zm-3 9 2 2 4-4"/> }
-                          @case ('Termite services') { <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 11l3-3 3 3"/> }
-                          @default { <path d="M3 10 12 3l9 7M5 9v12h14V9m-9 12v-7h4v7"/> }
-                        }
-                      </svg>
-                    }
                     {{ mobileOpen ? group.short : group.title }}
-                    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
                   </button>
                 }
               </div>
             }
             <div class="results" [class.mixed]="searching" #resultGrid id="directory-results">
               <span class="visually-hidden" role="status">{{ results.length }} results</span>
-              @for (item of visibleResults; track item.path) {
-                <a [routerLink]="item.path" (click)="closeNavMenus()">
-                  @if (searching) {
-                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                      @if (item.path.startsWith('/service-areas/')) {
-                        <path d="M4 10a8 8 0 1 1 16 0q0 5-8 12-8-7-8-12Z"/><circle cx="12" cy="10" r="3"/>
-                      } @else {
-                        <path d="M12 3 4 6v6q0 6 8 10 8-4 8-10V6Zm-3 9 2 2 4-4"/>
-                      }
-                    </svg>
-                  } @else if (item.icon) {
-                    <svg class="page-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon"/></svg>
-                  }
-                  {{ item.label }}
-                  @if (!searching) {
-                    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5 5 5-5-5-5"/></svg>
-                  }
-                </a>
+              @for (item of visibleResults; track item.label + item.path) {
+                <a [routerLink]="item.path" [queryParams]="item.suburb ? { suburb: item.suburb } : null" [fragment]="item.suburb ? 'suburb-checker' : undefined"
+                  (click)="closeNavMenus()">{{ item.label }}@if (item.postcode && query.trim()) {<small>{{ item.postcode }}</small>}</a>
               } @empty {
-                <p>No matches. <a routerLink="/contact" (click)="closeNavMenus()">Contact A1</a> for help.</p>
+                <p>{{ searchingSuburbs ? 'We couldn’t find that suburb or postcode.' : 'No matches.' }} <a routerLink="/contact" (click)="closeNavMenus()">Contact A1</a> {{ searchingSuburbs ? 'and we’ll check your address.' : 'for help.' }}</p>
               }
             </div>
             @if (pageCount > 1) {
               <div class="result-pages">
-                <button type="button" aria-controls="directory-results" [disabled]="resultPage === 0" (click)="resultPage = resultPage - 1">
-                  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>
-                  Previous
-                </button>
+                <button type="button" aria-controls="directory-results" [disabled]="resultPage === 0" (click)="resultPage = resultPage - 1">Previous</button>
                 <span aria-live="polite">{{ resultPage + 1 }} of {{ pageCount }}</span>
-                <button type="button" aria-controls="directory-results" [disabled]="resultPage + 1 === pageCount" (click)="resultPage = resultPage + 1">
-                  Next
-                  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
-                </button>
+                <button type="button" aria-controls="directory-results" [disabled]="resultPage + 1 === pageCount" (click)="resultPage = resultPage + 1">Next</button>
               </div>
             }
           </div>
         </section>
       }
-      <a class="mobile-call" href="tel:+61406161308" (click)="closeNavMenus()">
-        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a2 2 0 0 0-2 2c.9 9 8 16 17 17a2 2 0 0 0 2-2v-3.2a2 2 0 0 0-1.4-1.9l-3.4-1.1a2 2 0 0 0-2 .5L13 15.5a16 16 0 0 1-5-5l1.2-1.2a2 2 0 0 0 .5-2l-1-3A2 2 0 0 0 7 3Z"/></svg>
-        Call 0406 161 308
-      </a>
+      <a class="mobile-call" href="tel:+61406161308" (click)="closeNavMenus()">Call 0406 161 308</a>
     </nav>
     <div class="header-actions">
-      <a class="header-phone" href="tel:+61406161308" aria-label="Call 0406 161 308" (click)="closeNavMenus()">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a2 2 0 0 0-2 2c.9 9 8 16 17 17a2 2 0 0 0 2-2v-3.2a2 2 0 0 0-1.4-1.9l-3.4-1.1a2 2 0 0 0-2 .5L13 15.5a16 16 0 0 1-5-5l1.2-1.2a2 2 0 0 0 .5-2l-1-3A2 2 0 0 0 7 3Z"/></svg>
-        0406 161 308
-      </a>
-      <a class="header-quote" [routerLink]="quotePath" fragment="quote" (click)="closeNavMenus()">
-        Get a free quote
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
-      </a>
+      <a class="header-phone" href="tel:+61406161308" aria-label="Call 0406 161 308" (click)="closeNavMenus()">0406 161 308</a>
+      <a class="header-quote" [routerLink]="quotePath" fragment="quote" (click)="closeNavMenus()">Get a free quote</a>
     </div>
   </header>
   @if (directory || mobileOpen) {
     <div class="menu-shade" aria-hidden="true" (click)="closeNavMenus()"></div>
   }
   <router-outlet />
-  <footer class="site-footer"><a class="site-brand" routerLink="/" fragment="top"
-      aria-label="A1 Pest Control home"><span class="brand-mark">A<span>1</span></span><span class="brand-name">TERMITE
-        &<br>PEST CONTROL</span></a>
-    <p>Professional pest management for Melbourne homes and businesses.</p><a href="tel:+61406161308">0406 161 308</a><small>© 2026 A1
-      Termite & Pest Control · Service photos are illustrative.</small>
-    <div class="footer-links">
-      <span class="footer-title">Certifications</span>
-      <div class="footer-facts"><span>Victorian pest control licence {{ licenceNumber }}</span><span>ABN {{ abn }}</span></div>
+  <footer class="site-footer on-dark">
+    <div class="footer-columns">
+      <div class="footer-about">
+        <a class="site-brand" routerLink="/" fragment="top" aria-label="A1 Termite &amp; Pest Control home"><span class="brand-mark">A<span>1</span></span><span class="brand-name">TERMITE &amp;<br>PEST CONTROL</span></a>
+        <p>Professional pest management for Melbourne homes and businesses.</p>
+        <a class="footer-phone" href="tel:+61406161308">0406 161 308</a>
+        <h2>Certifications</h2>
+        <p>Victorian pest control licence {{ licenceNumber }}<br>ABN {{ abn }}</p>
+      </div>
+      @for (group of footerGroups; track group.title) {
+        <nav [attr.aria-label]="group.title">
+          <h2>{{ group.title }}</h2>
+          <ul>@for (link of group.links; track link.label) {<li><a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a></li>}</ul>
+        </nav>
+      }
     </div>
-    @for (group of footerGroups; track group.title) {
-      <nav class="footer-links" [attr.aria-label]="group.title">
-        <span class="footer-title">{{ group.title }}</span>
-        <div>@for (link of group.links; track link.label) {<a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a>}</div>
-      </nav>
-    }
+    <div class="footer-end"><small>© 2026 A1 Termite &amp; Pest Control</small><small>Service photos are illustrative.</small></div>
   </footer>
 </div>
 <app-quote-helper [quotePath]="quotePath" />

@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 14, label: 'Silverfish Control', title: 'Silverfish Control in Melbourne',
+  label: 'Silverfish control', title: 'Silverfish control in Melbourne',
   seoTitle: 'Silverfish Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Silverfish control in Melbourne. Inspection of storage areas, targeted treatment, moisture management and prevention advice.',
   hero: {
@@ -11,7 +11,7 @@ export const page: PageContent = {
       label: 'Treatment pricing', value: 'Personalised quote',
       note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
     },
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'], call: 'Call now · 0406 161 308'
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -20,10 +20,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Targeted Silverfish Treatments', body: ['Focus on activity and likely hiding areas.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Prevention & Aftercare', body: ['Guidance on moisture, storage and recurrence.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Targeted silverfish treatments', body: ['Focus on activity and likely hiding areas.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Prevention & aftercare', body: ['Guidance on moisture, storage and recurrence.'] }
           ]
         }
       ]
@@ -60,7 +60,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why Silverfish Activity Should Not Be Ignored',
+      title: 'Why silverfish activity should not be ignored',
       blocks: [
         {
           type: 'cards',
@@ -71,11 +71,11 @@ export const page: PageContent = {
           ],
           columns: 3
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Our Silverfish Treatment Methods',
+      id: 'methods', title: 'Our silverfish treatment methods',
       blocks: [
         {
           type: 'cards',
@@ -98,7 +98,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Silverfish Control Process – What’s Included',
+      id: 'process', title: 'What’s included in our silverfish control process',
       blocks: [
         { type: 'text', text: 'A successful plan addresses accessible food materials and moisture conditions.' },
         {
@@ -122,12 +122,12 @@ export const page: PageContent = {
               more: { label: 'What this involves', text: ['Persistent activity can mean harbourage remains in ceiling voids or other sheltered areas.'] }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Silverfish Control Pricing Melbourne',
+      id: 'pricing', title: 'Silverfish control pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -145,7 +145,7 @@ export const page: PageContent = {
             '**Service scope** We will explain any recommended monitoring and moisture-related prevention steps.',
             'Your price depends on the property, infestation and treatment required and is confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -194,7 +194,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Protect papers before treatment.',
+      id: 'preparation', title: 'Protect papers before treatment',
       blocks: [
         { type: 'text', text: 'Provide access to affected storage areas and let us know about leaks or persistent dampness.' },
         {
@@ -225,7 +225,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Keep storage dry and less suitable.',
+          type: 'panel', title: 'Keep storage dry and less suitable',
           body: [
             [
               '**Keep storage dry:** Reduce excess humidity and repair leaks.',
@@ -259,7 +259,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Where silverfish hide and feed.',
+      title: 'Where silverfish hide and feed',
       blocks: [
         { type: 'text', text: 'Look for silverfish in damp or concealed areas and damage to paper or stored materials.' },
         {
@@ -343,10 +343,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We provide residential and commercial silverfish control throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.'
+          text: 'We provide residential and commercial silverfish control throughout metropolitan Melbourne.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -402,15 +402,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Silverfish Control Quote',
+    title: 'Request a silverfish control quote',
     text: ['Tell us where silverfish are appearing and whether books, paper or fabrics show damage.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Silverfish Control'

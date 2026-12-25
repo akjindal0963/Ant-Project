@@ -1,25 +1,18 @@
-<aside class="quote-helper" [class.over-quote]="overQuote" [class.is-expanded]="expanded" [class.is-positioned]="left !== null"
+<aside class="quote-helper on-dark" [class.over-quote]="overQuote" [class.is-expanded]="expanded" [class.is-positioned]="left !== null"
   [style.left.px]="left" [style.top.px]="top" (pointerdown)="startDrag($event)"
   (lostpointercapture)="endDrag($event)" (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)">
   <section *ngIf="expanded" class="helper-panel" aria-labelledby="helper-title" aria-describedby="helper-description">
     <header class="helper-header drag-handle">
-      <span class="helper-brand"><i></i> A1 PEST SUPPORT</span>
+      <h2 id="helper-title">Pest problem?</h2>
       <button class="toggle-button" type="button" aria-label="Collapse quote panel" title="Collapse"
         (click)="collapseHelper()">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
       </button>
     </header>
-    <div class="helper-content">
-      <h2 id="helper-title">Pest problem?</h2>
-      <p id="helper-description">Tell us what you have noticed. We’ll help you find the right next step.</p>
-      <button class="helper-quote" type="button" (click)="goToQuote()">Get a free quote
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg>
-      </button>
-      <a class="helper-quote call-quote" href="tel:+61406161308">Call 0406 161 308
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.5h2l1 2.7-1.4 1.2a10 10 0 0 0 2.8 2.8l1.2-1.4 2.7 1v2c0 .6-.5 1.1-1.1 1.1A10.9 10.9 0 0 1 3.9 3.6c0-.6.5-1.1 1.3-1.1Z" /></svg>
-      </a>
-      <div class="helper-links"><a routerLink="/services" (click)="expanded = false">Explore services</a></div>
-    </div>
+    <p id="helper-description">Tell us what you have noticed. We’ll help you find the right next step.</p>
+    <button class="helper-quote button" type="button" (click)="goToQuote()">Get a free quote</button>
+    <a class="helper-quote button outline" href="tel:+61406161308">Call 0406 161 308</a>
+    <a class="text-link" routerLink="/services" (click)="expanded = false">Explore services</a>
   </section>
 
   <button *ngIf="!expanded" class="helper-launcher" type="button" aria-label="Open pest help and quote options"

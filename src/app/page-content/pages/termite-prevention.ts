@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 22, label: 'Termite Prevention', title: 'Termite Prevention in Melbourne',
+  label: 'Termite prevention', title: 'Termite prevention in Melbourne',
   seoTitle: 'Termite Prevention Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Termite prevention in Melbourne. Existing system reviews, property risk assessment and termite management options subject to confirmed scope.',
   hero: {
@@ -9,8 +9,7 @@ export const page: PageContent = {
     text: 'Whether you are reviewing an older system or planning changes around your home, we assess property conditions and discuss management options that suit the construction and inspection requirements.',
     price: { label: 'Specialist service', value: 'Personalised quote', note: 'Pricing depends on the assessment, property and agreed treatment scope.' },
     points: ['Melbourne property enquiries', 'Clear personalised quotes'],
-    note: 'Specialist timber-pest work and reporting depend on the technician’s relevant Victorian authorisations and the agreed service scope.',
-    call: 'Call now · 0406 161 308'
+    note: 'Specialist timber-pest work and reporting depend on the technician’s relevant Victorian authorisations and the agreed service scope.'
   },
   sections: [
     {
@@ -19,10 +18,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Property-Specific Protection', body: ['Assess risk and suitable management options.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Ongoing Inspection Advice', body: ['Discuss monitoring and future inspection needs.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Property-specific protection', body: ['Assess risk and suitable management options.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Ongoing inspection advice', body: ['Discuss monitoring and future inspection needs.'] }
           ]
         }
       ]
@@ -46,7 +45,7 @@ export const page: PageContent = {
     {
       title: 'Reduce termite risk at your property',
       blocks: [
-        { type: 'text', text: '**Termite protection is a maintained system—not a one-off spray.**' },
+        { type: 'text', text: '**Termite protection is a maintained system, not a one-off spray.**' },
         {
           type: 'text',
           text: 'Physical measures, monitored bait systems and chemical management systems work in different ways. None removes all termite risk. Landscaping, paving, soil level changes and new service penetrations can compromise existing protection.'
@@ -59,7 +58,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why Termite Prevention Matters',
+      title: 'Why termite prevention matters',
       blocks: [
         {
           type: 'cards',
@@ -79,11 +78,11 @@ export const page: PageContent = {
             }
           ]
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Termite Prevention and Management Options',
+      id: 'methods', title: 'Termite prevention and management options',
       blocks: [
         {
           type: 'cards',
@@ -107,7 +106,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Termite Prevention Process – What’s Included',
+      id: 'process', title: 'What’s included in our termite prevention process',
       blocks: [
         { type: 'text', text: 'Protection should reflect construction, standards, owner responsibilities and access.' },
         {
@@ -133,12 +132,12 @@ export const page: PageContent = {
               more: { label: 'What this involves', text: ['Any system depends on ongoing attention; protection cannot be assumed indefinitely.'] }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Termite Prevention Pricing Melbourne',
+      id: 'pricing', title: 'Termite prevention pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -156,7 +155,7 @@ export const page: PageContent = {
             '**Specialist requirements** System installation requirements, authorisation, maintenance and future inspections will be confirmed in the proposed scope.',
             '*A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -208,7 +207,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Before choosing termite protection.',
+      id: 'preparation', title: 'Before choosing termite protection',
       blocks: [
         { type: 'text', text: 'Gather existing termite protection records and flag recent changes to paving, drainage or landscaping.' },
         {
@@ -239,7 +238,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Maintain inspection access and drainage.',
+          type: 'panel', title: 'Maintain inspection access and drainage',
           body: [
             [
               '**Keep slab edges accessible:** Maintain clear inspection zones.',
@@ -267,7 +266,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'How existing homes lose protection.',
+      title: 'How existing homes lose protection',
       blocks: [
         { type: 'text', text: 'Sometimes the greatest termite risk comes from changes made after the original system was installed.' },
         {
@@ -294,7 +293,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Conditions that compromise termite protection.',
+      title: 'Conditions that compromise termite protection',
       blocks: [
         { type: 'text', text: 'Changes to soil levels, inspection access and moisture conditions can affect existing protection.' },
         {
@@ -381,10 +380,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We welcome residential and commercial termite prevention enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation. Choose your suburb to explore local pest control services.'
+          text: 'We welcome residential and commercial termite prevention enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -440,15 +439,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Termite Prevention Quote',
+    title: 'Request a termite prevention quote',
     text: ['Tell us about the building, any previous termite protection and planned changes to paving or landscaping. We will discuss suitable options.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Termite Prevention'

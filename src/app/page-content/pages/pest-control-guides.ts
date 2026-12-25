@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  label: 'Pest control guides', parent: null, title: 'Pest Control Advice & Guides Melbourne',
+  label: 'Pest control guides', parent: null, title: 'Pest control advice & guides Melbourne',
   seoTitle: 'Pest Control Advice & Guides Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Practical Melbourne pest control guides covering prices, treatment frequency, preparation and early termite warning signs, with links to pest-specific advice.',
   hero: {

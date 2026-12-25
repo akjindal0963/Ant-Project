@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 11, label: 'Flea & Tick Control', title: 'Flea & Tick Control in Melbourne',
+  label: 'Flea & tick control', title: 'Flea & tick control in Melbourne',
   seoTitle: 'Flea & Tick Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Flea and tick control enquiries in Melbourne. Environmental flea treatments, pest identification and preparation advice for homes.',
   hero: {
@@ -11,7 +11,7 @@ export const page: PageContent = {
       label: 'Treatment pricing', value: 'Personalised quote',
       note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
     },
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'], call: 'Call now · 0406 161 308'
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -20,10 +20,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Targeted Property Treatments', body: ['Assess affected indoor and outdoor areas.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Preparation & Follow-up', body: ['Advice on household preparation and next steps.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Targeted property treatments', body: ['Assess affected indoor and outdoor areas.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Preparation & follow-up', body: ['Advice on household preparation and next steps.'] }
           ]
         }
       ]
@@ -60,7 +60,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why Flea and Tick Problems Need Attention',
+      title: 'Why flea and tick problems need attention',
       blocks: [
         {
           type: 'cards',
@@ -77,11 +77,11 @@ export const page: PageContent = {
             }
           ]
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Our Flea and Tick Management Methods',
+      id: 'methods', title: 'Our flea and tick management methods',
       blocks: [
         {
           type: 'cards',
@@ -108,7 +108,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Flea & Tick Control Process – What’s Included',
+      id: 'process', title: 'What’s included in our flea & tick control process',
       blocks: [
         { type: 'text', text: 'Environmental flea treatment cannot replace appropriate veterinary parasite care.' },
         {
@@ -141,12 +141,12 @@ export const page: PageContent = {
               }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Flea & Tick Control Pricing Melbourne',
+      id: 'pricing', title: 'Flea & tick control pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -164,7 +164,7 @@ export const page: PageContent = {
             '**Service scope** Any return visit depends on the pest, activity and proposed treatment; we will explain the plan before booking.',
             'Your price depends on the property, infestation and treatment required and is confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -210,7 +210,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Prepare pet areas for a flea visit.',
+      id: 'preparation', title: 'Prepare pet areas for a flea visit',
       blocks: [
         {
           type: 'text',
@@ -244,7 +244,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Reduce future fleas and outdoor tick exposure.',
+          type: 'panel', title: 'Reduce future fleas and outdoor tick exposure',
           body: [
             [
               '**Maintain veterinary parasite care:** Maintain appropriate pet parasite prevention.',
@@ -278,7 +278,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'How to recognise flea and tick concerns.',
+      title: 'How to recognise flea and tick concerns',
       blocks: [
         { type: 'text', text: 'Recurring fleas near pet bedding or carpets and suspected ticks are reasons to seek identification and advice.' },
         {
@@ -362,10 +362,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We provide residential and commercial flea & tick control throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.'
+          text: 'We provide residential and commercial flea & tick control throughout metropolitan Melbourne.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -421,15 +421,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Flea & Tick Control Quote',
+    title: 'Request a flea & tick control quote',
     text: ['Tell us whether you have found fleas or ticks, where activity occurs and whether there are pets at the property.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Flea & Tick Control'

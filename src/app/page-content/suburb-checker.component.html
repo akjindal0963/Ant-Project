@@ -1,0 +1,51 @@
+<div class="checker" [class.with-map]="map">
+  <form role="search" (ngSubmit)="check()">
+    @if (opensPage) {<ng-content />} @else if (map) {<h2>Do we service your suburb?</h2>} @else {<h3>Do we service your suburb?</h3>}
+    <p class="reach">We provide pest control across metropolitan Melbourne, including the western, northern, eastern, south-eastern and inner suburbs. Enter your suburb or postcode to check.</p>
+    <label for="suburb-search">Suburb or postcode</label>
+    <div class="search-row">
+      <input id="suburb-search" name="suburbSearch" type="search" list="suburb-suggestions" maxlength="55" autocomplete="off" enterkeyhint="search"
+        placeholder="e.g. Altona North or 3025" [ngModel]="query" (ngModelChange)="suggest($event)">
+      <button type="submit">Check coverage</button>
+    </div>
+    <datalist id="suburb-suggestions">@for (option of suggestions; track option) {<option [value]="option"></option>}</datalist>
+
+    <div class="suburb-result" role="status">
+      @switch (answer) {
+        @case ('yes') {
+          <strong>Yes, we service {{ heading }}</strong>
+          @if (found.length > 1) {
+            <ul>@for (suburb of found; track suburb.name) {<li>@if (suburb.slug) {<a [routerLink]="['/service-areas', suburb.slug]">{{ suburb.name }}</a>} @else {<span>{{ suburb.name }}</span>}</li>}</ul>
+          }
+          <p>Request a personalised pest control quote for your property. Appointment availability depends on your pest problem and preferred date. For outer metropolitan localities, we will confirm coverage for your exact address.</p>
+        }
+        @case ('which') {
+          <strong>Which suburb do you mean?</strong>
+          <ul>@for (suburb of found; track suburb.name) {<li><button type="button" (click)="choose(suburb)">{{ suburb.name }} {{ suburb.postcodes[0] }}</button></li>}</ul>
+        }
+        @case ('unfinished') {
+          <strong>Enter all four digits of the postcode</strong>
+          <p>You can also search by the name of your suburb.</p>
+        }
+        @case ('unsure') {
+          <strong>Please confirm coverage for {{ heading }}</strong>
+          <p>We couldn’t confirm this suburb automatically. Contact us and we’ll check service availability for your address.</p>
+        }
+        @case ('offline') {
+          <strong>The suburb list didn’t load</strong>
+          <p>Check your connection and search again, or call us and we’ll confirm coverage for your address.</p>
+        }
+      }
+      @if (answer === 'yes' || answer === 'unsure' || answer === 'offline') {
+        <p class="suburb-next">
+          <a [contentLink]="quoteLink">{{ answer === 'yes' ? 'Get a free quote' : 'Request a free quote' }}</a>
+          <a href="tel:+61406161308">Call 0406 161 308</a>
+          @if (found.length === 1 && found[0].slug) {<a [routerLink]="['/service-areas', found[0].slug]">Pest control in {{ found[0].name }}</a>}
+        </p>
+      }
+    </div>
+
+    <p class="suburb-source">Appointment times and specialist treatments are subject to confirmation. Locality reference: <a contentLink="https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-admin">Vicmap</a>.@if (map) { Each dot on the map is a suburb we service.}</p>
+  </form>
+  @if (map) {<app-coverage-map [found]="answer === 'yes' ? found : []" [choosable]="true" (choose)="choose($event)" />}
+</div>

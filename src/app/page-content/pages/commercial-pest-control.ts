@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 5, label: 'Commercial Pest Control', title: 'Commercial pest control Melbourne',
+  label: 'Commercial pest control', title: 'Commercial pest control Melbourne',
   seoTitle: 'Commercial pest control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Targeted pest management for Melbourne businesses, planned around your premises and operations.',
   hero: {
@@ -134,7 +134,7 @@ export const page: PageContent = {
           text: 'Choose the appropriate service for your premises, from targeted pest treatments to preventative monitoring and management.'
         },
         {
-          type: 'group', label: 'Workplace and facility protection', title: 'General commercial pest control',
+          type: 'group', title: 'General commercial pest control',
           text: 'Target common pests around work areas, entrances, staff facilities and storage.',
           links: [
             { label: 'Ant control', href: '/services/ant-control', text: 'Recurring trails and likely sources around kitchens and entrances.' },
@@ -149,7 +149,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'group', label: 'Property and stock protection', title: 'Rodents and timber pests',
+          type: 'group', title: 'Rodents and timber pests',
           text: 'Assess activity that can affect stock, access points and timber structures.',
           links: [
             {
@@ -162,7 +162,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'group', label: 'Targeted pest management', title: 'Specialist indoor treatments',
+          type: 'group', title: 'Specialist indoor treatments',
           text: 'Specific pests may need dedicated preparation, access arrangements or repeat visits.',
           links: [
             { label: 'Bed bug treatment', href: '/services/bed-bug-control', text: 'Accommodation and shared facility enquiries.' },
@@ -172,7 +172,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'group', label: 'Premises and surrounding areas', title: 'Outdoor and specialist enquiries',
+          type: 'group', title: 'Outdoor and specialist enquiries',
           text: 'We confirm legal requirements, service suitability and specialist availability before booking.',
           links: [
             { label: 'Wasp nest management', href: '/services/wasp-control', text: 'Assessment around entrances and outdoor customer areas.' },
@@ -218,7 +218,7 @@ export const page: PageContent = {
               body: ['Discuss service records, findings, preventative recommendations and any adjustments or follow-up requirements.']
             }
           ],
-          numbered: true
+          steps: true
         },
         {
           type: 'actions',
@@ -307,10 +307,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Upfront Pricing', body: ['We confirm the treatment inclusions, price and relevant preparation before proceeding.'] },
-            { title: 'Business-Conscious Treatments', body: ['We plan around staff, customers, food handling, sensitive areas and site access.'] },
+            { title: 'Upfront pricing', body: ['We confirm the treatment inclusions, price and relevant preparation before proceeding.'] },
+            { title: 'Business-conscious treatments', body: ['We plan around staff, customers, food handling, sensitive areas and site access.'] },
             {
-              title: 'Prevention & Follow-up Support',
+              title: 'Prevention & follow-up support',
               body: ['We explain prevention advice and any recommended monitoring or further visits. Follow-up inclusions depend on your agreed quote.']
             }
           ],
@@ -347,7 +347,7 @@ export const page: PageContent = {
         },
         { type: 'text', text: 'Tell us what your business needs so we can discuss a suitable service and quotation.' },
         {
-          type: 'panel', label: 'Commercial pest management', title: 'Tailored quotation',
+          type: 'panel', title: 'Tailored commercial quotation',
           body: ['One-off treatment or an ongoing service programme, based on the actual requirements of your premises.'],
           actions: [{ label: 'Get a free commercial quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -419,14 +419,10 @@ export const page: PageContent = {
           type: 'text',
           text: 'We provide residential and commercial pest control throughout metropolitan Melbourne, subject to service availability.'
         },
-        { type: 'areas' },
-        {
-          type: 'links',
-          links: [{ label: 'View all service areas', href: '/content/service-areas' }, { label: 'Search your suburb', href: '#suburb-checker' }]
-        }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
-    },
-    { blocks: [{ type: 'suburb-checker' }] }
+    }
   ],
   quote: {
     title: 'Protect your business with a tailored pest management plan',

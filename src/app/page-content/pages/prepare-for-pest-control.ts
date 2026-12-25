@@ -2,7 +2,7 @@ import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
   label: 'Preparing for pest control', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
-  title: 'How to Prepare for Pest Control', seoTitle: 'How to Prepare for Pest Control | A1 Termite & Pest Control',
+  title: 'How to prepare for pest control', seoTitle: 'How to Prepare for Pest Control | A1 Termite & Pest Control',
   metaDescription: 'Use A1\'s pest control preparation and aftercare checklist for Melbourne homes and businesses, including food, children, pets and pest-specific precautions.',
   hero: {
     lead: 'Prepare your property, protect sensitive occupants and know what to expect before and after a pest control appointment.',

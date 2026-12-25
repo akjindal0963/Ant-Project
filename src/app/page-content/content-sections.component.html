@@ -1,102 +1,115 @@
 @for (section of sections; track $index) {
-  <section class="content-section" [attr.id]="section.id ?? null">
+  <section class="page-section" [class.wide]="isWide(section)" [attr.id]="section.id ?? null">
     @if (section.title) {<h2>{{ section.title }}</h2>}
-    @for (block of section.blocks; track $index) {
-      @switch (block.type) {
-        @case ('text') {
-          <p class="copy-paragraph"><app-rich-text [text]="block.text" /></p>
-        }
-        @case ('subheading') {
-          <h3 class="copy-subheading">{{ block.text }}</h3>
-        }
-        @case ('list') {
-          <ul class="copy-list">@for (item of block.items; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>
-        }
-        @case ('cards') {
-          <div class="content-cards" [class.three]="block.columns === 3">
-            @for (card of block.cards; track i; let i = $index) {
-              <article class="content-card">
-                @if (block.numbered) {<span class="card-number" aria-hidden="true">{{ i < 9 ? '0' : '' }}{{ i + 1 }}</span>}
-                <h3>{{ card.title }}</h3>
-                @for (part of card.body; track $index) {
-                  @if (isList(part)) {<ul>@for (item of part; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>} @else {<p><app-rich-text [text]="part" /></p>}
-                }
-                @if (card.more; as more) {
-                  <details><summary>{{ more.label }}<span aria-hidden="true">+</span></summary>@for (text of more.text; track $index) {<p><app-rich-text [text]="text" /></p>}</details>
-                }
-                @if (card.links) {
-                  <div class="card-links" [class.stacked]="card.links.length > 2">@for (link of card.links; track $index) {<a [contentLink]="target(link)">{{ link.label }} @if (!isPhone(link)) {<span aria-hidden="true">↗</span>}</a>}</div>
-                }
-              </article>
+    <div class="section-body">
+      @for (block of section.blocks; track $index) {
+        @switch (block.type) {
+          @case ('text') {
+            <p class="copy"><app-rich-text [text]="block.text" /></p>
+          }
+          @case ('subheading') {
+            <h3 class="copy-heading">{{ block.text }}</h3>
+          }
+          @case ('list') {
+            <ul class="copy-list">@for (item of block.items; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>
+          }
+          @case ('cards') {
+            @if (block.steps) {
+              <ol class="rows">@for (card of block.cards; track $index) {<li><ng-container *ngTemplateOutlet="entry; context: { $implicit: card }" /></li>}</ol>
+            } @else {
+              <div class="entries" [class.three]="block.columns === 3">
+                @for (card of block.cards; track $index) {<article><ng-container *ngTemplateOutlet="entry; context: { $implicit: card }" /></article>}
+              </div>
             }
-          </div>
-        }
-        @case ('panel') {
-          <div class="content-panel" [class.dark]="block.tone === 'dark'" [attr.id]="block.id ?? null">
-            <div>
-              @if (block.label) {<p class="panel-label">{{ block.label }}</p>}
-              @if (block.title) {<h3>{{ block.title }}</h3>}
-              @if (block.price) {<strong class="panel-price">{{ block.price }}</strong>}
-              @for (part of block.body; track $index) {
-                @if (isList(part)) {<ul>@for (item of part; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>} @else {<p><app-rich-text [text]="part" /></p>}
+          }
+          @case ('panel') {
+            <div class="panel" [class.on-dark]="block.tone === 'dark'" [attr.id]="block.id ?? null">
+              <div>
+                @if (block.title) {<h3>{{ block.title }}</h3>}
+                @if (block.price) {<p class="panel-price">{{ block.price }}</p>}
+                <ng-container *ngTemplateOutlet="parts; context: { $implicit: block.body }" />
+              </div>
+              @if (block.actions) {<ng-container *ngTemplateOutlet="buttons; context: { $implicit: block.actions }" />}
+            </div>
+          }
+          @case ('actions') {
+            <ng-container *ngTemplateOutlet="buttons; context: { $implicit: block.links }" />
+          }
+          @case ('links') {
+            <nav class="page-links" [class.titled]="block.label" [attr.aria-label]="block.label ?? section.title ?? null">
+              @if (block.label) {<h2>{{ block.label }}</h2>}
+              <div>@for (link of block.links; track $index) {<a class="text-link" [contentLink]="target(link)">{{ link.label }}</a>}</div>
+            </nav>
+          }
+          @case ('group') {
+            <div class="service-group">
+              <h3>{{ block.title }}</h3>
+              <p>{{ block.text }}</p>
+              <div class="entries">
+                @for (link of block.links; track link.href) {<a class="link-entry" [contentLink]="link.href"><strong>{{ link.label }}</strong><span>{{ link.text }}</span></a>}
+              </div>
+            </div>
+          }
+          @case ('other-services') {
+            <div class="entries services">
+              @for (service of otherServices; track service.slug) {
+                <a class="link-entry" [contentLink]="'/services/' + service.slug">
+                  <svg class="pest" aria-hidden="true"><use [attr.href]="'/assets/pests.svg#' + service.slug"/></svg>
+                  <strong>{{ service.title }}</strong><span>{{ service.text }}</span>
+                </a>
               }
             </div>
-            @if (block.actions) {
-              <div class="copy-cta">@for (link of block.actions; track $index) {<a [class]="isPhone(link) ? 'call-action' : 'primary-action'" [contentLink]="target(link)">{{ link.label }} @if (!isPhone(link)) {<span aria-hidden="true">↗</span>}</a>}</div>
-            }
-          </div>
-        }
-        @case ('actions') {
-          <div class="copy-cta">@for (link of block.links; track $index) {<a [class]="isPhone(link) ? 'call-action' : 'primary-action'" [contentLink]="target(link)">{{ link.label }} @if (!isPhone(link)) {<span aria-hidden="true">↗</span>}</a>}</div>
-        }
-        @case ('links') {
-          <nav class="location-shortcuts" [attr.aria-label]="block.label ?? section.title ?? null">
-            @if (block.label) {<span class="shortcuts-label">{{ block.label }}</span>}
-            @for (link of block.links; track $index) {<a [contentLink]="target(link)">{{ link.label }}</a>}
-          </nav>
-        }
-        @case ('group') {
-          <div class="content-group">
-            <p class="panel-label">{{ block.label }}</p>
-            <h3>{{ block.title }}</h3>
-            <p>{{ block.text }}</p>
-            <div class="link-cards">
-              @for (link of block.links; track link.href) {<a class="link-card" [contentLink]="link.href"><strong>{{ link.label }}</strong><span class="link-text">{{ link.text }}</span><span class="link-arrow" aria-hidden="true">↗</span></a>}
-            </div>
-          </div>
-        }
-        @case ('other-services') {
-          <div class="link-cards three">
-            @for (link of otherServices; track link.href) {<a class="link-card" [contentLink]="link.href"><strong>{{ link.label }}</strong><span class="link-text">{{ link.text }}</span><span class="link-more">Explore service <span aria-hidden="true">↗</span></span></a>}
-            <a class="link-card" contentLink="/services"><strong>All Pest Control Services</strong><span class="link-text">Explore the complete service directory and find the right treatment for your property.</span><span class="link-more">Explore all services <span aria-hidden="true">↗</span></span></a>
-          </div>
-        }
-        @case ('table') {
-          <table class="content-table">
-            <thead><tr>@for (column of block.columns; track $index) {<th scope="col">{{ column }}</th>}</tr></thead>
-            <tbody>
-              @for (row of block.rows; track $index) {
-                <tr><th scope="row"><app-rich-text [text]="row.label" />@if (row.note) {<small>{{ row.note }}</small>}</th><td>{{ row.value }}</td></tr>
+            <div class="actions"><a class="button outline" contentLink="/services">All pest control services</a></div>
+          }
+          @case ('table') {
+            <table>
+              <thead><tr>@for (column of block.columns; track $index) {<th scope="col">{{ column }}</th>}</tr></thead>
+              <tbody>
+                @for (row of block.rows; track $index) {
+                  <tr><th scope="row"><app-rich-text [text]="row.label" />@if (row.note) {<small>{{ row.note }}</small>}</th><td>{{ row.value }}</td></tr>
+                }
+              </tbody>
+            </table>
+          }
+          @case ('faqs') {
+            <div class="faq">
+              @for (faq of block.items; track $index) {
+                <details><summary>{{ faq.question }}</summary>@for (text of faq.answer; track $index) {<p><app-rich-text [text]="text" /></p>}</details>
               }
-            </tbody>
-          </table>
-        }
-        @case ('faqs') {
-          @for (faq of block.items; track $index) {
-            <details class="copy-faq"><summary>{{ faq.question }}<span aria-hidden="true">+</span></summary>@for (text of faq.answer; track $index) {<p><app-rich-text [text]="text" /></p>}</details>
+            </div>
+          }
+          @case ('areas') {
+            <app-service-area-links />
+          }
+          @case ('certifications') {
+            <app-certifications />
+          }
+          @case ('suburb-checker') {
+            <app-suburb-checker id="suburb-checker" [quoteLink]="quoteLink" />
           }
         }
-        @case ('areas') {
-          <app-service-area-links />
-          @if (slug !== 'service-areas') {<p class="all-areas"><a contentLink="/content/service-areas">Explore all Melbourne locations <span aria-hidden="true">↗</span></a></p>}
-        }
-        @case ('certifications') {
-          <app-certifications />
-        }
-        @case ('suburb-checker') {
-          <app-suburb-checker id="suburb-checker" [quoteLink]="quoteLink" />
-        }
       }
-    }
+    </div>
   </section>
 }
+
+<ng-template #entry let-card>
+  <h3>{{ card.title }}</h3>
+  <ng-container *ngTemplateOutlet="parts; context: { $implicit: card.body }" />
+  @if (card.more; as more) {
+    <details><summary>{{ more.label }}</summary>@for (text of more.text; track $index) {<p><app-rich-text [text]="text" /></p>}</details>
+  }
+  @if (card.links) {
+    <div class="entry-links">@for (link of card.links; track $index) {<a class="text-link" [contentLink]="target(link)">{{ link.label }}</a>}</div>
+  }
+</ng-template>
+
+<ng-template #parts let-body>
+  @for (part of body; track $index) {
+    @if (isList(part)) {<ul>@for (item of part; track $index) {<li><app-rich-text [text]="item" /></li>}</ul>} @else {<p><app-rich-text [text]="part" /></p>}
+  }
+</ng-template>
+
+<ng-template #buttons let-links>
+  <div class="actions">@for (link of links; track $index) {<a class="button" [class.outline]="isPhone(link)" [contentLink]="target(link)">{{ link.label }}</a>}</div>
+</ng-template>

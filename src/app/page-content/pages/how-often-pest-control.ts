@@ -2,7 +2,7 @@ import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
   label: 'How often to arrange pest control', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
-  title: 'How Often Should You Get Pest Control?', seoTitle: 'How Often Should You Get Pest Control? | A1 Termite & Pest Control',
+  title: 'How often should you get pest control?', seoTitle: 'How Often Should You Get Pest Control? | A1 Termite & Pest Control',
   metaDescription: 'Compare practical pest control review intervals for Melbourne homes, higher-risk properties, commercial sites and termite inspections, with seasonal advice.',
   hero: {
     lead: 'Understand when a one-off service, a regular inspection or an ongoing pest management plan may be appropriate.',
@@ -30,7 +30,7 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'Termite inspection guidance: [Victorian building authority\'s termite guide](https://www.vba.vic.gov.au/consumers/guides/termites). Food businesses: [Food Standards Australia New Zealand — controlling pests](https://www.foodstandards.gov.au/business/food-safety/pests). General pest review examples are indicative recommendations, not regulatory intervals.'
+          text: 'Termite inspection guidance: [Victorian building authority\'s termite guide](https://www.vba.vic.gov.au/consumers/guides/termites). Food businesses: [Food Standards Australia New Zealand on controlling pests](https://www.foodstandards.gov.au/business/food-safety/pests). General pest review examples are indicative recommendations, not regulatory intervals.'
         }
       ]
     },

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { CoverageMapComponent } from '../page-content/coverage-map.component';
 import { QuoteContent } from '../page-content/page-content.model';
 import { QuoteSectionComponent } from '../page-content/quote-section.component';
 import { RichTextComponent } from '../page-content/rich-text.component';
@@ -8,14 +9,14 @@ import { SuburbCheckerComponent } from '../page-content/suburb-checker.component
 import { PageHeadService } from '../page-head.service';
 import { LocationCard, LocationFaq, localServices, serviceAreas, ServiceArea, settings } from './locations.data';
 
-type LocalService = { title: string; text: string; path: string; link: string };
+type LocalService = { slug: string; title: string; text: string; path: string };
 
 @Component({
   selector: 'app-location-page',
   standalone: true,
-  imports: [RouterLink, QuoteSectionComponent, RichTextComponent, ServiceAreaLinksComponent, SuburbCheckerComponent],
+  imports: [RouterLink, CoverageMapComponent, QuoteSectionComponent, RichTextComponent, ServiceAreaLinksComponent, SuburbCheckerComponent],
   templateUrl: './location-page.component.html',
-  styleUrl: './locations.component.scss'
+  styleUrl: './location-page.component.scss'
 })
 export class LocationPageComponent {
   area?: ServiceArea;
@@ -37,19 +38,19 @@ export class LocationPageComponent {
     { title: 'Commercial pest control', text: 'Discuss one-off pest problems or ongoing pest management that considers your operating requirements.', bullets: ['Restaurants and cafes', 'Offices and retail stores', 'Warehouses', 'Schools and childcare facilities'], action: 'Request a commercial quote' }
   ];
   readonly steps = [
-    ['1. Tell us about the pest', 'Share the signs you have noticed, property type and any access or safety concerns.'],
-    ['2. Assess the property', 'Assess relevant accessible areas and discuss pest activity, entry points and treatment options.'],
-    ['3. Confirm the scope and quote', 'Discuss proposed treatment, preparation, precautions and price before work begins.'],
-    ['4. Treatment and prevention', 'Carry out the agreed treatment and explain aftercare, prevention and recommended follow-up.']
+    ['Tell us about the pest', 'Share the signs you have noticed, property type and any access or safety concerns.'],
+    ['Assess the property', 'Assess relevant accessible areas and discuss pest activity, entry points and treatment options.'],
+    ['Confirm the scope and quote', 'Discuss proposed treatment, preparation, precautions and price before work begins.'],
+    ['Treatment and prevention', 'Carry out the agreed treatment and explain aftercare, prevention and recommended follow-up.']
   ];
   readonly reasons = [
-    ['Targeted Pest Treatments', 'Treatment matched to your pest problem and property.'],
-    ['Upfront Pricing', 'Understand the treatment scope and price before work begins.'],
-    ['Flexible Appointments', 'Same-day and weekend options, subject to availability.'],
-    ['Prevention & Follow-up Support', 'Advice to reduce recurrence and discuss next steps where required.'],
+    ['Targeted pest treatments', 'Treatment matched to your pest problem and property.'],
+    ['Upfront pricing', 'Understand the treatment scope and price before work begins.'],
+    ['Flexible appointments', 'Same-day and weekend options, subject to availability.'],
+    ['Prevention & follow-up support', 'Advice to reduce recurrence and discuss next steps where required.'],
     ['Residential and commercial services', 'Solutions suited to homes, rental properties and businesses.'],
     ['Insurance documentation', 'Ask about applicable insurance documentation before booking.'],
-    ['Licensed Local Technicians', 'Local pest control with a professional, methodical approach.'],
+    ['Licensed local technicians', 'Local pest control with a professional, methodical approach.'],
     ['Clear safety instructions', 'We explain treatment preparation, precautions and re-entry requirements before work begins.'],
     ['Ongoing pest management', 'Discuss scheduled pest management suited to your property and business requirements.']
   ];
@@ -79,8 +80,7 @@ export class LocationPageComponent {
     this.nearbyAreas = area.nearby.map(slug => serviceAreas.find(item => item.slug === slug)!);
 
     const services = localServices.map(({ slug, title, text, local }) => ({
-      slug, text, path: '/services/' + slug, link: 'Explore ' + title.charAt(0).toLowerCase() + title.slice(1),
-      title: local ? `${title} in ${name}` : title
+      slug, text, path: '/services/' + slug, title: local ? `${title} in ${name}` : title
     }));
     const first = ['general-pest-control', ...setting.services];
     this.priorityServices = first.map(slug => services.find(service => service.slug === slug)!);

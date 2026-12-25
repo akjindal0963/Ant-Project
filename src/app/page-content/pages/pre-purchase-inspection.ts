@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 24, label: 'Pre-purchase Timber Pest Inspections', title: 'Pre-Purchase Timber Pest Inspection Melbourne',
+  label: 'Pre-purchase timber pest inspections', title: 'Pre-purchase timber pest inspection Melbourne',
   seoTitle: 'Pre-Purchase Timber Pest Inspection Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Pre-purchase timber pest inspections for Melbourne properties, with a clearly agreed inspection scope, limitations and reporting.',
   hero: {
@@ -16,13 +16,13 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Buyer-Focused Service', body: ['Discuss property details, purchase deadlines, access and any known timber pest history.'] },
+            { title: 'Buyer-focused service', body: ['Discuss property details, purchase deadlines, access and any known timber pest history.'] },
             {
-              title: 'Clear Inspection Scope & Pricing',
+              title: 'Clear inspection scope & pricing',
               body: ['Confirm price, inspector authorisation, applicable standard, accessible areas, report scope and limitations before booking.']
             },
             {
-              title: 'Findings & Next Steps',
+              title: 'Findings & next steps',
               body: ['If activity or conducive conditions are identified, discuss further investigation or treatment with an appropriately qualified provider.'],
               links: [{ label: 'Termite inspections', href: '/services/termite-inspections' }]
             }
@@ -112,7 +112,7 @@ export const page: PageContent = {
             },
             { title: 'Review the report', body: ['Discuss findings, limitations, recommended further assessment and any treatment options.'] }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
@@ -185,12 +185,9 @@ export const page: PageContent = {
     {
       title: 'Pest control service areas across Melbourne',
       blocks: [
-        { type: 'text', text: 'Explore our 32 local service pages, grouped by Melbourne region.' },
-        { type: 'areas' },
-        {
-          type: 'links',
-          links: [{ label: 'View all service areas', href: '/content/service-areas' }, { label: 'Search your suburb', href: '#suburb-checker' }]
-        }
+        { type: 'text', text: 'Search your suburb or postcode, or explore our local service pages by region.' },
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -204,7 +201,6 @@ export const page: PageContent = {
         }
       ]
     },
-    { blocks: [{ type: 'suburb-checker' }] },
     {
       title: 'Related timber pest services and advice',
       blocks: [

@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 6, label: 'Ant Control', title: 'Professional ant control Melbourne',
+  label: 'Ant control', title: 'Professional ant control Melbourne',
   seoTitle: 'Ant Control Melbourne | Professional Ant Treatments | A1',
   metaDescription: 'Get recurring ants under control with Melbourne pest control services. Professional ant baiting, nest treatments and flexible appointments. Get a free quote.',
   hero: {
@@ -11,7 +11,7 @@ export const page: PageContent = {
       label: 'Treatment pricing', value: 'Personalised quote',
       note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
     },
-    points: ['Residential & commercial', 'Free personalised quotes'], call: 'Call now · 0406 161 308'
+    points: ['Residential & commercial', 'Free personalised quotes']
   },
   sections: [
     {
@@ -20,10 +20,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Targeted Ant Treatments', body: ['Focus on ant trails, nests and colonies.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Prevention & Follow-up Support', body: ['Advice to reduce recurring ant activity.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Targeted ant treatments', body: ['Focus on ant trails, nests and colonies.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Prevention & follow-up support', body: ['Advice to reduce recurring ant activity.'] }
           ]
         }
       ]
@@ -86,7 +86,7 @@ export const page: PageContent = {
           ],
           columns: 3
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
@@ -124,7 +124,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Our ant control process – what’s included',
+      id: 'process', title: 'What’s included in our ant control process',
       blocks: [
         {
           type: 'text',
@@ -154,12 +154,12 @@ export const page: PageContent = {
             },
             { title: 'Follow-up support', body: ['Assess whether further monitoring or treatment is required and explain the next steps.'] }
           ],
-          numbered: true
+          steps: true
         },
         { type: 'text', text: 'Treatment methods and inclusions depend on the infestation and agreed quotation.' },
         {
           type: 'actions',
-          links: [{ label: 'Get Your Free Ant Control Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          links: [{ label: 'Get your free ant control quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -179,7 +179,7 @@ export const page: PageContent = {
             ],
             '*Selected general pest treatments. Your ant treatment price will be confirmed before work begins.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -278,7 +278,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'species', title: 'Know the ants around your property.',
+      id: 'species', title: 'Know the ants around your property',
       blocks: [
         {
           type: 'text',
@@ -407,10 +407,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We provide residential and commercial ant control throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.'
+          text: 'We provide residential and commercial ant control throughout metropolitan Melbourne.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -466,18 +466,18 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'A clear next step starts here.',
+    title: 'A clear next step starts here',
     text: [
       'Pest control from $180. Get a quote for your property.',
       'Tell us where you are seeing ants and what you have tried so far. We will talk you through the next step and arrange a suitable treatment quote for your Melbourne home or business.'
     ],
-    small: ['Free personalised quotes · Metropolitan Melbourne', 'Appointments subject to availability.'],
-    asideTitle: 'Tell us where ants are appearing.',
+    small: ['Free personalised quotes across metropolitan Melbourne.', 'Appointments subject to availability.'],
+    asideTitle: 'Tell us where ants are appearing',
     aside: [
       'We’ll discuss your site, explain the next step and confirm your quote before treatment.',
       'Use the short form on this page, or call to talk through the problem.'
     ],
-    formTitle: 'Tell us what’s happening.', formText: 'Leave your details and we’ll contact you to discuss your ant problem.',
+    formTitle: 'Tell us what’s happening', formText: 'Leave your details and we’ll contact you to discuss your ant problem.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We’ll use your details to respond to this enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Ant Control'

@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 30, label: 'Terms and Conditions', title: 'Service Terms and Conditions',
+  label: 'Terms and conditions', title: 'Service terms and conditions',
   seoTitle: 'Service Terms & Conditions | A1 Termite & Pest Control',
   metaDescription: 'General service terms covering quotations, access, treatment preparation, follow-up and consumer rights for A1 pest control services.',
   hero: {},
@@ -15,7 +15,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Quotations and Scope',
+      title: 'Quotations and scope',
       blocks: [
         {
           type: 'text',
@@ -24,7 +24,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Appointments and Access',
+      title: 'Appointments and access',
       blocks: [
         {
           type: 'text',
@@ -33,7 +33,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Treatment Preparation and Results',
+      title: 'Treatment preparation and results',
       blocks: [
         {
           type: 'text',
@@ -42,7 +42,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Inspection Limitations and Follow-up',
+      title: 'Inspection limitations and follow-up',
       blocks: [
         {
           type: 'text',
@@ -51,7 +51,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Payments and Concerns',
+      title: 'Payments and concerns',
       blocks: [
         {
           type: 'text',

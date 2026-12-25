@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 28, label: 'Contact Us', title: 'Contact Us',
+  label: 'Contact us', parent: null, title: 'Contact us',
   seoTitle: 'Contact A1 Termite & Pest Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Contact A1 for pest control enquiries, personalised quotes and service availability across metropolitan Melbourne.',
   hero: {
@@ -29,7 +29,7 @@ export const page: PageContent = {
             {
               title: 'Check your service area',
               body: ['We service metropolitan Melbourne, subject to appointment and specialist service availability.'],
-              links: [{ label: 'Search your suburb', href: '#suburb-checker' }, { label: 'Explore all 32 suburb pages', href: '/content/service-areas' }]
+              links: [{ label: 'Search your suburb', href: '#suburb-checker' }, { label: 'Browse suburbs by region', href: '/content/service-areas' }]
             }
           ],
           columns: 3
@@ -83,7 +83,7 @@ export const page: PageContent = {
               body: ['Once the scope and quote are accepted, we coordinate a suitable service time and next steps.']
             }
           ],
-          columns: 3, numbered: true
+          columns: 3, steps: true
         }
       ]
     },

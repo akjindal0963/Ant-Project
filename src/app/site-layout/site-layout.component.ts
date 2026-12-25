@@ -5,6 +5,7 @@ import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
 import { abn, licenceNumber } from '../business-details';
 import { serviceGroups, serviceList } from '../service-page/service-list';
 import { areaList, serviceAreaGroups } from '../locations/area-list';
+import { loadSuburbs, matchingSuburbs, readSearch, simplify, Suburb } from '../page-content/suburb-search';
 import { filter, Subscription } from 'rxjs';
 import { commercialPages, DirectoryLink, resourcePages } from './menu-pages';
 import { MenuVisibility } from './menu-visibility';
@@ -13,9 +14,8 @@ type NavigationLink = {
   label: string;
   /** Links without a path open the directory of the same name. */
   path?: string;
-  /** Shown as a picture tile in the mobile menu. The other links are rows with an icon. */
+  /** Shown as a picture tile in the mobile menu. The other links are rows. */
   photo?: string;
-  icon?: string;
 };
 type Directory = {
   title: string;
@@ -55,13 +55,13 @@ const directories: Directory[] = [
     }))
   },
   {
-    title: 'Locations', all: 'All Melbourne service areas', path: '/content/service-areas', prompt: 'Search by suburb',
+    title: 'Locations', all: 'All Melbourne service areas', path: '/content/service-areas', prompt: 'Search suburb or postcode',
     groups: serviceAreaGroups.map(region => ({
       title: region,
       short: { 'Western suburbs': 'West', 'Northern suburbs': 'North', 'Eastern suburbs': 'East',
         'South-eastern suburbs': 'South east', 'Inner Melbourne': 'Inner' }[region],
       links: areaList.filter(area => area.region === region).map(area => ({
-        label: area.name, path: '/service-areas/' + area.slug, keywords: region
+        label: area.name, path: '/service-areas/' + area.slug, keywords: region, postcode: area.postcode
       })).sort((a, b) => a.label.localeCompare(b.label))
     }))
   },
@@ -88,7 +88,7 @@ const footerGroups: { title: string; links: { label: string; path: string; fragm
     { label: 'End-of-lease pest control', path: '/services/end-of-lease-pest-control' },
     { label: 'View all 19 services', path: '/services' }
   ] },
-  { title: 'Commercial pest control', links: [
+  { title: 'Commercial', links: [
     { label: 'Restaurants and cafes', path: '/services/commercial-restaurant-pest-control' },
     { label: 'Childcare centres', path: '/services/commercial-childcare-pest-control' },
     { label: 'Warehouses and logistics', path: '/services/commercial-warehouse-pest-control' },
@@ -107,17 +107,16 @@ const footerGroups: { title: string; links: { label: string; path: string; fragm
     { label: 'About us', path: '/about' },
     { label: 'Contact us', path: '/contact' },
     { label: 'Request a quote', path: '/content/contact-us', fragment: 'quote' },
+    { label: 'Service areas', path: '/content/service-areas' },
     { label: 'Privacy policy', path: '/privacy-policy' },
-    { label: 'Terms & Conditions', path: '/terms' },
+    { label: 'Terms & conditions', path: '/terms' },
     { label: 'Image credits', path: '/image-credits' }
-  ] },
-  { title: 'Service areas', links: [{ label: 'View all 32 service areas', path: '/content/service-areas' }] }
+  ] }
 ];
 
 @Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
 export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
-  private revealObserver?: IntersectionObserver;
-  private revealFrame = 0;
+  private quoteFrame = 0;
   private lastPage?: string;
   private pageChanged = false;
   /** Pages without a quote form of their own send visitors to the contact page. */
@@ -140,7 +139,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
         const page = this.router.url.split(/[?#]/)[0];
         this.pageChanged = page !== this.lastPage;
         this.lastPage = page;
-        if (this.pageChanged) this.schedulePageReveal();
+        if (this.pageChanged) this.lookForQuote();
       });
     this.navigationSubscription.add(this.router.events.subscribe(event => {
       // The first navigation began before this component existed.
@@ -168,7 +167,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
     this.navigationSubscription.add(() => desktop.removeEventListener('change', this.onBreakpoint));
     window.visualViewport?.addEventListener('resize', this.fitResults);
     this.navigationSubscription.add(() => window.visualViewport?.removeEventListener('resize', this.fitResults));
-    this.schedulePageReveal();
+    this.lookForQuote();
   }
 
   private readonly onBreakpoint = () => this.closeNavMenus();
@@ -178,60 +177,20 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
     if (!this.inBrowser) return;
     cancelAnimationFrame(this.fitFrame);
     this.markerObserver?.disconnect();
-    this.revealObserver?.disconnect();
     this.menu.open.set(false);
-    if (this.revealFrame) cancelAnimationFrame(this.revealFrame);
+    cancelAnimationFrame(this.quoteFrame);
   }
 
-  private schedulePageReveal(): void {
+  /** Once the new page is drawn. */
+  private lookForQuote(): void {
     if (!this.inBrowser) return;
-    if (this.revealFrame) cancelAnimationFrame(this.revealFrame);
-    // These observers update DOM styles only. Scrolling should not recheck forms and routes.
-    this.zone.runOutsideAngular(() => {
-      this.revealFrame = requestAnimationFrame(() => {
-        this.revealFrame = 0;
-        this.checkForQuote();
-        this.watchPageContent();
-      });
-    });
+    cancelAnimationFrame(this.quoteFrame);
+    this.zone.runOutsideAngular(() => this.quoteFrame = requestAnimationFrame(() => this.checkForQuote()));
   }
 
   private checkForQuote(): void {
     const found = !!this.document.getElementById('quote');
     if (found !== this.pageHasQuote) this.zone.run(() => this.pageHasQuote = found);
-  }
-
-  private watchPageContent(): void {
-    this.revealObserver?.disconnect();
-    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const items = document.querySelectorAll<HTMLElement>([
-      '.service-grid .service-card', '.steps-grid article', '.home-why-grid article', '.coverage-grid article',
-      '.additional-home-service-grid article', '.home-price-grid article', '.home-tagline .tagline-word', '.advice-image',
-      '.location-service-card', '.location-card-grid article', '.location-reason-grid article', '.location-region',
-      '.content-card', '.content-panel', '.link-card', '.content-group h3',
-      '.info-sections article', '.section-head', '.source-copy h2', '.location-section h2', '.group-heading'
-    ].join(','));
-
-    // Stagger only siblings entering together. Text stays visible if observation is unavailable.
-    // What the first page already shows must not vanish and fade in again.
-    let onScreen = this.takingOver;
-    this.revealObserver = new IntersectionObserver(entries => {
-      const counts = new Map<Element, number>();
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const item = entry.target as HTMLElement;
-        const parent = item.parentElement;
-        this.revealObserver?.unobserve(item);
-        if (onScreen || !parent || item.matches(':focus-within')) continue;
-        const index = counts.get(parent) ?? 0;
-        counts.set(parent, index + 1);
-        item.style.setProperty('--reveal-delay', Math.min(index, 3) * 55 + 'ms');
-        item.classList.add('scroll-reveal');
-      }
-      onScreen = false;
-    }, { rootMargin: '0px 0px -12px 0px' });
-    items.forEach(item => this.revealObserver?.observe(item));
   }
 
   get quotePath(): string {
@@ -252,13 +211,12 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   readonly licenceNumber = licenceNumber;
   readonly abn = abn;
   readonly navigation: NavigationLink[] = [
-    { label: 'Home', path: '/', icon: 'm2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9' },
+    { label: 'Home', path: '/' },
     { label: 'Services', photo: '/assets/navigation/inspection.webp' },
     { label: 'Locations', photo: '/assets/navigation/yarra.webp' },
-    { label: 'Residential', path: '/services/residential-pest-control',
-      icon: 'M13 14a6 6 0 1 0-3-3L3 18v3h4v-3h3v-2zM16 7a1 1 0 1 0 2 0 1 1 0 1 0-2 0' },
-    { label: 'Commercial', icon: 'M3 21h18M5 21V3h10v18m0-11h5v11M8.5 7h.1m3 0h.1m-3.2 4h.1m3 0h.1M9 21v-6h2v6' },
-    { label: 'Resources', icon: 'M12 6c-2-2-5-3-9-3v15c4 0 7 1 9 3 2-2 5-3 9-3V3c-4 0-7 1-9 3zM12 6v15' }
+    { label: 'Residential', path: '/services/residential-pest-control' },
+    { label: 'Commercial' },
+    { label: 'Resources' }
   ];
   // Keyboard order follows the two illustrated directories, then the rows.
   readonly mobileNavigation = [
@@ -276,6 +234,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   resultPage = 0;
   private pageSize = 0;
   private fitFrame = 0;
+  private suburbs?: Suburb[];
 
   get searching(): boolean {
     return this.mobileOpen && !this.directory && !!this.query.trim();
@@ -371,16 +330,45 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
 
   filterDirectory(value: string): void {
     this.query = value;
-    const normalise = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
-    const term = normalise(value);
     if (!value.trim()) return this.selectGroup(this.selectedGroup);
     this.resultPage = 0;
-    const sources = this.directory ? [this.directory] : directories;
-    this.results = term ? sources.flatMap(menu => menu.groups.flatMap(group => group.links))
-      .filter(link => [link.label, link.keywords ?? '', link.path.split('/').pop() ?? '']
-        .some(field => normalise(field).includes(term)))
-      .sort((a, b) => Number(normalise(b.label).startsWith(term)) - Number(normalise(a.label).startsWith(term))) : [];
+    const term = simplify(value);
+    const starts = (link: DirectoryLink) => simplify(link.label).startsWith(term) || !!(link.postcode ?? link.suburb)?.startsWith(term);
+    const pages = (this.directory ? [this.directory] : directories).filter(menu => menu.title !== 'Locations')
+      .flatMap(menu => menu.groups.flatMap(group => group.links))
+      .filter(link => term && [link.label, link.keywords ?? '', link.path.split('/').pop() ?? ''].some(field => simplify(field).includes(term)));
+    const places = !this.directory || this.directory.title === 'Locations' ? this.findPlaces(value) : [];
+    this.results = [...pages, ...places].sort((a, b) => Number(starts(b)) - Number(starts(a)));
     this.fitResults();
+  }
+
+  /** Every suburb A1 services, by name or postcode. Those without a page of their own open the suburb search. */
+  private findPlaces(value: string): DirectoryLink[] {
+    const { name, postcode } = readSearch(value);
+    const withPage = directories.find(menu => menu.title === 'Locations')!.groups.flatMap(group => group.links);
+    // "west" or "inner" lists the suburb pages of that region.
+    const region = name.length > 2 ? withPage.filter(link => simplify(link.keywords!).startsWith(name)) : [];
+    if (!this.suburbs) {
+      // The list comes with the first search. Until then, the suburbs with a page answer.
+      void loadSuburbs().then(list => {
+        this.suburbs = list;
+        if (this.query.trim()) this.filterDirectory(this.query);
+      }, () => { /* The suburbs with a page keep working without it. */ });
+      return withPage.filter(link => name ? simplify(link.label).startsWith(name) : link.postcode!.startsWith(postcode));
+    }
+    if (name.length + postcode.length < 2) return withPage.filter(link => name && simplify(link.label).startsWith(name));
+    const found = matchingSuburbs(this.suburbs, value).map((suburb): DirectoryLink => {
+      const page = withPage.find(link => link.path === '/service-areas/' + suburb.slug);
+      return page ?? { label: suburb.name, path: '/content/service-areas', postcode: suburb.postcodes[0], suburb: suburb.name };
+    }).sort((a, b) => Number(!!a.suburb) - Number(!!b.suburb));
+    if (!name && postcode.length === 4 && found.length > 1) {
+      found.unshift({ label: `All suburbs in ${postcode}`, path: '/content/service-areas', suburb: postcode });
+    }
+    return [...new Set([...found.slice(0, 24), ...region])];
+  }
+
+  get searchingSuburbs(): boolean {
+    return this.directory?.title === 'Locations' || /^\s*\d/.test(this.query);
   }
 
   clearQuickSearch(): void {
@@ -411,7 +399,8 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
 
   openFirstMatch(): void {
     if (!this.results.length || !this.query.trim()) return;
-    this.router.navigateByUrl(this.visibleResults[0].path);
+    const { path, suburb } = this.visibleResults[0];
+    void this.router.navigate([path], suburb ? { queryParams: { suburb }, fragment: 'suburb-checker' } : {});
     this.closeNavMenus();
   }
 

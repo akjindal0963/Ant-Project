@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 20, label: 'Termite Inspections', title: 'Termite Inspections in Melbourne',
+  label: 'Termite inspections', title: 'Termite inspections in Melbourne',
   seoTitle: 'Termite Inspections Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Termite inspections in Melbourne for accessible areas, evidence of activity, risk conditions and clear report scope and limitations.',
   hero: {
@@ -9,8 +9,7 @@ export const page: PageContent = {
     text: 'A professional timber pest inspection can help identify evidence of termites, conditions that increase risk and areas that need further investigation. We agree the inspection and report scope before booking.',
     price: { label: 'Specialist service', value: 'Personalised quote', note: 'Pricing depends on the assessment, property and agreed treatment scope.' },
     points: ['Melbourne property enquiries', 'Clear personalised quotes'],
-    note: 'Specialist timber-pest work and reporting depend on the technician’s relevant Victorian authorisations and the agreed service scope.',
-    call: 'Call now · 0406 161 308'
+    note: 'Specialist timber-pest work and reporting depend on the technician’s relevant Victorian authorisations and the agreed service scope.'
   },
   sections: [
     {
@@ -19,10 +18,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Thorough Accessible-Area Inspection', body: ['Look for evidence of termites and risk conditions.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Findings & Next Steps', body: ['Discuss findings, limitations and recommendations.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Thorough accessible-area inspection', body: ['Look for evidence of termites and risk conditions.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Findings & next steps', body: ['Discuss findings, limitations and recommendations.'] }
           ]
         }
       ]
@@ -59,7 +58,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why Early Termite Detection Matters',
+      title: 'Why early termite detection matters',
       blocks: [
         {
           type: 'cards',
@@ -76,11 +75,11 @@ export const page: PageContent = {
             { title: 'Better decisions', body: ['A documented inspection helps owners understand findings, limitations and the next steps.'] }
           ]
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'What Our Termite Inspection Assesses',
+      id: 'methods', title: 'What our termite inspection assesses',
       blocks: [
         {
           type: 'cards',
@@ -107,7 +106,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Termite Inspection Process – What’s Included',
+      id: 'process', title: 'What’s included in our termite inspection process',
       blocks: [
         { type: 'text', text: 'A visual inspection and a termite treatment quote are two different services.' },
         {
@@ -137,12 +136,12 @@ export const page: PageContent = {
               more: { label: 'What this involves', text: ['Structural adequacy is a separate building assessment if timber has been weakened.'] }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Termite Inspections Pricing Melbourne',
+      id: 'pricing', title: 'Termite inspections pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -155,7 +154,7 @@ export const page: PageContent = {
             '**Specialist requirements** Any specialist report requirements, further investigation and inspector availability will be confirmed before booking.',
             '*A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -207,7 +206,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Prepare for a detailed termite inspection.',
+      id: 'preparation', title: 'Prepare for a detailed termite inspection',
       blocks: [
         {
           type: 'text',
@@ -241,7 +240,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Reduce conditions that favour termites.',
+          type: 'panel', title: 'Reduce conditions that favour termites',
           body: [
             [
               '**Maintain drainage and ventilation:** Keep drainage and ventilation working.',
@@ -272,7 +271,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Different inspections answer different questions.',
+      title: 'Different inspections answer different questions',
       blocks: [
         { type: 'text', text: 'Confirming the report\'s purpose before booking avoids confusion about what the inspector can actually establish.' },
         {
@@ -299,7 +298,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Possible signs of concealed termites.',
+      title: 'Possible signs of concealed termites',
       blocks: [
         {
           type: 'text',
@@ -386,10 +385,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We welcome residential and commercial termite inspections enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation. Choose your suburb to explore local pest control services.'
+          text: 'We welcome residential and commercial termite inspections enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -445,15 +444,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Termite Inspection Quote',
+    title: 'Request a termite inspection quote',
     text: ['Tell us if you are buying a property, have found suspicious activity or need a routine inspection. We will confirm the inspection and report scope.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Termite Inspections'

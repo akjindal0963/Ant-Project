@@ -3,15 +3,23 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/
 import { licenceNumber } from '../business-details';
 import { CertificationsComponent } from '../certifications/certifications.component';
 import { sendContactEnquiry } from '../contact-enquiry';
-import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { featuredAreas } from '../locations/area-list';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
 import { PageHeadService } from '../page-head.service';
 
-@Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CertificationsComponent, CommonModule, RouterLink, FormsModule, SuburbCheckerComponent], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
+@Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CertificationsComponent, RouterLink, FormsModule, SuburbCheckerComponent], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
 export class HomeComponent {
+  readonly services = [
+    { slug: 'general-pest-control', title: 'General pest control', text: 'Treat common household pests with a service matched to your property and pest activity.' },
+    { slug: 'ant-control', title: 'Ant control', text: 'Target persistent ant trails, nesting areas and entry points rather than just the ants you see.' },
+    { slug: 'cockroach-control', title: 'Cockroach control', text: 'Address cockroaches in kitchens, bathrooms and concealed breeding areas.' },
+    { slug: 'rodent-control', title: 'Rat & mouse control', text: 'Identify rodent activity, entry points and the right control approach for your property.' },
+    { slug: 'termite-inspections', title: 'Termite inspections', text: 'Investigate termite activity and identify conditions that could put your property at risk.' },
+    { slug: 'spider-control', title: 'Spider control', text: 'Manage unwanted spiders and recurring webs around your home or business.' },
+    { slug: 'bed-bug-control', title: 'Bed bug control', text: 'Assess likely harbourage areas and develop a targeted treatment plan.' },
+    { slug: 'end-of-lease-pest-control', title: 'End-of-lease pest control', text: 'Arrange the agreed pest treatment before handing back your rental property.' }
+  ];
   readonly moreServices = [
     { title: 'Termite & timber pest services', services: [
       { slug: 'termite-treatment', label: 'Termite treatment' }, { slug: 'termite-prevention', label: 'Termite prevention' },
@@ -33,7 +41,7 @@ export class HomeComponent {
     ['Practical prevention and aftercare', 'We explain what to expect after treatment and offer advice to reduce recurring activity.']
   ];
   readonly licenceNumber = licenceNumber;
-  readonly industries: { title: string; text: string; path: string; link?: string }[] = [
+  readonly industries = [
     { title: 'Restaurants & cafés', path: '/services/commercial-restaurant-pest-control', text: 'Help protect food preparation areas, kitchens and storage from pest activity. Discuss scheduled inspections, targeted treatments and service timing around trading hours.' },
     { title: 'Warehouses & logistics', path: '/services/commercial-warehouse-pest-control', text: 'Manage pest activity around stock, loading docks, storage areas and access points, with monitoring and reporting suited to your site.' },
     { title: 'Childcare centres', path: '/services/commercial-childcare-pest-control', text: 'Plan pest control around children, educators, occupancy and sensitive areas. Arrange service timing and preparation to suit your centre.' },
@@ -42,7 +50,7 @@ export class HomeComponent {
     { title: 'Property managers & strata', path: '/services/commercial-property-manager-pest-control', text: 'Coordinate pest inspections and treatments across rental properties, common areas and managed buildings, with clear communication about access and scope.' },
     { title: 'Hotels & accommodation', path: '/services/commercial-hotel-pest-control', text: 'Manage pest concerns in guest rooms, shared areas and service zones. Discuss prompt response and planned visits around occupancy and operations.' },
     { title: 'Food manufacturing', path: '/services/commercial-food-manufacturing-pest-control', text: 'Discuss pest monitoring and treatments suited to production, storage and dispatch areas, with service reporting based on your site requirements.' },
-    { title: 'Need pest control for another type of business?', path: '/services/commercial-pest-control', link: 'Explore commercial pest control', text: 'Tell us about your premises and requirements. We’ll discuss a suitable service plan, whether you need a one-off visit or regular pest management.' }
+    { title: 'Need pest control for another type of business?', path: '/services/commercial-pest-control', text: 'Tell us about your premises and requirements. We’ll discuss a suitable service plan, whether you need a one-off visit or regular pest management.' }
   ];
   readonly faqs = [
     ['How much will pest control cost?', 'Selected general pest treatments start from $180. Your quote depends on the pest, property size, extent of activity and treatment required. Specialist treatments are individually quoted.'],
@@ -52,8 +60,7 @@ export class HomeComponent {
     ['Can you work outside business hours?', 'Ask about after-hours or weekend appointments. Availability depends on the service, site access and our schedule.'],
     ['I’m not sure which pest I have. Can you help?', 'Describe what you’ve seen and where it is appearing. Identification may require an inspection before we can recommend a treatment.']
   ];
-  readonly areaGroups = featuredAreas;
-  form = { name: '', phone: '', email: '', pest: '', suburb: '', propertyType: '', message: '' };
+  form = { name: '', phone: '', email: '', pest: '', address: '', propertyType: '', message: '' };
   submissionAttempted = false;
   submitted = false;
   isSubmitting = false;
@@ -75,7 +82,7 @@ export class HomeComponent {
     try {
       await sendContactEnquiry({
         name: this.form.name, email: this.form.email, phone: this.form.phone,
-        message: [`Service: ${this.form.pest}`, `Suburb: ${this.form.suburb}`,
+        message: [`Service: ${this.form.pest}`, `Address of site: ${this.form.address}`,
           this.form.propertyType ? `Property type: ${this.form.propertyType}` : '', this.form.message].filter(Boolean).join('\n')
       });
       quoteForm.resetForm();

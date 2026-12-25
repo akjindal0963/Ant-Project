@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 27, label: 'Frequently Asked Questions', title: 'Pest Control Questions, Answered',
+  label: 'Frequently asked questions', parent: null, title: 'Pest control questions, answered',
   seoTitle: 'Pest Control FAQs Melbourne | Pricing, Preparation & Treatment',
   metaDescription: 'Answers to common Melbourne pest control questions, including costs, appointment availability, preparation, pets, termites and follow-up.',
   hero: {},
@@ -15,7 +15,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Bookings and Pricing',
+      title: 'Bookings and pricing',
       blocks: [
         {
           type: 'faqs',
@@ -37,7 +37,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Before and After Treatment',
+      title: 'Before and after treatment',
       blocks: [
         {
           type: 'faqs',
@@ -63,7 +63,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Termites, Follow-up and Commercial Work',
+      title: 'Termites, follow-up and commercial work',
       blocks: [
         {
           type: 'faqs',
@@ -100,7 +100,7 @@ export const page: PageContent = {
             }
           ]
         },
-        { type: 'actions', links: [{ label: 'Ask Us a Question or Request a Quote', href: '/contact' }] }
+        { type: 'actions', links: [{ label: 'Ask us a question or request a quote', href: '/contact' }] }
       ]
     }
   ],

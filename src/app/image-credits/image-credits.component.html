@@ -1,22 +1,18 @@
-<main class="credits-page" id="main-content">
-  <p class="eyebrow">A1 TERMITE &amp; PEST CONTROL</p>
+<main class="section" id="main-content">
   <h1>Image credits</h1>
-  <p>Navigation photography</p>
+  <h2>Navigation photography</h2>
   <ul>
-    <li>
-      <a href="https://unsplash.com/photos/city-skyline-under-blue-sky-during-daytime-rJSlFz_Ebqk" target="_blank" rel="noopener noreferrer">Melbourne and the Yarra River</a>
-      <span> — Iliya Jokic, </span>
-      <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>
-    </li>
+    <li><a class="text-link" href="https://unsplash.com/photos/city-skyline-under-blue-sky-during-daytime-rJSlFz_Ebqk" target="_blank" rel="noopener noreferrer">Melbourne and the Yarra River</a> by Iliya Jokic, <a class="text-link" href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a></li>
   </ul>
-  <p>Reference specimen photography used on our Ant Control page.</p>
+  <h2>Suburb map</h2>
   <ul>
-    <li *ngFor="let image of images">
-      <a [href]="commonsUrl(image.file)" target="_blank" rel="noopener noreferrer">{{ image.name }}</a>
-      <span> — April Nobile / AntWeb, </span>
-      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-      <span>. Displayed to fit.</span>
-    </li>
+    <li>Suburb locations and postcodes from <a class="text-link" href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>, <a class="text-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Drawn as dots.</li>
   </ul>
-  <a class="credits-back" routerLink="/content/ant-control">Return to ant control</a>
+  <h2>Reference specimen photography used on our Ant Control page</h2>
+  <ul>
+    @for (image of images; track image.file) {
+      <li><a class="text-link" [href]="commonsUrl(image.file)" target="_blank" rel="noopener noreferrer">{{ image.name }}</a> by April Nobile / AntWeb, <a class="text-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Displayed to fit.</li>
+    }
+  </ul>
+  <div class="actions"><a class="button outline" routerLink="/content/ant-control">Return to ant control</a></div>
 </main>

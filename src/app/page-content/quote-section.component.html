@@ -1,9 +1,8 @@
-<section class="quote-section" id="quote">
+<section class="quote-section section on-dark" id="quote">
   <div class="quote-intro">
-    <p class="eyebrow">{{ eyebrow }}</p>
     <h2>{{ quote.title }}</h2>
     @for (text of quote.text; track $index) {<p><app-rich-text [text]="text" /></p>}
-    <a href="tel:+61406161308">0406 161 308</a>
+    <a class="quote-phone" href="tel:+61406161308">0406 161 308</a>
     @for (line of quote.small; track $index) {<small>{{ line }}</small>}
     @if (quote.asideTitle) {
       <div class="quote-aside">
@@ -14,20 +13,20 @@
   </div>
   <form class="quote-form" #quoteForm="ngForm" (ngSubmit)="submitQuote(quoteForm)">
     <h3>{{ quote.formTitle }}</h3>
-    @if (quote.formText) {<p class="form-intro">{{ quote.formText }}</p>}
-    <div class="form-grid">
+    @if (quote.formText) {<p>{{ quote.formText }}</p>}
+    <div class="form-fields">
       <label>Full name <span>*</span><input name="name" [(ngModel)]="form.name" required autocomplete="name"></label>
       <label>Phone number <span>*</span><input name="phone" [(ngModel)]="form.phone" required type="tel" autocomplete="tel"></label>
       <label>Email address <small>(optional)</small><input name="email" [(ngModel)]="form.email" type="email" autocomplete="email"></label>
-      <label>Suburb or postcode <span>*</span><input name="suburb" [(ngModel)]="form.suburb" required autocomplete="postal-code"></label>
+      <label>Address of site <span>*</span><input name="address" [(ngModel)]="form.address" required autocomplete="street-address" placeholder="Street, suburb and postcode"></label>
       <label>Pest or service required <span>*</span><select name="service" [(ngModel)]="form.service" required><option value="" disabled>Select a service</option>@for (option of serviceOptions; track option) {<option [value]="option">{{ option }}</option>}</select></label>
-      <label>Property type<select name="propertyType" [(ngModel)]="form.propertyType"><option value="">Select property type</option><option>Home</option><option>Business</option><option>Rental</option><option>Other</option></select></label>
-      <label class="full">Additional details <small>(optional)</small><textarea name="details" [(ngModel)]="form.details" rows="4"></textarea></label>
+      <label>Property type<select name="propertyType" [(ngModel)]="form.propertyType"><option value="">Select property type</option><option>Residential</option><option>Commercial</option><option>Rental</option><option>Other</option></select></label>
+      <label class="wide">Additional details <small>(optional)</small><textarea name="details" [(ngModel)]="form.details" rows="4"></textarea></label>
     </div>
-    <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Submitting…' : 'Request My Free Quote' }} <span aria-hidden="true">↗</span></button>
+    <button class="button" type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Submitting…' : 'Request my free quote' }}</button>
     @if (submissionAttempted && quoteForm.invalid) {<p class="form-validation" role="alert">Please complete the required fields.</p>}
     @if (errorMessage) {<p class="form-validation" role="alert">{{ errorMessage }}</p>}
-    @if (quote.formCall) {<p class="form-call"><app-rich-text [text]="quote.formCall" /></p>}
+    @if (quote.formCall) {<p><app-rich-text [text]="quote.formCall" /></p>}
     <p class="privacy-note"><app-rich-text [text]="quote.formPrivacy" /></p>
     @if (submitted) {<p class="form-status" role="status">Thank you! Your enquiry has been submitted.</p>}
   </form>

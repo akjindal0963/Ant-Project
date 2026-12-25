@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 17, label: 'Millipede Control', title: 'Millipede Control Melbourne',
+  label: 'Millipede control', title: 'Millipede control Melbourne',
   seoTitle: 'Millipede Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Professional millipede assessment, prevention and targeted pest control for Melbourne homes and businesses.',
   hero: {
@@ -31,10 +31,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Source-Focused Inspection', body: ['Identify likely entry points, moisture and outdoor shelter.'] },
-            { title: 'Targeted Treatment & Upfront Pricing', body: ['Agree suitable methods and price, based on species and property conditions.'] },
+            { title: 'Source-focused inspection', body: ['Identify likely entry points, moisture and outdoor shelter.'] },
+            { title: 'Targeted treatment & upfront pricing', body: ['Agree suitable methods and price, based on species and property conditions.'] },
             {
-              title: 'Prevention & Follow-up Advice',
+              title: 'Prevention & follow-up advice',
               body: ['Address entry points and environmental conditions; results depend on surrounding pest pressure.']
             }
           ],
@@ -69,7 +69,7 @@ export const page: PageContent = {
             { title: 'Agree targeted management', body: ['Confirm suitable treatment scope, product restrictions and price for the property.'] },
             { title: 'Review prevention', body: ['Recommend practical exclusion and moisture-management steps and discuss follow-up if required.'] }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
@@ -151,12 +151,9 @@ export const page: PageContent = {
     {
       title: 'Pest control service areas across Melbourne',
       blocks: [
-        { type: 'text', text: 'Explore our 32 local service pages, grouped by Melbourne region.' },
-        { type: 'areas' },
-        {
-          type: 'links',
-          links: [{ label: 'View all service areas', href: '/content/service-areas' }, { label: 'Search your suburb', href: '#suburb-checker' }]
-        }
+        { type: 'text', text: 'Search your suburb or postcode, or explore our local service pages by region.' },
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -167,7 +164,6 @@ export const page: PageContent = {
         { type: 'links', links: [{ label: 'Protection plans', href: '/content/pest-protection-plans' }] }
       ]
     },
-    { blocks: [{ type: 'suburb-checker' }] },
     {
       title: 'Related pest management and advice',
       blocks: [

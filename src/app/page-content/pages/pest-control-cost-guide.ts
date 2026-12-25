@@ -2,7 +2,7 @@ import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
   label: 'Pest control cost guide', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
-  title: 'How Much Does Pest Control Cost in Melbourne?',
+  title: 'How much does pest control cost in Melbourne?',
   seoTitle: 'How Much Does Pest Control Cost in Melbourne? | A1 Termite & Pest Control',
   metaDescription: 'Understand Melbourne pest control costs, selected general pest treatments from $180, specialist quotations, follow-ups and factors affecting your final price.',
   hero: {

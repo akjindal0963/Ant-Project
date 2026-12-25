@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 4, label: 'Residential Pest Control', title: 'Residential pest control Melbourne',
+  label: 'Residential pest control', title: 'Residential pest control Melbourne',
   seoTitle: 'Residential pest control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Targeted pest treatments for Melbourne houses, apartments and rental properties.',
   hero: {
@@ -51,7 +51,7 @@ export const page: PageContent = {
           text: 'Find the right treatment for your home. Explore the service categories below for detailed information, preparation and prevention advice.'
         },
         {
-          type: 'group', label: 'Everyday pest control', title: 'General household pests',
+          type: 'group', title: 'General household pests',
           text: 'Common household pest activity in kitchens, bathrooms, living areas and around your home.',
           links: [
             { label: 'General pest control', href: '/services/general-pest-control', text: 'Targeted treatment for selected common household pests.' },
@@ -69,7 +69,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'group', label: 'Protect your property', title: 'Rodents and timber pests',
+          type: 'group', title: 'Rodents and timber pests',
           text: 'Assess pest activity that can affect roof spaces, stored goods or timber, with a clearly defined treatment scope.',
           links: [
             { label: 'Rat and mouse control', href: '/services/rodent-control', text: 'Assess activity, likely access points and suitable control.' },
@@ -86,7 +86,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'group', label: 'Pest-specific solutions', title: 'Specialist indoor treatments',
+          type: 'group', title: 'Specialist indoor treatments',
           text: 'These pests may require dedicated preparation, monitoring or additional visits.',
           links: [
             { label: 'Bed bug treatment', href: '/services/bed-bug-control', text: 'Identification, room preparation and treatment planning.' },
@@ -99,7 +99,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'group', label: 'Home and garden', title: 'Outdoor and specialist enquiries',
+          type: 'group', title: 'Outdoor and specialist enquiries',
           text: 'Get advice about activity around outdoor spaces and roof areas. Specialist availability and applicable restrictions are confirmed before booking.',
           links: [
             { label: 'Wasp nest management', href: '/services/wasp-control', text: 'Assessment of nests around eaves and outdoor areas.' },
@@ -196,7 +196,7 @@ export const page: PageContent = {
               body: ['We provide practical guidance to reduce recurring activity, explain what to expect after treatment and discuss monitoring or further visits where required.']
             }
           ],
-          numbered: true
+          steps: true
         },
         { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
@@ -218,7 +218,7 @@ export const page: PageContent = {
         },
         { type: 'links', links: [{ label: 'View our pest control pricing guide', href: '/pricing' }] },
         {
-          type: 'panel', label: 'Selected general pest treatments from', price: '$180',
+          type: 'panel', title: 'Selected general pest treatments', price: 'From $180',
           body: ['Personalised pricing based on your home and pest problem.'],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -267,13 +267,13 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Upfront Pricing', body: ['We confirm the treatment inclusions, price and relevant preparation before proceeding.'] },
+            { title: 'Upfront pricing', body: ['We confirm the treatment inclusions, price and relevant preparation before proceeding.'] },
             {
-              title: 'Family & Pet-Conscious Treatments',
+              title: 'Family & pet-conscious treatments',
               body: ['We discuss children, pets, sensitive areas and access needs when selecting suitable treatments.']
             },
             {
-              title: 'Prevention & Follow-up Support',
+              title: 'Prevention & follow-up support',
               body: ['We explain prevention advice and any recommended monitoring or further visits. Follow-up inclusions depend on your agreed quote.']
             }
           ],
@@ -357,11 +357,10 @@ export const page: PageContent = {
           type: 'text',
           text: 'We provide residential and commercial pest control throughout metropolitan Melbourne, subject to service availability.'
         },
-        { type: 'areas' },
-        { type: 'links', links: [{ label: 'View all service areas', href: '/content/service-areas' }] }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
-    },
-    { blocks: [{ type: 'suburb-checker' }] }
+    }
   ],
   quote: {
     title: 'Ready to protect your home from unwanted pests?',

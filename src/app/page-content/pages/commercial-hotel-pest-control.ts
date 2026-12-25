@@ -2,9 +2,9 @@ import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
   label: 'Hotels and accommodation', parent: { label: 'Commercial pest control', href: '/services/commercial-pest-control' },
-  title: 'Hotel & Accommodation Pest Control Melbourne',
+  title: 'Hotel & accommodation pest control Melbourne',
   seoTitle: 'Hotel & Accommodation Pest Control Melbourne | A1 Termite & Pest Control',
-  metaDescription: 'Hotel bed bug treatment Melbourne — targeted treatments, preventative monitoring, flexible scheduling and site-specific commercial quotations for hotels and accommodation providers.',
+  metaDescription: 'Hotel bed bug treatment Melbourne: targeted treatments, preventative monitoring, flexible scheduling and site-specific commercial quotations for hotels and accommodation providers.',
   hero: {
     lead: 'Commercial pest management for Melbourne hotels, motels, serviced apartments and accommodation facilities, with site-specific treatment, monitoring, service records and tailored quotations.',
     text: 'One-off treatments, scheduled pest management and clear site-specific quotations.'
@@ -91,7 +91,7 @@ export const page: PageContent = {
           text: 'Explore our full range of pest management services. We recommend the treatments relevant to your premises, pest activity and operational requirements rather than treating every pest as part of a standard visit.'
         },
         {
-          type: 'group', label: 'Everyday pest management', title: 'General commercial pest control',
+          type: 'group', title: 'General commercial pest control',
           text: 'Target common pest activity around guest rooms, kitchens, reception and shared amenities.',
           links: [
             {
@@ -121,7 +121,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'group', label: 'Property and asset protection', title: 'Rodents and timber pests',
+          type: 'group', title: 'Rodents and timber pests',
           text: 'Address rodent activity and timber pest concerns with inspection, monitoring and appropriate specialist treatment.',
           links: [
             {
@@ -147,7 +147,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'group', label: 'Pest-specific solutions', title: 'Specialist indoor treatments',
+          type: 'group', title: 'Specialist indoor treatments',
           text: 'Available where relevant to the premises. Treatment planning accounts for room occupancy, housekeeping and treatment-specific re-entry.',
           links: [
             {
@@ -169,7 +169,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'group', label: 'External and specialist management', title: 'Outdoor and specialist services',
+          type: 'group', title: 'Outdoor and specialist services',
           text: 'Assess reported activity around guest entrances, gardens and external facilities. Confirm legal requirements, access and specialist suitability before booking.',
           links: [
             {
@@ -218,7 +218,7 @@ export const page: PageContent = {
             },
             { title: 'Monitor and review', body: ['Discuss activity, findings, preventative recommendations, agreed records and follow-up needs.'] }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
@@ -312,17 +312,17 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'Discuss relevant credentials, required records and specific site requirements before booking. [About A1](/content/about-us) · [Our service commitment](/content/service-commitment)'
+          text: 'Discuss relevant credentials, required records and specific site requirements before booking. Read [about A1](/content/about-us) or [our service commitment](/content/service-commitment).'
         },
         {
-          type: 'panel', label: 'Commercial pest control', title: 'Tailored quotation',
+          type: 'panel', title: 'Tailored commercial quotation',
           body: ['Clear site-specific scope and pricing before work begins.'],
           actions: [{ label: 'Get a free commercial quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
     {
-      title: 'Hotel & Accommodation Pest Control FAQs',
+      title: 'Hotel & accommodation pest control FAQs',
       blocks: [
         { type: 'text', text: 'Practical answers for your premises and service requirements.' },
         {
@@ -361,15 +361,11 @@ export const page: PageContent = {
     {
       title: 'Commercial pest control across Melbourne',
       blocks: [
-        { type: 'text', text: 'Explore our Melbourne service areas by region or search your suburb below.' },
-        { type: 'areas' },
-        {
-          type: 'links',
-          links: [{ label: 'View all service areas', href: '/content/service-areas' }, { label: 'Search your suburb', href: '#suburb-checker' }]
-        }
+        { type: 'text', text: 'Search your suburb or postcode, or explore our service areas by region.' },
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
-    { blocks: [{ type: 'suburb-checker' }] },
     {
       title: 'Other commercial industries we service',
       blocks: [
@@ -378,13 +374,13 @@ export const page: PageContent = {
           type: 'links',
           links: [
             { label: 'All commercial services', href: '/services/commercial-pest-control' },
-            { label: 'Restaurant & Cafe Pest Control', href: '/services/commercial-restaurant-pest-control' },
-            { label: 'Warehouse & Logistics Pest Control', href: '/services/commercial-warehouse-pest-control' },
-            { label: 'Childcare Centre Pest Control', href: '/services/commercial-childcare-pest-control' },
-            { label: 'School & Education Facility Pest Control', href: '/services/commercial-school-pest-control' },
-            { label: 'Office & Retail Pest Control', href: '/services/commercial-office-retail-pest-control' },
-            { label: 'Property Manager & Strata Pest Control', href: '/services/commercial-property-manager-pest-control' },
-            { label: 'Food Manufacturing Pest Management', href: '/services/commercial-food-manufacturing-pest-control' }
+            { label: 'Restaurant & cafe pest control', href: '/services/commercial-restaurant-pest-control' },
+            { label: 'Warehouse & logistics pest control', href: '/services/commercial-warehouse-pest-control' },
+            { label: 'Childcare centre pest control', href: '/services/commercial-childcare-pest-control' },
+            { label: 'School & education facility pest control', href: '/services/commercial-school-pest-control' },
+            { label: 'Office & retail pest control', href: '/services/commercial-office-retail-pest-control' },
+            { label: 'Property manager & strata pest control', href: '/services/commercial-property-manager-pest-control' },
+            { label: 'Food manufacturing pest management', href: '/services/commercial-food-manufacturing-pest-control' }
           ]
         }
       ]

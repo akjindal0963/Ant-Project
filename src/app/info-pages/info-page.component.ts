@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PageHeadService } from '../page-head.service';
@@ -7,7 +6,7 @@ import { infoPages, InfoPageData } from './info-pages.data';
 @Component({
   selector: 'app-info-page',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './info-page.component.html',
   styleUrl: './info-page.component.scss'
 })

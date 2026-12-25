@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 21, label: 'Termite Treatments', title: 'Termite Treatment in Melbourne',
+  label: 'Termite treatments', title: 'Termite treatment in Melbourne',
   seoTitle: 'Termite Treatment Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Professional termite treatment enquiries in Melbourne. Active infestation assessment, management options and monitoring based on the building.',
   hero: {
@@ -9,8 +9,7 @@ export const page: PageContent = {
     text: 'If you suspect termites in timber, a wall or a floor, avoid disturbing the area or applying household spray. We assess accessible evidence and discuss a treatment plan based on the infestation and building.',
     price: { label: 'Specialist service', value: 'Personalised quote', note: 'Pricing depends on the assessment, property and agreed treatment scope.' },
     points: ['Melbourne property enquiries', 'Clear personalised quotes'],
-    note: 'Specialist timber-pest work and reporting depend on the technician’s relevant Victorian authorisations and the agreed service scope.',
-    call: 'Call now · 0406 161 308'
+    note: 'Specialist timber-pest work and reporting depend on the technician’s relevant Victorian authorisations and the agreed service scope.'
   },
   sections: [
     {
@@ -19,10 +18,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Targeted Termite Management', body: ['Assess activity before recommending appropriate options.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Monitoring & Follow-up', body: ['Discuss further inspections and treatment-specific terms.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Targeted termite management', body: ['Assess activity before recommending appropriate options.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Monitoring & follow-up', body: ['Discuss further inspections and treatment-specific terms.'] }
           ]
         }
       ]
@@ -59,7 +58,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why Active Termites Need Prompt Assessment',
+      title: 'Why active termites need prompt assessment',
       blocks: [
         {
           type: 'cards',
@@ -73,11 +72,11 @@ export const page: PageContent = {
             }
           ]
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Professional Termite Treatment Options',
+      id: 'methods', title: 'Professional termite treatment options',
       blocks: [
         {
           type: 'cards',
@@ -104,7 +103,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Termite Treatment Process – What’s Included',
+      id: 'process', title: 'What’s included in our termite treatment process',
       blocks: [
         { type: 'text', text: 'Only appropriately authorised technicians should perform pesticide treatment for timber pests.' },
         {
@@ -133,12 +132,12 @@ export const page: PageContent = {
               more: { label: 'What this involves', text: ['Termite treatment does not restore damaged timber or remove the need for future inspections.'] }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Termite Treatment Pricing Melbourne',
+      id: 'pricing', title: 'Termite treatment pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -151,7 +150,7 @@ export const page: PageContent = {
             '**Specialist requirements** Appropriate timber-pest authorisation and specialist availability must be confirmed before treatment.',
             '*A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -200,7 +199,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Before a termite treatment assessment.',
+      id: 'preparation', title: 'Before a termite treatment assessment',
       blocks: [
         { type: 'text', text: 'Do not disturb suspected termite activity or apply household sprays; retain previous reports if available.' },
         {
@@ -231,7 +230,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Manage moisture and ongoing termite risk.',
+          type: 'panel', title: 'Manage moisture and ongoing termite risk',
           body: [
             [
               '**Arrange regular inspections:** Maintain regular termite inspections.',
@@ -262,7 +261,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Understanding the treatment options.',
+      title: 'Understanding the treatment options',
       blocks: [
         { type: 'text', text: 'Termite work should not be sold as one standard chemical package for every building.' },
         {
@@ -289,7 +288,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Evidence worth preserving before treatment.',
+      title: 'Evidence worth preserving before treatment',
       blocks: [
         { type: 'text', text: 'Live termites, mud tubes and suspicious timber damage are useful evidence to preserve for assessment.' },
         {
@@ -316,7 +315,7 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'What is the objective?', body: ['Managing active termites or reducing future entry—or both?'] },
+            { title: 'What is the objective?', body: ['Managing active termites or reducing future entry, or both?'] },
             { title: 'What will be covered?', body: ['The physical treatment zones and inaccessible areas.'] },
             { title: 'Who is authorised?', body: ['Appropriate Victorian licensing for timber pest pesticide work.'] },
             { title: 'What happens next?', body: ['Monitoring, ongoing cost and inspection responsibilities.'] }
@@ -370,10 +369,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We welcome residential and commercial termite treatment enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation. Choose your suburb to explore local pest control services.'
+          text: 'We welcome residential and commercial termite treatment enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -429,15 +428,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Termite Treatment Quote',
+    title: 'Request a termite treatment quote',
     text: ['Tell us where you have found suspected termites, mud tubes or damaged timber. Leave the area undisturbed and arrange an assessment.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Termite Treatments'

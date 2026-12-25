@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 13, label: 'Bee Management', title: 'Bee Management in Melbourne',
+  label: 'Bee management', title: 'Bee management in Melbourne',
   seoTitle: 'Bee Management Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Bee swarm and hive enquiries in Melbourne. Identification, safe access and beekeeper or specialist options subject to availability.',
   hero: {
@@ -9,8 +9,7 @@ export const page: PageContent = {
     text: 'We can discuss what you are seeing and help establish the appropriate next step. Relocation or specialist work depends on identification, safe access and confirmed service availability.',
     price: { label: 'Specialist service', value: 'Personalised quote', note: 'Pricing depends on the assessment, property and agreed treatment scope.' },
     points: ['Melbourne property enquiries', 'Clear personalised quotes'],
-    note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.',
-    call: 'Call now · 0406 161 308'
+    note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.'
   },
   sections: [
     {
@@ -19,10 +18,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Melbourne-Based Service', body: ['Local enquiries for homes and businesses.'] },
-            { title: 'Responsible Bee Assessment', body: ['Assess activity and suitable management options.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Appropriate Next Steps', body: ['Discuss relocation or referral where appropriate.'] }
+            { title: 'Melbourne-based service', body: ['Local enquiries for homes and businesses.'] },
+            { title: 'Responsible bee assessment', body: ['Assess activity and suitable management options.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Appropriate next steps', body: ['Discuss relocation or referral where appropriate.'] }
           ]
         }
       ]
@@ -62,7 +61,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'When Bee Activity Needs Attention',
+      title: 'When bee activity needs attention',
       blocks: [
         {
           type: 'cards',
@@ -76,11 +75,11 @@ export const page: PageContent = {
           ],
           columns: 3
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Bee Assessment and Management Options',
+      id: 'methods', title: 'Bee assessment and management options',
       blocks: [
         {
           type: 'cards',
@@ -103,7 +102,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Bee Management – What Happens Next',
+      id: 'process', title: 'What happens next with bee management',
       blocks: [
         { type: 'text', text: 'This page offers information and referral guidance; beekeeper availability must be confirmed.' },
         {
@@ -138,12 +137,12 @@ export const page: PageContent = {
               }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Bee Management Pricing Melbourne',
+      id: 'pricing', title: 'Bee management pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -156,7 +155,7 @@ export const page: PageContent = {
             '**Specialist requirements** Specialist availability and any building work are confirmed separately before booking.',
             '*A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -208,7 +207,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Before contacting a bee specialist.',
+      id: 'preparation', title: 'Before contacting a bee specialist',
       blocks: [
         { type: 'text', text: 'Keep people and pets clear and observe the bees from a safe distance; do not disturb the swarm or hive.' },
         {
@@ -239,7 +238,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Reduce unwanted hive access after specialist advice.',
+          type: 'panel', title: 'Reduce unwanted hive access after specialist advice',
           body: [
             [
               '**Check cavities after clearance:** Inspect cavities and openings once unoccupied.',
@@ -348,10 +347,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We welcome residential and commercial bee management enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation. Choose your suburb to explore local pest control services.'
+          text: 'We welcome residential and commercial bee management enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -407,15 +406,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Discuss Your Bee Management Enquiry',
+    title: 'Discuss your bee management enquiry',
     text: ['Tell us whether bees are clustered outdoors or entering a wall, roof or other opening. We will discuss the next step; direct specialist work is subject to confirmation.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Bee Management'

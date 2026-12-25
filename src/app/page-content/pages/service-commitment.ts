@@ -2,7 +2,7 @@ import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
   label: 'Our service commitment', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
-  title: 'Our Pest Control Service Commitment', seoTitle: 'Pest Control Service Commitment | A1',
+  title: 'Our pest control service commitment', seoTitle: 'Pest Control Service Commitment | A1',
   metaDescription: 'Discover A1\'s pest control service commitment: clear quotes, communication, targeted treatments, aftercare and how we assess continuing pest activity.',
   hero: {
     lead: 'Know what to expect before, during and after your pest control appointment.',

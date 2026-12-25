@@ -2,7 +2,7 @@ import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
   label: 'Pest protection plans', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
-  title: 'Pest Protection Plans Melbourne', seoTitle: 'Pest Protection Plans Melbourne | A1 Termite & Pest Control',
+  title: 'Pest protection plans Melbourne', seoTitle: 'Pest Protection Plans Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Explore one-off, annual, regular and commercial pest protection options in Melbourne, including service inclusions, frequency and follow-up terms.',
   hero: {
     lead: 'Choose one-off treatment or a preventative pest management plan tailored to your Melbourne home or business.',
@@ -103,7 +103,7 @@ export const page: PageContent = {
             { title: 'Scheduled visits', body: ['Carry out the agreed inspection, monitoring and suitable targeted treatment.'] },
             { title: 'Review and adjust', body: ['Use observations and customer feedback to recommend adjustments to the next visit.'] }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },

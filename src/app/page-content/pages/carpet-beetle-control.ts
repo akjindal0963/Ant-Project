@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 15, label: 'Carpet Beetle Control', title: 'Carpet Beetle Control in Melbourne',
+  label: 'Carpet beetle control', title: 'Carpet beetle control in Melbourne',
   seoTitle: 'Carpet Beetle Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Carpet beetle control in Melbourne for wool, carpets and stored fabrics. Source identification, targeted treatment and prevention advice.',
   hero: {
@@ -11,7 +11,7 @@ export const page: PageContent = {
       label: 'Treatment pricing', value: 'Personalised quote',
       note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
     },
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'], call: 'Call now · 0406 161 308'
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -20,10 +20,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Source-Focused Assessment', body: ['Investigate affected fabrics and hiding areas.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Prevention & Aftercare', body: ['Guidance on cleaning and protecting textiles.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Source-focused assessment', body: ['Investigate affected fabrics and hiding areas.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Prevention & aftercare', body: ['Guidance on cleaning and protecting textiles.'] }
           ]
         }
       ]
@@ -47,7 +47,7 @@ export const page: PageContent = {
     {
       title: 'Get rid of carpet beetles at the source',
       blocks: [
-        { type: 'text', text: '**The larvae—not the adult beetles—usually damage fabrics.**' },
+        { type: 'text', text: '**The larvae, not the adult beetles, usually damage fabrics.**' },
         {
           type: 'text',
           text: 'Carpet beetle larvae feed on materials of animal origin, including wool, feathers, fur and lint containing natural fibres. Damage is often discovered in a wardrobe, stored rug, upholstery or carpet edge that has not been disturbed for months.'
@@ -60,7 +60,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why Carpet Beetle Infestations Should Not Be Ignored',
+      title: 'Why carpet beetle infestations should not be ignored',
       blocks: [
         {
           type: 'cards',
@@ -71,11 +71,11 @@ export const page: PageContent = {
           ],
           columns: 3
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Our Carpet Beetle Treatment Methods',
+      id: 'methods', title: 'Our carpet beetle treatment methods',
       blocks: [
         {
           type: 'cards',
@@ -98,7 +98,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Carpet Beetle Control Process – What’s Included',
+      id: 'process', title: 'What’s included in our carpet beetle control process',
       blocks: [
         { type: 'text', text: 'Cleaning and stored-item management are often central to effective carpet beetle control.' },
         {
@@ -131,12 +131,12 @@ export const page: PageContent = {
               more: { label: 'What this involves', text: ['Proper storage of clean natural-fibre items helps reduce reinfestation from unnoticed larvae.'] }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Carpet Beetle Control Pricing Melbourne',
+      id: 'pricing', title: 'Carpet beetle control pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -149,7 +149,7 @@ export const page: PageContent = {
             '**Specialist requirements** Any recommended cleaning, monitoring or return visit will be explained before booking.',
             'Your price depends on the property, infestation and treatment required and is confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -189,7 +189,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Protect fabrics before treatment.',
+      id: 'preparation', title: 'Protect fabrics before treatment',
       blocks: [
         {
           type: 'text',
@@ -223,7 +223,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Store wool and textiles to prevent damage.',
+          type: 'panel', title: 'Store wool and textiles to prevent damage',
           body: [
             [
               '**Remove lint and pet hair:** Remove lint, pet hair and dust from sheltered areas.',
@@ -257,7 +257,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Find the larvae before more fabrics are damaged.',
+      title: 'Find the larvae before more fabrics are damaged',
       blocks: [
         { type: 'text', text: 'Look for shed larval skins, irregular fabric damage and adult beetles near windows.' },
         {
@@ -344,10 +344,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We provide residential and commercial carpet beetle control throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.'
+          text: 'We provide residential and commercial carpet beetle control throughout metropolitan Melbourne.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -403,15 +403,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Carpet Beetle Control Quote',
+    title: 'Request a carpet beetle control quote',
     text: ['Tell us where you have found insects, shed skins or fabric damage. Photos and details of the affected materials will help us quote.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Carpet Beetle Control'

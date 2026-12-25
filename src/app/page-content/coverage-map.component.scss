@@ -1,0 +1,40 @@
+:host {
+  position: relative;
+  display: block;
+  aspect-ratio: 620 / 562;
+  user-select: none;
+}
+
+// The dots come from one small file, coloured here.
+.suburbs {
+  position: absolute;
+  inset: 0;
+  background: var(--map-dots, rgba(255, 255, 255, .6));
+  -webkit-mask: url('/assets/melbourne-suburbs.svg') center/100% 100% no-repeat;
+  mask: url('/assets/melbourne-suburbs.svg') center/100% 100% no-repeat;
+  transition: opacity .3s;
+}
+// The other suburbs step back, so the ones found stand out and their names are easy to read.
+:host(.showing-result) .suburbs { opacity: .55; }
+
+svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+text {
+  fill: #fff;
+  font: 500 21px/1 var(--font-body);
+  // Keeps a name readable where it crosses the dots.
+  paint-order: stroke;
+  stroke: var(--map-ground, var(--ink));
+  stroke-width: 10px;
+  stroke-linejoin: round;
+}
+.bay { fill: var(--map-dots, rgba(255, 255, 255, .6)); font-size: 17px; font-weight: 400; text-anchor: middle; stroke: none; }
+path { fill: none; stroke: var(--amber); stroke-width: 1.3; }
+.near { fill: #fff; }
+.found { fill: var(--amber); }
+.halo { fill: var(--amber); opacity: .3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .halo { animation: ring .5s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+  @keyframes ring { from { opacity: 0; scale: .3; } }
+}

@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 23, label: 'Termite Management Systems', title: 'Termite Management Systems for Melbourne Properties',
+  label: 'Termite management systems', title: 'Termite management systems for Melbourne properties',
   seoTitle: 'Termite Management Systems Melbourne | Barriers & Monitoring',
   metaDescription: 'Discuss termite barriers, monitoring systems and protection options for Melbourne properties, including existing buildings and new construction.',
   hero: {},
@@ -15,7 +15,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Protection for Existing Buildings',
+      title: 'Protection for existing buildings',
       blocks: [
         {
           type: 'text',
@@ -24,7 +24,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'New Homes, Extensions and Renovations',
+      title: 'New homes, extensions and renovations',
       blocks: [
         {
           type: 'text',
@@ -47,7 +47,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Management System FAQs',
+      title: 'Management system FAQs',
       blocks: [
         {
           type: 'faqs',
@@ -63,14 +63,14 @@ export const page: PageContent = {
             }
           ]
         },
-        { type: 'actions', links: [{ label: 'Request a Termite Management System Quote', href: '#quote' }] }
+        { type: 'actions', links: [{ label: 'Request a termite management system quote', href: '#quote' }] }
       ]
     }
   ],
   quote: {
-    title: 'Tell us what you have noticed.',
+    title: 'Tell us what you have noticed',
     text: ['Share the property suburb and a brief description of the pest activity. We can discuss the service and appointment options.'],
-    formTitle: 'Tell us what’s happening.',
+    formTitle: 'Tell us what’s happening',
     formPrivacy: 'Your details will be used to respond to your enquiry. See our [privacy policy](/privacy-policy).',
     service: 'Termite Management Systems'
   },

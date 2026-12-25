@@ -3,7 +3,7 @@ import { PageContent } from '../page-content.model';
 
 /** Facebook and Instagram lead forms link to this page, so its address must stay /privacy-policy. */
 export const page: PageContent = {
-  pageNumber: 29, label: 'Privacy policy', title: 'Privacy policy',
+  label: 'Privacy policy', title: 'Privacy policy',
   seoTitle: 'Privacy Policy | A1 Termite & Pest Control',
   metaDescription: 'How A1 Termite & Pest Control collects, uses and protects the personal information you share on our website, by phone or in our Facebook and Instagram forms.',
   parent: null,

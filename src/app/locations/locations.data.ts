@@ -28,6 +28,10 @@ export interface ServiceArea extends SuburbCopy {
   slug: string;
   name: string;
   region: string;
+  postcode: string;
+  /** Place on the suburb map. */
+  x: number;
+  y: number;
 }
 
 export const settings: Record<Setting, { risks: LocationCard[]; services: string[]; question: LocationFaq }> = {

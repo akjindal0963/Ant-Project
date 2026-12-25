@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 9, label: 'Spider Control', title: 'Spider Control in Melbourne',
+  label: 'Spider control', title: 'Spider control in Melbourne',
   seoTitle: 'Spider Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Spider control in Melbourne for homes and businesses. Species-aware inspection, targeted treatment and practical prevention.',
   hero: {
@@ -11,7 +11,7 @@ export const page: PageContent = {
       label: 'Treatment pricing', value: 'Personalised quote',
       note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
     },
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'], call: 'Call now · 0406 161 308'
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -20,10 +20,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Targeted Spider Treatments', body: ['Focus on affected areas and likely harbourage.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Prevention & Aftercare', body: ['Advice to reduce webs and recurring activity.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Targeted spider treatments', body: ['Focus on affected areas and likely harbourage.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Prevention & aftercare', body: ['Advice to reduce webs and recurring activity.'] }
           ]
         }
       ]
@@ -60,7 +60,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'When Professional Spider Control Can Help',
+      title: 'When professional spider control can help',
       blocks: [
         {
           type: 'cards',
@@ -77,11 +77,11 @@ export const page: PageContent = {
             { title: 'Different species', body: ['Wandering spiders and web-building spiders require different management approaches.'] }
           ]
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Our Professional Spider Treatment Methods',
+      id: 'methods', title: 'Our professional spider treatment methods',
       blocks: [
         {
           type: 'cards',
@@ -107,7 +107,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Spider Control Process – What’s Included',
+      id: 'process', title: 'What’s included in our spider control process',
       blocks: [
         { type: 'text', text: 'A blanket spray is not always suitable, particularly for ground-dwelling spiders.' },
         {
@@ -142,12 +142,12 @@ export const page: PageContent = {
               }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Spider Control Pricing Melbourne',
+      id: 'pricing', title: 'Spider control pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -165,7 +165,7 @@ export const page: PageContent = {
             '**Service scope** Any recommended follow-up depends on the site and activity; it will be explained before booking.',
             'Your price depends on the property, infestation and treatment required and is confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -211,7 +211,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Before managing spider hotspots.',
+      id: 'preparation', title: 'Before managing spider hotspots',
       blocks: [
         { type: 'text', text: 'Keep clear of suspected hazardous spiders and provide safe access to the areas identified for treatment.' },
         {
@@ -242,7 +242,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Make outdoor areas less attractive to spiders.',
+          type: 'panel', title: 'Make outdoor areas less attractive to spiders',
           body: [
             [
               '**Reduce sheltered clutter:** Reduce clutter around sheds and garages.',
@@ -279,7 +279,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'A sensible response to different spider sightings.',
+      title: 'A sensible response to different spider sightings',
       blocks: [
         { type: 'text', text: 'Not every spider needs a broad external spray. Start with the species, location and likelihood of contact.' },
         {
@@ -306,7 +306,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'What your spider sighting may mean.',
+      title: 'What your spider sighting may mean',
       blocks: [
         { type: 'text', text: 'Note recurring webs and sightings around sheltered areas without handling spiders.' },
         {
@@ -399,10 +399,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We provide residential and commercial spider control throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.'
+          text: 'We provide residential and commercial spider control throughout metropolitan Melbourne.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -458,15 +458,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Spider Control Quote',
+    title: 'Request a spider control quote',
     text: ['Tell us which areas are affected, whether spiders are indoors or outdoors and where webs keep returning.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Spider Control'

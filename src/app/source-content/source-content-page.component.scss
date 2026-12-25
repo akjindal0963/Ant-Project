@@ -1,48 +1,21 @@
-:host { display: block; color: #20252b; }
-.source-page { background: #fff; }
-.source-hero {
-  position: relative; display: flex; align-items: center; min-height: 390px; overflow: hidden; color: #fff;
-  background:
-    radial-gradient(ellipse at 84% 26%,rgba(54,111,230,.24),transparent 36%),
-    linear-gradient(125deg,#1b222c,#202a38 60%,#171e28);
-}
-.source-hero-inner { position: relative; z-index: 1; width: 100%; margin: 0; }
-.breadcrumbs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 36px; color: #c3cad3; font-size: 13px; }
-.breadcrumbs a { color: inherit; }
-.breadcrumbs a:hover { color: #fff; }
-.eyebrow { margin: 0 0 16px; color: #a9c6ff; font-size: 12px; letter-spacing: .16em; }
-.source-hero h1,.source-missing h1 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
-.source-hero h1 { max-width: 850px; margin: 0; color: #fff; font-size: clamp(40px, 5.6vw, 70px); letter-spacing: -.025em; line-height: 1.07; }
-.hero-lead,.hero-text,.hero-note { max-width: min(32em, 45vw); margin: 20px 0 0; line-height: 1.6; }
-.hero-lead { color: #fff; font-size: clamp(18px,1.45vw,21px); }
-.hero-text { margin-top: 10px; color: #d0d6dd; font-size: 17px; line-height: 1.7; }
-.hero-note { margin-top: 18px; color: #c3cad3; font-size: 14px; }
-.hero-price { display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: baseline; gap: 4px 12px; max-width: min(36em, 45vw); margin-top: 22px; }
-.hero-price span { color: #d0d6dd; }
-.hero-price strong { font-size: 26px; font-weight: 500; line-height: 1.2; }
-.hero-price small { grid-column: 1 / -1; color: #c3cad3; font-size: 14px; line-height: 1.55; }
-.hero-points { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 15px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.primary-action,.phone-action { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 12px 22px; border-radius: 12px; font-size: 14px; font-weight: 600; }
-.primary-action { color: #fff; background: linear-gradient(135deg,#3478f6,#205bd2); box-shadow: 0 10px 26px rgba(20,77,191,.26); }
-.phone-action { border: 1px solid rgba(255,255,255,.4); color: #fff; background: rgba(255,255,255,.045); transition: background .18s ease,border-color .18s ease; }
-.phone-action:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.72); }
-.source-copy { margin: 0 auto; }
-.source-related { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; padding: 26px 6%; border-top: 1px solid #e0e5eb; }
-.source-related a { color: #1d5fe4; font-size: 14px; font-weight: 600; }
-.source-missing { min-height: 60vh; padding: 110px max(calc((100% - 900px)/2), 6%); background: #f5f7fa; }
-.source-missing h1 { font-size: clamp(40px,5vw,60px); }
-.source-missing>p:not(.eyebrow) { margin-bottom: 28px; color: #56616d; }
-.source-missing>a:not(.primary-action) { margin-left: 18px; color: #1d5fe4; }
+:host { display: block; }
 
-@media (max-width: 760px) {
-  .source-hero { min-height: 330px; }
-  .breadcrumbs { margin-bottom: 27px; }
-  .hero-lead,.hero-text,.hero-note,.hero-price { max-width: none; }
-}
-@media (max-width: 560px) {
-  .source-hero { min-height: 310px; }
-  .breadcrumbs { gap: 7px; font-size: 12px; }
-  .hero-actions > * { min-height: 48px; }
-  .source-missing { padding: 76px 6%; }
+.page-hero .hero-price { margin-top: 24px; color: #fff; }
+.hero-price strong { margin-left: 6px; font-size: 24px; line-height: 1.3; }
+.hero-price small { display: block; margin-top: 2px; color: var(--fog); }
+.page-hero ul { display: flex; flex-wrap: wrap; gap: 2px 32px; margin: 20px 0 0; padding: 0; list-style: none; }
+.page-hero .hero-note { margin-top: 22px; font-size: 16px; line-height: 1.55; }
+
+// The model stands free on the charcoal, so all of it shows.
+.page-hero-image.model { margin-right: calc(var(--site-inset) * .5); }
+.page-hero-image.model > img { object-fit: contain; }
+
+app-suburb-checker .breadcrumbs { color: #e6eeff; }
+
+.related { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; padding: 28px var(--site-inset); }
+.missing { min-height: 60vh; }
+.missing h1 + p { max-width: 34em; margin-top: 18px; color: var(--slate); }
+
+@media (max-width: 860px) {
+  .page-hero-image.model { margin: 0 var(--site-inset) 20px; aspect-ratio: 5 / 4; }
 }

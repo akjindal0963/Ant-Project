@@ -1,5 +1,19 @@
 # A1 website content migration audit
 
+## Update, 25 December 2026: details that looked AI-made
+
+The words still follow the reference site. These small differences are on purpose:
+
+- The capital labels above headings are gone ("MORE PEST SERVICES", "YOUR NEXT STEP"), and so are the labels above some panels and link groups.
+- Arrows, ticks, middle dots and long dashes became plain punctuation. "Cockroach Control Process – What's Included" reads "What's included in our cockroach control process".
+- Headings use sentence-style capitals and have no full stop at the end.
+- The home page's "Clear advice. Practical protection." line and a few repeated quote buttons are gone. "Real solutions. Clear communication." reads "Real solutions and clear communication".
+- No page says how many suburbs have their own page. The home page no longer lists them. Other pages show the suburb search first, then the list, with a note that the rest of metropolitan Melbourne is serviced too.
+- "Can't find your suburb?" reads "Do we service your suburb?", because the search now stands on its own.
+- Quote forms: "Address of site" replaces "Suburb or postcode"; Residential and Commercial replace Home and Business.
+
+Postcodes and map positions come from GeoNames (CC BY 4.0, credited on the image credits page). The postcodes were checked against two other public lists.
+
 ## Update, 25 December 2026: licence, ABN and privacy policy
 
 - The business supplied Victorian pest control licence L013151 and ABN 81 699 211 160. They replace "available on request" on the home, About, Residential and Commercial pages, and the footer shows them on every page.

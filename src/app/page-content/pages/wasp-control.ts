@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 12, label: 'Wasp Control', title: 'Wasp Control & Nest Management in Melbourne',
+  label: 'Wasp control', title: 'Wasp control & nest management in Melbourne',
   seoTitle: 'Wasp Control & Nest Management Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Wasp control in Melbourne. Species and nest assessment, targeted professional management and safe-access planning.',
   hero: {
@@ -11,7 +11,7 @@ export const page: PageContent = {
       label: 'Treatment pricing', value: 'Personalised quote',
       note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
     },
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'], call: 'Call now · 0406 161 308'
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -20,10 +20,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Targeted Nest Assessment', body: ['Assess the nest location and access requirements.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Precautions & Aftercare', body: ['Discuss precautions and follow-up if needed.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Targeted nest assessment', body: ['Assess the nest location and access requirements.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Precautions & aftercare', body: ['Discuss precautions and follow-up if needed.'] }
           ]
         }
       ]
@@ -60,7 +60,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why a Wasp Nest Should Not Be Disturbed',
+      title: 'Why a wasp nest should not be disturbed',
       blocks: [
         {
           type: 'cards',
@@ -74,11 +74,11 @@ export const page: PageContent = {
             { title: 'Species matters', body: ['Bees and native wasps can be mistaken for pest wasps; identification guides the response.'] }
           ]
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Our Wasp Control Methods',
+      id: 'methods', title: 'Our wasp control methods',
       blocks: [
         {
           type: 'cards',
@@ -101,7 +101,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Wasp Control & Nest Management Process – What’s Included',
+      id: 'process', title: 'What’s included in our wasp control & nest management process',
       blocks: [
         { type: 'text', text: 'A suitable nest assessment is more important than indiscriminately spraying foraging wasps.' },
         {
@@ -131,12 +131,12 @@ export const page: PageContent = {
               more: { label: 'What this involves', text: ['Do not approach or seal an entrance until advised that activity has ceased.'] }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Wasp Control & Nest Management Pricing Melbourne',
+      id: 'pricing', title: 'Wasp control & nest management pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -149,7 +149,7 @@ export const page: PageContent = {
             '**Service scope** Physical nest removal and any follow-up are confirmed separately where appropriate.',
             'Your price depends on the property, infestation and treatment required and is confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -204,7 +204,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Keep people clear of an active nest.',
+      id: 'preparation', title: 'Keep people clear of an active nest',
       blocks: [
         { type: 'text', text: 'Keep people and pets away from the nest and do not block or disturb active access points.' },
         {
@@ -235,7 +235,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Discourage wasps around outdoor meals.',
+          type: 'panel', title: 'Discourage wasps around outdoor meals',
           body: [
             [
               '**Keep outdoor bins closed:** Keep outdoor bins closed and clean.',
@@ -263,7 +263,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Reading the wasp activity safely.',
+      title: 'Reading the wasp activity safely',
       blocks: [
         { type: 'text', text: 'Repeated flight into a particular opening can indicate a nest; observe only from a safe distance.' },
         {
@@ -350,10 +350,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We provide residential and commercial wasp control & nest management throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.'
+          text: 'We provide residential and commercial wasp control & nest management throughout metropolitan Melbourne.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -409,15 +409,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Wasp Control & Nest Management Quote',
+    title: 'Request a wasp control & nest management quote',
     text: ['Tell us where wasps are entering or gathering and whether the nest is near a doorway, roof or ground opening. Do not approach the nest.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Wasp Control'

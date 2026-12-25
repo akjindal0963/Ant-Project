@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  label: 'Pricing & quotes', parent: null, title: 'Pest Control Prices Melbourne',
+  label: 'Pricing & quotes', parent: null, title: 'Pest control prices Melbourne',
   seoTitle: 'Pest Control Prices Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Understand A1 pest control starting prices, specialist quotations and factors that affect the cost of treatment.',
   hero: {
@@ -43,22 +43,22 @@ export const page: PageContent = {
           type: 'cards',
           cards: [
             {
-              title: 'General pest treatment — from $180',
+              title: 'General pest treatment from $180',
               body: ['A starting price for selected general pest treatments. Property size, pest type and treatment needs may affect the quote.'],
               links: [{ label: 'General pest control', href: '/services/general-pest-control' }]
             },
             {
-              title: 'Specialist treatment — personalised quote',
+              title: 'Specialist treatment by personalised quote',
               body: ['Rodent, bed bug, termite and other specialist services are assessed individually.'],
               links: [{ label: 'Explore services', href: '/services' }]
             },
             {
-              title: 'Regular protection — custom quote',
+              title: 'Regular protection by custom quote',
               body: ['Discuss preventative and ongoing servicing options based on the property and pest pressure.'],
               links: [{ label: 'Protection plans', href: '/content/pest-protection-plans' }]
             },
             {
-              title: 'Commercial pest management — custom quote',
+              title: 'Commercial pest management by custom quote',
               body: ['The quote considers site size, operating hours, monitoring, documentation and service frequency.'],
               links: [{ label: 'Commercial pest control', href: '/services/commercial-pest-control' }]
             }

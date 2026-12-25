@@ -22,11 +22,9 @@ const serviceOptions = [
   styleUrl: './quote-section.component.scss'
 })
 export class QuoteSectionComponent {
-  @Input() eyebrow = 'YOUR NEXT STEP';
-
-  /** Suburb filled in for visitors who come from a location page. */
+  /** Suburb filled in for visitors who come from a location page. They add the street. */
   @Input() set suburb(value: string | undefined) {
-    this.form.suburb = value ?? '';
+    this.form.address = value ?? '';
   }
 
   @Input({ required: true }) set content(value: QuoteContent) {
@@ -38,7 +36,7 @@ export class QuoteSectionComponent {
 
   quote!: QuoteContent;
   readonly serviceOptions = serviceOptions;
-  form = { name: '', phone: '', email: '', suburb: '', service: '', propertyType: '', details: '' };
+  form = { name: '', phone: '', email: '', address: '', service: '', propertyType: '', details: '' };
   submissionAttempted = false;
   submitted = false;
   isSubmitting = false;
@@ -59,7 +57,7 @@ export class QuoteSectionComponent {
     try {
       await sendContactEnquiry({
         name: this.form.name, email: this.form.email, phone: this.form.phone,
-        message: [`Service: ${this.form.service}`, `Suburb: ${this.form.suburb}`,
+        message: [`Service: ${this.form.service}`, `Address of site: ${this.form.address}`,
           this.form.propertyType ? `Property type: ${this.form.propertyType}` : '', this.form.details].filter(Boolean).join('\n')
       });
       quoteForm.resetForm();

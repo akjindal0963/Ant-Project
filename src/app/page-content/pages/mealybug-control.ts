@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 18, label: 'Mealybug Management', title: 'Mealybug Management in Melbourne',
+  label: 'Mealybug management', title: 'Mealybug management in Melbourne',
   seoTitle: 'Mealybug Management Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Mealybug management enquiries in Melbourne. Plant identification and horticultural treatment or specialist referral options subject to confirmation.',
   hero: {
@@ -9,8 +9,7 @@ export const page: PageContent = {
     text: 'Mealybugs feed on plant sap and can spread between plants. Share details of the affected plants so we can discuss the right horticultural assessment or specialist referral.',
     price: { label: 'Specialist service', value: 'Personalised quote', note: 'Pricing depends on the assessment, property and agreed treatment scope.' },
     points: ['Melbourne property enquiries', 'Clear personalised quotes'],
-    note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.',
-    call: 'Call now · 0406 161 308'
+    note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.'
   },
   sections: [
     {
@@ -19,10 +18,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Melbourne-Based Service', body: ['Local advice for homes and businesses.'] },
-            { title: 'Plant-Specific Assessment', body: ['Investigate affected plants and visible activity.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Prevention & Aftercare', body: ['Discuss suitable options and recurring activity.'] }
+            { title: 'Melbourne-based service', body: ['Local advice for homes and businesses.'] },
+            { title: 'Plant-specific assessment', body: ['Investigate affected plants and visible activity.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Prevention & aftercare', body: ['Discuss suitable options and recurring activity.'] }
           ]
         }
       ]
@@ -62,7 +61,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why Plant Pest Activity Needs Attention',
+      title: 'Why plant pest activity needs attention',
       blocks: [
         {
           type: 'cards',
@@ -73,11 +72,11 @@ export const page: PageContent = {
           ],
           columns: 3
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Mealybug Assessment and Management Options',
+      id: 'methods', title: 'Mealybug assessment and management options',
       blocks: [
         {
           type: 'cards',
@@ -103,7 +102,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Mealybug Management – What Happens Next',
+      id: 'process', title: 'What happens next with mealybug management',
       blocks: [
         { type: 'text', text: 'This page is informational; horticultural treatment and service availability need separate confirmation.' },
         {
@@ -135,12 +134,12 @@ export const page: PageContent = {
               }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Mealybug Management Pricing Melbourne',
+      id: 'pricing', title: 'Mealybug management pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -153,7 +152,7 @@ export const page: PageContent = {
             '**Specialist requirements** Horticultural treatment or referral availability must be confirmed before booking.',
             '*A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -199,7 +198,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Prepare affected plants for assessment.',
+      id: 'preparation', title: 'Prepare affected plants for assessment',
       blocks: [
         { type: 'text', text: 'Note the affected plants and avoid moving potentially infested plants unnecessarily before receiving advice.' },
         {
@@ -230,7 +229,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Monitor new growth and neighbouring plants.',
+          type: 'panel', title: 'Monitor new growth and neighbouring plants',
           body: [
             [
               '**Inspect newly acquired plants:** Quarantine and inspect new plants.',
@@ -258,7 +257,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Check the plant, not the skirting board.',
+      title: 'Check the plant, not the skirting board',
       blocks: [
         { type: 'text', text: 'White cottony patches, sticky residue and associated ant activity can help identify the plant pest concern.' },
         {
@@ -336,10 +335,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We welcome residential and commercial mealybug management enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation. Choose your suburb to explore local pest control services.'
+          text: 'We welcome residential and commercial mealybug management enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -395,15 +394,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Discuss Your Mealybug Management Enquiry',
+    title: 'Discuss your mealybug management enquiry',
     text: ['Send photos of the affected plant and insects if you can safely take them. We will discuss whether a suitable specialist service is available.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Mealybug Management'

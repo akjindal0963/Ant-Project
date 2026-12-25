@@ -10,7 +10,7 @@ export interface ContentLink {
   label: string;
   /** A site path, a #section on the same page, a tel: number or an outside address. */
   href: string;
-  /** Short description shown under the label where links appear as cards. */
+  /** Short description shown under the label in a titled set of links. */
   text?: string;
 }
 
@@ -29,7 +29,6 @@ export interface ContentPanel {
   type: 'panel';
   id?: string;
   tone?: 'dark';
-  label?: string;
   title?: string;
   price?: string;
   body?: ContentPart[];
@@ -40,14 +39,15 @@ export type ContentBlock =
   | { type: 'text'; text: RichText }
   | { type: 'subheading'; text: string }
   | { type: 'list'; items: RichText[] }
-  | { type: 'cards'; cards: ContentCard[]; columns?: 3; numbered?: boolean }
+  /** Short texts side by side, or steps that follow one another from top to bottom. */
+  | { type: 'cards'; cards: ContentCard[]; columns?: 3; steps?: boolean }
   | ContentPanel
   /** Quote and phone buttons. */
   | { type: 'actions'; links: ContentLink[] }
   /** Compact links to other sections or pages. */
   | { type: 'links'; label?: string; links: ContentLink[] }
   /** A titled set of links, each with its own description. */
-  | { type: 'group'; label: string; title: string; text: string; links: ContentLink[] }
+  | { type: 'group'; title: string; text: string; links: ContentLink[] }
   | { type: 'table'; columns: string[]; rows: { label: RichText; note?: string; value: string }[] }
   | { type: 'faqs'; items: { question: string; answer: RichText[] }[] }
   /** Blocks shared by many pages. */
@@ -70,8 +70,6 @@ export interface PageHero {
   note?: RichText;
   /** First button. Defaults to "Get a free quote". */
   action?: ContentLink;
-  /** Label of the phone button. Defaults to "Call 0406 161 308". */
-  call?: string;
 }
 
 /** The closing invitation and the quote form beside it. */
@@ -90,8 +88,6 @@ export interface QuoteContent {
 }
 
 export interface PageContent {
-  /** Hook for the page-specific hero styles in styles.css. */
-  pageNumber?: number;
   /** Name in the breadcrumb. */
   label: string;
   /** Page above this one in the breadcrumb: Services unless set, null for pages directly under Home. */

@@ -1,32 +1,46 @@
 @if (page; as content) {
-  <main class="source-page" id="main-content" [attr.data-page-number]="content.pageNumber ?? null">
-    <header class="source-hero">
-      <div class="source-hero-inner">
+  <main id="main-content">
+    @if (slug === 'service-areas') {
+      <app-suburb-checker id="suburb-checker" [map]="true" [opensPage]="true">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span><span>{{ content.label }}</span></nav>
+        <h1>{{ content.title }}</h1>
+      </app-suburb-checker>
+    } @else {
+    <header class="page-hero on-dark" [class.plain]="!picture">
+      <div class="page-hero-copy">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span>@if (parent) {<a [routerLink]="parent.href">{{ parent.label }}</a><span aria-hidden="true">/</span>}<span>{{ content.label }}</span></nav>
-        <p class="eyebrow">A1 TERMITE &amp; PEST CONTROL <span aria-hidden="true">·</span> MELBOURNE</p>
-        <h1 [class.long-title]="hasLongTitle">{{ content.title }}</h1>
-        @if (content.hero.lead) {<p class="hero-lead"><app-rich-text [text]="content.hero.lead" /></p>}
-        @if (content.hero.text) {<p class="hero-text"><app-rich-text [text]="content.hero.text" /></p>}
+        <h1>{{ content.title }}</h1>
+        @if (content.hero.lead) {<p class="lead"><app-rich-text [text]="content.hero.lead" /></p>}
+        @if (content.hero.text) {<p><app-rich-text [text]="content.hero.text" /></p>}
         @if (content.hero.price; as price) {
-          <div class="hero-price"><span>{{ price.label }}</span><strong>{{ price.value }}</strong><small>{{ price.note }}</small></div>
+          <p class="hero-price">{{ price.label }} <strong>{{ price.value }}</strong><small>{{ price.note }}</small></p>
         }
-        @if (content.hero.points) {<ul class="hero-points">@for (point of content.hero.points; track point) {<li>✓ {{ point }}</li>}</ul>}
-        <div class="hero-actions">
-          @if (content.quote) {<a class="primary-action" [contentLink]="content.hero.action?.href ?? '#quote'">{{ content.hero.action?.label ?? 'Get a free quote' }} <span aria-hidden="true">↗</span></a>}
-          <a class="phone-action" href="tel:+61406161308">{{ content.hero.call ?? 'Call 0406 161 308' }}</a>
+        @if (content.hero.points) {<ul>@for (point of content.hero.points; track point) {<li>{{ point }}</li>}</ul>}
+        <div class="actions">
+          @if (content.quote) {<a class="button" [contentLink]="content.hero.action?.href ?? '#quote'">{{ content.hero.action?.label ?? 'Get a free quote' }}</a>}
+          <a class="button outline" href="tel:+61406161308">Call 0406 161 308</a>
         </div>
         @if (content.hero.note) {<p class="hero-note"><app-rich-text [text]="content.hero.note" /></p>}
       </div>
+      @if (picture; as image) {
+        <div class="page-hero-image" [class.model]="image.model">
+          <img [src]="image.src" [attr.srcset]="image.srcset" [attr.sizes]="image.srcset ? '(max-width: 860px) 100vw, 1100px' : null"
+            [width]="image.width" [height]="image.height" [style.object-position]="image.position" alt="" fetchpriority="high">
+        </div>
+      }
     </header>
+    }
 
-    <article class="source-copy" [class.wide]="hasCards">
-      <app-content-sections [sections]="content.sections" [slug]="slug" [quoteLink]="content.quote ? '#quote' : '/content/contact-us#quote'" />
-    </article>
+    <app-content-sections [sections]="content.sections" [slug]="slug" [quoteLink]="content.quote ? '#quote' : '/content/contact-us#quote'" />
 
-    @if (content.quote) {<app-quote-section [content]="content.quote" [eyebrow]="slug === 'contact-us' ? 'CONTACT A1' : 'YOUR NEXT STEP'" />}
+    @if (content.quote) {<app-quote-section [content]="content.quote" />}
 
-    <footer class="source-related">@for (link of content.related; track link.href) {<a [contentLink]="link.href">{{ link.label }}</a>}<a routerLink="/services">Explore all services</a><a routerLink="/service-areas">Service areas</a><a routerLink="/contact">Contact A1</a></footer>
+    <nav class="related" aria-label="Related pages">@for (link of content.related; track link.href) {<a class="text-link" [contentLink]="link.href">{{ link.label }}</a>}<a class="text-link" routerLink="/services">Explore all services</a><a class="text-link" routerLink="/service-areas">Service areas</a><a class="text-link" routerLink="/contact">Contact A1</a></nav>
   </main>
 } @else {
-  <main class="source-missing"><p class="eyebrow">PAGE NOT FOUND</p><h1>We couldn’t find that page.</h1><p>The page may have moved. Return to our homepage, explore our services or contact us for help.</p><a class="primary-action" routerLink="/">Return to the homepage <span aria-hidden="true">↗</span></a><a routerLink="/services">Explore services</a></main>
+  <main class="missing section" id="main-content">
+    <h1>We couldn’t find that page.</h1>
+    <p class="lead">The page may have moved. Return to our homepage, explore our services or contact us for help.</p>
+    <div class="actions"><a class="button" routerLink="/">Return to the homepage</a><a class="button outline" routerLink="/services">Explore services</a></div>
+  </main>
 }

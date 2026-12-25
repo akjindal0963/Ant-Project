@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 7, label: 'Cockroach Control', title: 'Cockroach Control in Melbourne',
+  label: 'Cockroach control', title: 'Cockroach control in Melbourne',
   seoTitle: 'Cockroach Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Professional cockroach control in Melbourne, including German cockroach infestations, targeted baiting, monitoring and follow-up.',
   hero: {
@@ -11,7 +11,7 @@ export const page: PageContent = {
       label: 'Treatment pricing', value: 'Personalised quote',
       note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
     },
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'], call: 'Call now · 0406 161 308'
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -20,10 +20,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Targeted Cockroach Treatments', body: ['Focus on hiding areas and breeding sites.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Prevention & Follow-up Support', body: ['Guidance on sanitation and recurring activity.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Targeted cockroach treatments', body: ['Focus on hiding areas and breeding sites.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Prevention & follow-up support', body: ['Guidance on sanitation and recurring activity.'] }
           ]
         }
       ]
@@ -83,7 +83,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why Cockroach Control Should Not Wait',
+      title: 'Why cockroach control should not wait',
       blocks: [
         {
           type: 'cards',
@@ -100,11 +100,11 @@ export const page: PageContent = {
             { title: 'Business disruption', body: ['Recurring activity in food premises can undermine hygiene and customer confidence.'] }
           ]
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'Our Professional Cockroach Treatment Methods',
+      id: 'methods', title: 'Our professional cockroach treatment methods',
       blocks: [
         {
           type: 'cards',
@@ -131,7 +131,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'Cockroach Control Process – What’s Included',
+      id: 'process', title: 'What’s included in our cockroach control process',
       blocks: [
         { type: 'text', text: 'Food and water reduction, species identification and careful product selection all influence the outcome.' },
         {
@@ -170,12 +170,12 @@ export const page: PageContent = {
               }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'Cockroach Control Pricing Melbourne',
+      id: 'pricing', title: 'Cockroach control pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -188,7 +188,7 @@ export const page: PageContent = {
             '**Service scope** Commercial kitchens may require additional access and coordination; these requirements are confirmed in your quote.',
             'Your price depends on the property, infestation and treatment required and is confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -243,7 +243,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Prepare your kitchen for treatment.',
+      id: 'preparation', title: 'Prepare your kitchen for treatment',
       blocks: [
         { type: 'text', text: 'Clear access to affected cupboards and appliances as instructed so concealed harbourages can be inspected.' },
         {
@@ -274,7 +274,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Stop the conditions that attract cockroaches.',
+          type: 'panel', title: 'Stop the conditions that attract cockroaches',
           body: [
             [
               '**Seal food and remove waste:** Seal food and remove rubbish regularly.',
@@ -314,7 +314,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Why treatment differs by cockroach species.',
+      title: 'Why treatment differs by cockroach species',
       blocks: [
         {
           type: 'text',
@@ -344,7 +344,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Where cockroaches leave evidence.',
+      title: 'Where cockroaches leave evidence',
       blocks: [
         { type: 'text', text: 'Regular sightings, droppings and activity around appliances can help identify where cockroaches are hiding.' },
         {
@@ -437,10 +437,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We provide residential and commercial cockroach control throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.'
+          text: 'We provide residential and commercial cockroach control throughout metropolitan Melbourne.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -496,15 +496,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request a Cockroach Control Quote',
+    title: 'Request a cockroach control quote',
     text: ['Tell us where you see cockroaches, whether they appear during the day and whether small insects or egg cases are present.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Cockroach Control'

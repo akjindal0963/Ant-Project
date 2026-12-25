@@ -21,7 +21,7 @@ export class ServicesIndexComponent {
       '**Talk to A1 about the signs at your property.**',
       'Call or use the form to explain what you have noticed. We will discuss service availability and a personalised quote.'
     ],
-    asideTitle: 'Start with a conversation.',
+    asideTitle: 'Start with a conversation',
     aside: ['Tell us where the activity is happening and what you have observed.'],
     formTitle: 'Not sure what pest it is?',
     formText: 'Tell us what you have seen and we will discuss the next step.',

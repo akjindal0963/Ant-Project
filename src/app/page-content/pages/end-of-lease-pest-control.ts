@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  pageNumber: 25, label: 'End-of-Lease Pest Control', title: 'End-of-Lease Pest Control in Melbourne',
+  label: 'End-of-lease pest control', title: 'End-of-lease pest control in Melbourne',
   seoTitle: 'End-of-Lease Pest Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'End-of-lease pest control and flea treatment enquiries in Melbourne. Clear scope, flexible appointments and service documentation.',
   hero: {
@@ -11,7 +11,7 @@ export const page: PageContent = {
       label: 'Treatment pricing', value: 'Personalised quote',
       note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
     },
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'], call: 'Call now · 0406 161 308'
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -20,10 +20,10 @@ export const page: PageContent = {
         {
           type: 'cards',
           cards: [
-            { title: 'Licensed Local Technicians', body: ['Professional pest control across Melbourne.'] },
-            { title: 'Lease-Specific Treatment', body: ['Confirm the pest service requested by your agent.'] },
-            { title: 'Upfront Pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Move-Out Scheduling', body: ['Discuss access, timing and service documentation.'] }
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
+            { title: 'Lease-specific treatment', body: ['Confirm the pest service requested by your agent.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Move-out scheduling', body: ['Discuss access, timing and service documentation.'] }
           ]
         }
       ]
@@ -54,13 +54,13 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'Before booking a treatment solely because an agent requested one, confirm the exact requirement, whether there is known pest activity and what documentation they expect. A quote should describe a genuine service—not an invented mandatory treatment.'
+          text: 'Before booking a treatment solely because an agent requested one, confirm the exact requirement, whether there is known pest activity and what documentation they expect. A quote should describe a genuine service, not an invented mandatory treatment.'
         },
         { type: 'text', text: 'Discuss your specific property, access and treatment requirements before booking any work.' }
       ]
     },
     {
-      title: 'What to Organise Before Your Lease Ends',
+      title: 'What to organise before your lease ends',
       blocks: [
         {
           type: 'cards',
@@ -71,11 +71,11 @@ export const page: PageContent = {
           ],
           columns: 3
         },
-        { type: 'actions', links: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
+        { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
     },
     {
-      id: 'methods', title: 'End-of-Lease Treatment Options',
+      id: 'methods', title: 'End-of-lease treatment options',
       blocks: [
         {
           type: 'cards',
@@ -98,7 +98,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'process', title: 'End-of-Lease Pest Control Process – What’s Included',
+      id: 'process', title: 'What’s included in our end-of-lease pest control process',
       blocks: [
         { type: 'text', text: 'Confirm necessity, access and documentation before paying for a service.' },
         {
@@ -127,12 +127,12 @@ export const page: PageContent = {
               more: { label: 'What this involves', text: ['Ask in advance what invoice or service document will be available for the rental agent.'] }
             }
           ],
-          numbered: true
+          steps: true
         }
       ]
     },
     {
-      id: 'pricing', title: 'End-of-Lease Pest Control Pricing Melbourne',
+      id: 'pricing', title: 'End-of-lease pest control pricing Melbourne',
       blocks: [
         {
           type: 'panel', title: 'Personalised service quote',
@@ -145,7 +145,7 @@ export const page: PageContent = {
             '**Service scope** We will confirm the requested service documentation and timing before booking.',
             'Your price depends on the property, infestation and treatment required and is confirmed before booking.'
           ],
-          actions: [{ label: 'Get a Free Quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
@@ -194,7 +194,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Prepare for move-out pest treatment.',
+      id: 'preparation', title: 'Prepare for move-out pest treatment',
       blocks: [
         { type: 'text', text: 'Confirm the requested treatment and coordinate access around your move and cleaning appointments.' },
         {
@@ -225,7 +225,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Avoid recurring pests during tenancy.',
+          type: 'panel', title: 'Avoid recurring pests during tenancy',
           body: [
             [
               '**Keep pet resting areas clean:** Keep pet bedding and carpets clean during tenancy.',
@@ -259,7 +259,7 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'What your agent\'s request actually means.',
+      title: 'What your agent\'s request actually means',
       blocks: [
         {
           type: 'text',
@@ -355,10 +355,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We provide residential and commercial end-of-lease pest control throughout metropolitan Melbourne. Choose your suburb to explore local pest control services.'
+          text: 'We provide residential and commercial end-of-lease pest control throughout metropolitan Melbourne.'
         },
-        { type: 'areas' },
-        { type: 'suburb-checker' }
+        { type: 'suburb-checker' },
+        { type: 'areas' }
       ]
     },
     {
@@ -414,15 +414,15 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request an End-of-Lease Pest Control Quote',
+    title: 'Request an end-of-lease pest control quote',
     text: ['Send us the property manager’s written request, your suburb, property size and expected key-handover date so we can discuss a suitable booking.'],
-    small: ['Personalised quotes · Metropolitan Melbourne', 'Appointments and service scope subject to confirmation.'],
-    asideTitle: 'Tell us about your pest problem.',
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
       'Use the form on this page or call us directly.'
     ],
-    formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formTitle: 'Request your pest control quote', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'End-of-Lease Pest Control'
