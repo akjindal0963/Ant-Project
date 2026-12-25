@@ -2,7 +2,7 @@ import { InspectionComponent } from './inspection.component';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { licenceNumber } from '../business-details';
 import { CertificationsComponent } from '../certifications/certifications.component';
-import { sendContactEnquiry } from '../contact-enquiry';
+import { enquiryProblem, sendContactEnquiry } from '../contact-enquiry';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
@@ -85,11 +85,11 @@ export class HomeComponent {
         message: [`Service: ${this.form.pest}`, `Address of site: ${this.form.address}`,
           this.form.propertyType ? `Property type: ${this.form.propertyType}` : '', this.form.message].filter(Boolean).join('\n')
       });
-      quoteForm.resetForm();
+      quoteForm.resetForm({ pest: '', propertyType: '' });
       this.submissionAttempted = false;
       this.submitted = true;
-    } catch {
-      this.errorMessage = 'Unable to submit your enquiry. Please try again.';
+    } catch (error) {
+      this.errorMessage = enquiryProblem(error);
     } finally {
       this.isSubmitting = false;
       this.changeDetector.markForCheck();

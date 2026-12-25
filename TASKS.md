@@ -33,10 +33,11 @@
 - [x] Remove every detail that made the design look AI-made, on all pages, and rebuild the shared styles (25 December 2026).
 - [x] Make the suburb search its own section with a map, and accept postcodes everywhere a suburb can be searched.
 - [x] Put the footer links in vertical columns, and ask for the address of the site in the quote forms.
+- [x] Fix the enquiry Worker: enquiries reach both recipients, an email address is optional, and visitors see what to correct.
 
 ## Pending
 
-- [ ] Choose and connect the quote form to an email/API/CRM destination.
+- [ ] Put the corrected `src/worker.ts` live in Cloudflare and send one real test enquiry.
 - [ ] Confirm actual serviceable suburbs, phone number, price and appointment details before publishing.
 - [ ] Have the business read the privacy policy and confirm it matches how they work.
 - [ ] Get the insurer and any approved plan prices from the business, and have the terms page reviewed (see `CONTENT_AUDIT.md`).

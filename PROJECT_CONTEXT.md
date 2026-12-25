@@ -22,7 +22,7 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - Reduced-motion preferences are respected by anchor scrolling and by page transitions/animations.
 - Latest iPhone Pro Max refinement reduced the Ant Control hero headline and centered/grouped the mobile navigation links.
 - Main headings on Home and Ant Control now use a slightly more restrained responsive scale. The Home mobile contact headline stays around 30–32px for a modest reduction while preserving its hierarchy.
-- Quote forms are preview-only and do not send or store enquiries. The pages direct visitors to call until an enquiry endpoint is connected.
+- The quote forms send enquiries to `https://a1termiteandpestcontrol.com.au/api/contact`, a Cloudflare Worker. Its code is `src/worker.ts`, and it emails each enquiry through Resend to the addresses in `RECIPIENTS`. The visitor's email address is optional. When the Worker refuses a field, the form shows its reason.
 - Reference palette: charcoal `#20252b`, electric blue `#1d5fe4`, white `#ffffff`, and cool gray `#f3f5f7` / `#d8dee5`.
 - Existing Home photography is displayed without the previous blue tint or image filters.
 
@@ -103,7 +103,7 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - The latest charcoal, white and electric-blue theme and location pages have not been visually reviewed at desktop and mobile widths.
 - This update did not run a build or tests.
 - The earlier Home and Ant layouts were reviewed at desktop, tablet and mobile widths before the current service expansion; review the expanded pages at narrow widths before launch.
-- The quote forms do not send or persist enquiries; connect them to the client's chosen email/API/CRM before production use.
+- This repository holds no deployment settings for the enquiry Worker. After changing `src/worker.ts`, check that the version in Cloudflare matches it, then send one real test enquiry.
 - Page wording follows the Wix reference site (see the December 2026 update in `CONTENT_AUDIT.md`, which also lists what was changed for launch). Confirm business-specific authorisations and service scope before publishing specialist service claims.
 - Confirm whether the supplied phone, starting price ($180), service coverage, and appointment wording are approved client details.
 - Review final mobile screenshots on a real device or browser emulator after future CSS edits. Several layout refinements were made from full-page iPhone screenshots.
@@ -113,6 +113,6 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 ## Exact next steps
 
 1. Review `/`, `/services`, `/services/ant-control` and representative service detail routes at desktop, tablet and mobile widths.
-2. Connect the preview quote forms to the business's chosen email/API/CRM endpoint and add confirmed success and error states.
+2. Check that the enquiry Worker in Cloudflare matches `src/worker.ts`, then send one real test enquiry.
 3. Confirm business contact details, pricing, service availability and specialist authorisations before publishing.
 4. Add other non-service pages from the content master only when requested, then confirm privacy details and image attribution before deployment.

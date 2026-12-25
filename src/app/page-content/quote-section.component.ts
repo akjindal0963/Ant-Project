@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { sendContactEnquiry } from '../contact-enquiry';
+import { enquiryProblem, sendContactEnquiry } from '../contact-enquiry';
 import { QuoteContent } from './page-content.model';
 import { RichTextComponent } from './rich-text.component';
 
@@ -60,11 +60,11 @@ export class QuoteSectionComponent {
         message: [`Service: ${this.form.service}`, `Address of site: ${this.form.address}`,
           this.form.propertyType ? `Property type: ${this.form.propertyType}` : '', this.form.details].filter(Boolean).join('\n')
       });
-      quoteForm.resetForm();
+      quoteForm.resetForm({ service: this.quote.service ?? '', propertyType: '' });
       this.submissionAttempted = false;
       this.submitted = true;
-    } catch {
-      this.errorMessage = 'Unable to submit your enquiry. Please try again.';
+    } catch (error) {
+      this.errorMessage = enquiryProblem(error);
     } finally {
       this.isSubmitting = false;
       this.changeDetector.markForCheck();

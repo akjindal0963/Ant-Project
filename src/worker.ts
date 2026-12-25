@@ -71,11 +71,10 @@ function validateForm(data) {
     errors.name = "Name cannot exceed 100 characters.";
   }
 
-  if (!email) {
-    errors.email = "Please enter your email address.";
-  } else if (email.length > 254) {
+  // The website calls the email address optional, so only check one that was given.
+  if (email.length > 254) {
     errors.email = "Email address is too long.";
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  } else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errors.email = "Please enter a valid email address.";
   }
 
@@ -232,7 +231,7 @@ export default {
       const html = `
         <h2>New Website Enquiry</h2>
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Email:</strong> ${email ? escapeHtml(email) : "Not given"}</p>
         <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
         <p><strong>Message:</strong></p>
         <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
@@ -251,8 +250,9 @@ export default {
             },
             body: JSON.stringify({
               from: SENDER,
-              to: [RECIPIENT],
-              reply_to: email,
+              to: RECIPIENTS,
+              // Replying to the email answers the visitor, if they left an address.
+              ...(email ? { reply_to: email } : {}),
               subject: `New Website Enquiry from ${name}`,
               html
             }),
