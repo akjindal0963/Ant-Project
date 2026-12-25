@@ -130,6 +130,6 @@ export const page: PageContent = {
     title: 'Need advice about a specific pest?',
     text: ['Tell us what you have seen and which areas are affected. We can help you identify the right next step and provide a personalised quote.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   }
 };

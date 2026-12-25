@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
 import { ContentLinkDirective } from '../page-content/content-link.directive';
 import { ContentSectionsComponent } from '../page-content/content-sections.component';
 import { ContentLink, PageContent } from '../page-content/page-content.model';
 import { ResolvedPage } from '../page-content/page-loaders';
 import { QuoteSectionComponent } from '../page-content/quote-section.component';
 import { RichTextComponent } from '../page-content/rich-text.component';
+import { PageHeadService } from '../page-head.service';
 
 @Component({
   selector: 'app-source-content-page',
@@ -20,14 +20,14 @@ export class SourceContentPageComponent {
   slug = '';
   parent: ContentLink | null = null;
 
-  constructor(route: ActivatedRoute, title: Title, meta: Meta) {
+  constructor(route: ActivatedRoute, head: PageHeadService) {
     route.data.subscribe(data => {
       const { slug, content } = data['page'] as ResolvedPage;
       this.slug = slug;
       this.page = content;
       this.parent = content?.parent === undefined ? { label: 'Services', href: '/services' } : content.parent;
-      title.setTitle(content?.seoTitle ?? 'A1 Termite & Pest Control | Melbourne');
-      meta.updateTag({ name: 'description', content: content?.metaDescription ?? 'Pest control and termite services across metropolitan Melbourne.' });
+      if (content) head.describe(content.seoTitle, content.metaDescription);
+      else head.describeMissing('Page not found | A1 Termite & Pest Control', 'Pest control and termite services across metropolitan Melbourne.');
     });
   }
 

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
+import { PageHeadService } from '../page-head.service';
 import { infoPages, InfoPageData } from './info-pages.data';
 
 @Component({
@@ -14,11 +14,10 @@ import { infoPages, InfoPageData } from './info-pages.data';
 export class InfoPageComponent {
   page: InfoPageData;
 
-  constructor(route: ActivatedRoute, title: Title, meta: Meta) {
+  constructor(route: ActivatedRoute, head: PageHeadService) {
     const key = String(route.snapshot.data['pageKey'] ?? 'not-found');
     this.page = infoPages[key] ?? infoPages['not-found'];
-    title.setTitle(`${this.page.title} | A1 Termite & Pest Control`);
-    meta.updateTag({ name: 'description', content: this.page.description });
+    head.describeMissing(`${this.page.title} | A1 Termite & Pest Control`, this.page.description);
   }
 
   isTelephoneAction(): boolean {

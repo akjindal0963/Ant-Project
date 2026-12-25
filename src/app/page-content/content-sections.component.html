@@ -90,6 +90,9 @@
           <app-service-area-links />
           @if (slug !== 'service-areas') {<p class="all-areas"><a contentLink="/content/service-areas">Explore all Melbourne locations <span aria-hidden="true">↗</span></a></p>}
         }
+        @case ('certifications') {
+          <app-certifications />
+        }
         @case ('suburb-checker') {
           <app-suburb-checker id="suburb-checker" [quoteLink]="quoteLink" />
         }

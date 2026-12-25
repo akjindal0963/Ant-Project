@@ -1,7 +1,6 @@
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, effect, inject, ElementRef, HostListener, OnDestroy, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MenuVisibility } from '../site-layout/menu-visibility';
-import { houseImage } from './inspection-media';
 
 interface InspectionPoint {
   x: number;
@@ -23,6 +22,7 @@ interface InspectionPoint {
 })
 export class InspectionComponent implements AfterViewInit, OnDestroy {
   @ViewChild('film') private film!: ElementRef<HTMLVideoElement>;
+  @ViewChild('house') private house!: ElementRef<HTMLImageElement>;
   @ViewChild('model') private model!: ElementRef<HTMLElement>;
   @ViewChild('photoToggle') private photoToggle!: ElementRef<HTMLButtonElement>;
 
@@ -32,14 +32,14 @@ export class InspectionComponent implements AfterViewInit, OnDestroy {
     { x: 60, y: 85, title: 'Foundations', text: 'Mud tubes along the edge of a slab can be a sign of termites.', path: 'termite-inspections', link: 'Termite inspections', view: 'interior' }
   ];
 
-  readonly house = houseImage();
   private readonly menu = inject(MenuVisibility);
   private readonly changeDetector = inject(ChangeDetectorRef);
   private resizeAnimation?: Animation;
-  private readonly motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  private readonly connection = (navigator as Navigator & {
+  // Neither exists while the build writes the page out as HTML.
+  private readonly motion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  private readonly connection = (globalThis.navigator as Navigator & {
     connection?: { saveData?: boolean; effectiveType?: string }
-  }).connection;
+  } | undefined)?.connection;
   private readonly limitData = this.connection?.saveData ||
     ['slow-2g', '2g'].includes(this.connection?.effectiveType ?? '');
   private observer?: IntersectionObserver;
@@ -47,7 +47,7 @@ export class InspectionComponent implements AfterViewInit, OnDestroy {
   private trigger?: HTMLButtonElement;
   private watchdog?: number;
 
-  playback: 'idle' | 'playing' | 'paused' = this.motion.matches || this.limitData ? 'idle' : 'playing';
+  playback: 'idle' | 'playing' | 'paused' = this.motion?.matches || this.limitData ? 'idle' : 'playing';
   get touring(): boolean { return this.playback !== 'idle'; }
 
   hasPlayed = false;
@@ -69,7 +69,11 @@ export class InspectionComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    if (!this.motion) return;
     this.motion.addEventListener('change', this.motionChanged);
+    // The picture starts loading before the app does, so it may already have failed.
+    const { complete, naturalWidth } = this.house.nativeElement;
+    if (complete && !naturalWidth) void Promise.resolve().then(() => this.showPhotoInstead());
     // Short mobile screens may initially show only the very top of the house.
     if ('IntersectionObserver' in window) {
       this.observer = new IntersectionObserver(([entry]) => {
@@ -84,7 +88,7 @@ export class InspectionComponent implements AfterViewInit, OnDestroy {
   }
 
   private readonly motionChanged = () => {
-    if (this.motion.matches) {
+    if (this.motion?.matches) {
       this.resizeAnimation?.cancel();
       this.endTour();
     }
@@ -138,6 +142,12 @@ export class InspectionComponent implements AfterViewInit, OnDestroy {
     this.syncPlayback();
   }
 
+  showPhotoInstead(): void {
+    this.modelFailed = true;
+    this.endTour();
+    this.showingPhoto = !this.photoFailed;
+  }
+
   togglePhoto(): void {
     this.selected = undefined;
     this.showingPhoto = !this.showingPhoto;
@@ -155,7 +165,7 @@ export class InspectionComponent implements AfterViewInit, OnDestroy {
   // Measuring the current picture also keeps a quick second tap continuous.
   private setDetail(spot?: InspectionPoint): void {
     const model = this.model.nativeElement;
-    const resize = !!spot !== !!this.selected && !this.motion.matches && !!model.animate;
+    const resize = !!spot !== !!this.selected && !this.motion?.matches && !!model.animate;
     const before = resize ? model.getBoundingClientRect() : undefined;
     this.selected = spot;
     if (!before) return;
@@ -183,6 +193,7 @@ export class InspectionComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (!this.motion) return;
     this.resizeAnimation?.cancel();
     this.observer?.disconnect();
     this.motion.removeEventListener('change', this.motionChanged);

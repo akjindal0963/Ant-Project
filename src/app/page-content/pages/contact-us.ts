@@ -93,6 +93,6 @@ export const page: PageContent = {
     title: 'Request your personalised pest control quote',
     text: ['Tell us about the pest, property and suburb. We confirm the treatment scope, availability and price before booking.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   }
 };

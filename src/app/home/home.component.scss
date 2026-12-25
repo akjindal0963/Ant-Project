@@ -174,6 +174,21 @@ h1 {
   small { display: block; margin-top: 3px; font-size: 15px; font-weight: 400; color: #526073; }
 }
 
+// Shares the ground of the strip above, so the two read as one.
+.certifications {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 84px);
+  padding: clamp(48px, 5vw, 72px) var(--site-inset);
+  background: #f2f6fc;
+  h2 { margin: 0 0 16px; color: #20252b; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -.02em; }
+  p { max-width: 30em; margin: 0; color: #526073; font-size: 18px; line-height: 1.6; }
+}
+@media (max-width: 1000px) {
+  .certifications { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
 .hero-subtitle { font: 500 20px/1.45 var(--font-body); margin: 0 0 12px; }
 
 @media (min-width: 761px) and (max-width: 1020px) {
@@ -556,31 +571,6 @@ h1 {
   color: var(--on-dark-muted);
   max-width: 30em;
   margin: 0;
-}
-
-.personal ul {
-  list-style: none;
-  padding: 0;
-  margin: 28px 0 38px;
-}
-
-.personal li {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line-on-light);
-  font-size: 16px;
-  color: var(--ink-soft);
-}
-
-.personal li:before {
-  content: '';
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: center/13px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23dceaff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E"), linear-gradient(145deg, #315b7b, #477ba3);
 }
 
 /* ---------- Coverage ---------- */
@@ -1112,9 +1102,7 @@ h1 {
 
 .personal { background: #f6f7f9; color: #20252b; }
 .personal h2 { color: #20252b; }
-.personal>div:last-child>p,
-.personal li { color: #56616d; }
-.personal li::marker { color: #1d5fe4; }
+.personal>div:last-child>p { color: #56616d; }
 
 .coverage { background: #fff; color: #20252b; }
 .coverage h2,
@@ -1285,9 +1273,6 @@ h1 {
 .personal .personal-links { margin-top: 18px; font-size: 16px; }
 .personal-links a, .personal .personal-links a { color: #1d5fe4; font-weight: 600; }
 .personal-links a:hover { color: #154bb3; }
-.personal h3 { margin: 34px 0 0; font-size: 24px; line-height: 1.25; }
-.personal h3+ul { margin: 10px 0 0; }
-.personal li small { display: block; color: #56616d; font-size: 15px; }
 .home-why .section-head>p { color: #59636f; }
 .coverage-grid.industries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .coverage-grid.industries article { padding: 28px 26px; }

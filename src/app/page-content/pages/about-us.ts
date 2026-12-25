@@ -33,21 +33,11 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Professional credentials and service commitments',
+      title: 'Certifications',
       blocks: [
-        { type: 'text', text: 'Business and professional credentials are available on request, including for commercial onboarding.' },
-        {
-          type: 'cards',
-          cards: [
-            {
-              title: 'Pest control licence',
-              body: ['Applicable licence and authorisation requirements are confirmed before accepting regulated work.']
-            },
-            { title: 'ABN', body: ['Business registration details are available on request.'] },
-            { title: 'Insurance', body: ['Insurance information available on request, including for commercial onboarding.'] }
-          ],
-          columns: 3
-        }
+        { type: 'text', text: 'Pest control is licensed work in Victoria. You can check both of our numbers on the public registers. Applicable licence and authorisation requirements are confirmed before accepting regulated work.' },
+        { type: 'certifications' },
+        { type: 'text', text: 'Insurance information is available on request, including for commercial onboarding.' }
       ]
     },
     {
@@ -107,7 +97,7 @@ export const page: PageContent = {
     title: 'Request your personalised pest control quote',
     text: ['Tell us about the pest, property and suburb. We confirm the treatment scope, availability and price before booking.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   },
   related: [
     { label: 'General pest control', href: '/services/general-pest-control' },

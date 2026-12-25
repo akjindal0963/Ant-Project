@@ -1,10 +1,13 @@
 <div class="scene" [class.with-detail]="selected" role="group" aria-label="Explore a home inspection">
   <div class="stage" [attr.inert]="showingPhoto ? '' : null">
     <div class="model" #model [class.touring]="touring && hasPlayed">
-      <img class="house" [src]="house" width="1200" height="960"
-        alt="Model of a weatherboard home with inspection points at the roof, entrance and foundations"
-        fetchpriority="high" decoding="async"
-        (error)="modelFailed = true; endTour(); showingPhoto = !photoFailed" [hidden]="modelFailed">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/assets/inspection/house-small.webp">
+        <img #house class="house" src="/assets/inspection/house.webp" width="1200" height="960"
+          alt="Model of a weatherboard home with inspection points at the roof, entrance and foundations"
+          fetchpriority="high" decoding="async"
+          (error)="showPhotoInstead()" [hidden]="modelFailed">
+      </picture>
 
       <video #film [attr.aria-hidden]="!touring" muted playsinline disablePictureInPicture preload="none"
         aria-label="A cutaway of the house reveals a possible termite path from the soil to the kitchen."

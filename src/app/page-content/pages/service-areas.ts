@@ -23,7 +23,7 @@ export const page: PageContent = {
     title: 'Tell us what you have noticed.',
     text: ['Share the property suburb and a brief description of the pest activity. We can discuss the service and appointment options.'],
     formTitle: 'Not sure what pest it is?', formText: 'Tell us what you have seen and we will discuss the next step.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   },
   related: [
     { label: 'Melton', href: '/service-areas/melton' },

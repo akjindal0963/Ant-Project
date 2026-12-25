@@ -1,14 +1,16 @@
 import { InspectionComponent } from './inspection.component';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { licenceNumber } from '../business-details';
+import { CertificationsComponent } from '../certifications/certifications.component';
 import { sendContactEnquiry } from '../contact-enquiry';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { featuredAreas } from '../locations/area-list';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
-import { Meta, Title } from '@angular/platform-browser';
+import { PageHeadService } from '../page-head.service';
 
-@Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CommonModule, RouterLink, FormsModule, SuburbCheckerComponent], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
+@Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CertificationsComponent, CommonModule, RouterLink, FormsModule, SuburbCheckerComponent], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
 export class HomeComponent {
   readonly moreServices = [
     { title: 'Termite & timber pest services', services: [
@@ -30,12 +32,7 @@ export class HomeComponent {
     ['Consideration for your household', 'We discuss preparation and precautions for children, pets, occupants and sensitive areas.'],
     ['Practical prevention and aftercare', 'We explain what to expect after treatment and offer advice to reduce recurring activity.']
   ];
-  /** Show the licence number, ABN and insurer here once the business supplies them. */
-  readonly credentials = [
-    ['Victorian Licensed Pest Control', 'Licence details available on request'],
-    ['ABN Registered', 'Business details available on request'],
-    ['Public Liability Insurance', 'Insurance information available on request']
-  ];
+  readonly licenceNumber = licenceNumber;
   readonly industries: { title: string; text: string; path: string; link?: string }[] = [
     { title: 'Restaurants & cafés', path: '/services/commercial-restaurant-pest-control', text: 'Help protect food preparation areas, kitchens and storage from pest activity. Discuss scheduled inspections, targeted treatments and service timing around trading hours.' },
     { title: 'Warehouses & logistics', path: '/services/commercial-warehouse-pest-control', text: 'Manage pest activity around stock, loading docks, storage areas and access points, with monitoring and reporting suited to your site.' },
@@ -61,9 +58,9 @@ export class HomeComponent {
   submitted = false;
   isSubmitting = false;
   errorMessage = '';
-  constructor(title: Title, meta: Meta, private readonly changeDetector: ChangeDetectorRef) {
-    title.setTitle('Pest Control Melbourne | A1 Termite & Pest Control');
-    meta.updateTag({ name: 'description', content: 'Termite and pest services for Melbourne homes and businesses. Clear advice, targeted treatments and free personalised quotes. Call 0406 161 308.' });
+  constructor(head: PageHeadService, private readonly changeDetector: ChangeDetectorRef) {
+    head.describe('Pest Control Melbourne | A1 Termite & Pest Control',
+      'Termite and pest services for Melbourne homes and businesses. Clear advice, targeted treatments and free personalised quotes. Call 0406 161 308.');
   }
   async submitQuote(quoteForm: NgForm): Promise<void> {
     this.submissionAttempted = true;

@@ -1,7 +1,8 @@
-import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, ViewChild } from '@angular/core';
-import { ViewportScroller } from '@angular/common';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { AfterViewInit, Component, ElementRef, HostListener, inject, NgZone, OnDestroy, ViewChild } from '@angular/core';
+import { DOCUMENT, ViewportScroller } from '@angular/common';
+import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
+import { abn, licenceNumber } from '../business-details';
 import { serviceGroups, serviceList } from '../service-page/service-list';
 import { areaList, serviceAreaGroups } from '../locations/area-list';
 import { filter, Subscription } from 'rxjs';
@@ -106,7 +107,7 @@ const footerGroups: { title: string; links: { label: string; path: string; fragm
     { label: 'About us', path: '/about' },
     { label: 'Contact us', path: '/contact' },
     { label: 'Request a quote', path: '/content/contact-us', fragment: 'quote' },
-    { label: 'Privacy', path: '/privacy' },
+    { label: 'Privacy policy', path: '/privacy-policy' },
     { label: 'Terms & Conditions', path: '/terms' },
     { label: 'Image credits', path: '/image-credits' }
   ] },
@@ -118,24 +119,48 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   private revealObserver?: IntersectionObserver;
   private revealFrame = 0;
   private lastPage?: string;
+  private pageChanged = false;
   /** Pages without a quote form of their own send visitors to the contact page. */
   private pageHasQuote = true;
   private navigationSubscription: Subscription;
+  private readonly document = inject(DOCUMENT);
+  /** There is no window while the build writes the pages out as HTML. */
+  private readonly inBrowser = typeof window !== 'undefined';
+  /** The first page is already on screen, and perhaps being read, when the app takes it over. */
+  private takingOver = this.inBrowser && !!document.querySelector('[ng-server-context]');
 
-  constructor(private router: Router, scroller: ViewportScroller, private menu: MenuVisibility, private zone: NgZone) {
+  constructor(private router: Router, private scroller: ViewportScroller, private menu: MenuVisibility, private zone: NgZone) {
     scroller.setOffset(() => [0, this.header?.nativeElement.offsetHeight ?? 0]);
+    scroller.setHistoryScrollRestoration('manual');
     this.navigationSubscription = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
         this.setCurrentPage();
         this.closeNavMenus();
         const page = this.router.url.split(/[?#]/)[0];
-        if (page !== this.lastPage) this.schedulePageReveal();
+        this.pageChanged = page !== this.lastPage;
         this.lastPage = page;
+        if (this.pageChanged) this.schedulePageReveal();
       });
+    this.navigationSubscription.add(this.router.events.subscribe(event => {
+      // The first navigation began before this component existed.
+      if (event instanceof NavigationStart) this.takingOver = false;
+      else if (event instanceof Scroll && !this.takingOver) this.placePage(event);
+    }));
+  }
+
+  /** Opens a page at its top, or at the #section in its address. Only moves within a page glide. */
+  private placePage({ anchor, position }: Scroll): void {
+    if (anchor && !position) this.scroller.scrollToAnchor(anchor);
+    else window.scrollTo({ top: 0, behavior: this.pageChanged ? 'instant' : 'auto' });
   }
 
   ngAfterViewInit(): void {
+    if (!this.inBrowser) {
+      // Once this drawing pass is over, so the changed links are written out too.
+      void Promise.resolve().then(() => this.checkForQuote());
+      return;
+    }
     this.markerObserver = new ResizeObserver(() => this.restoreMarker());
     this.markerObserver.observe(this.navLinks.nativeElement);
     const desktop = window.matchMedia('(min-width: 1080px)');
@@ -149,31 +174,36 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   private readonly onBreakpoint = () => this.closeNavMenus();
 
   ngOnDestroy(): void {
+    this.navigationSubscription.unsubscribe();
+    if (!this.inBrowser) return;
     cancelAnimationFrame(this.fitFrame);
     this.markerObserver?.disconnect();
     this.revealObserver?.disconnect();
     this.menu.open.set(false);
-    this.navigationSubscription.unsubscribe();
     if (this.revealFrame) cancelAnimationFrame(this.revealFrame);
   }
 
   private schedulePageReveal(): void {
-    if (typeof requestAnimationFrame === 'undefined') return;
+    if (!this.inBrowser) return;
     if (this.revealFrame) cancelAnimationFrame(this.revealFrame);
     // These observers update DOM styles only. Scrolling should not recheck forms and routes.
     this.zone.runOutsideAngular(() => {
       this.revealFrame = requestAnimationFrame(() => {
         this.revealFrame = 0;
-        const found = !!document.getElementById('quote');
-        if (found !== this.pageHasQuote) this.zone.run(() => this.pageHasQuote = found);
+        this.checkForQuote();
         this.watchPageContent();
       });
     });
   }
 
+  private checkForQuote(): void {
+    const found = !!this.document.getElementById('quote');
+    if (found !== this.pageHasQuote) this.zone.run(() => this.pageHasQuote = found);
+  }
+
   private watchPageContent(): void {
     this.revealObserver?.disconnect();
-    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const items = document.querySelectorAll<HTMLElement>([
       '.service-grid .service-card', '.steps-grid article', '.home-why-grid article', '.coverage-grid article',
@@ -184,6 +214,8 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
     ].join(','));
 
     // Stagger only siblings entering together. Text stays visible if observation is unavailable.
+    // What the first page already shows must not vanish and fade in again.
+    let onScreen = this.takingOver;
     this.revealObserver = new IntersectionObserver(entries => {
       const counts = new Map<Element, number>();
       for (const entry of entries) {
@@ -191,12 +223,13 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
         const item = entry.target as HTMLElement;
         const parent = item.parentElement;
         this.revealObserver?.unobserve(item);
-        if (!parent || item.matches(':focus-within')) continue;
+        if (onScreen || !parent || item.matches(':focus-within')) continue;
         const index = counts.get(parent) ?? 0;
         counts.set(parent, index + 1);
         item.style.setProperty('--reveal-delay', Math.min(index, 3) * 55 + 'ms');
         item.classList.add('scroll-reveal');
       }
+      onScreen = false;
     }, { rootMargin: '0px 0px -12px 0px' });
     items.forEach(item => this.revealObserver?.observe(item));
   }
@@ -216,6 +249,8 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   @ViewChild('allPages') private allPages?: ElementRef<HTMLAnchorElement>;
 
   readonly footerGroups = footerGroups;
+  readonly licenceNumber = licenceNumber;
+  readonly abn = abn;
   readonly navigation: NavigationLink[] = [
     { label: 'Home', path: '/', icon: 'm2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9' },
     { label: 'Services', photo: '/assets/navigation/inspection.webp' },

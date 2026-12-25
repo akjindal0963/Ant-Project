@@ -22,7 +22,7 @@
     <ul class="assurances" aria-label="Service information">
       <li>
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 6.5 5 11.3 11 14 6-2.7 11-7.5 11-14V7Z"/><path d="m11 15 3.5 3.5L21 12"/></svg>
-        <div>Licensed Pest Control<small>Victorian pest control licence</small></div>
+        <div>Licensed Pest Control<small>Victorian licence {{ licenceNumber }}</small></div>
       </li>
       <li>
         <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M10 3v6m12-6v6M4 13h24m-17 7 3 3 6-6"/></svg>
@@ -37,6 +37,13 @@
         <div>Upfront Pricing<small>Price agreed before treatment</small></div>
       </li>
     </ul>
+    <section class="certifications" id="certifications" aria-labelledby="certifications-title">
+      <div>
+        <h2 id="certifications-title">Certifications</h2>
+        <p>Pest control is licensed work in Victoria. You can check both of our numbers on the public registers. Public liability insurance information is available on request.</p>
+      </div>
+      <app-certifications />
+    </section>
     <section class="services section" id="services"><div class="section-head"><div class="eyebrow light">MELBOURNE HOMES &amp; BUSINESSES</div><h2>Our pest control services</h2><p>Find the right treatment for the pest you’re dealing with. Not sure what it is? Call us and we’ll help you work out the next step.</p></div><div class="service-grid">
       <a class="service-card" routerLink="/services/general-pest-control"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6q0 6 8 10 8-4 8-10V6Zm-3 9 2 2 4-4"/></svg></span><h3>General pest control</h3><p>Treat common household pests with a service matched to your property and pest activity.</p><span class="explore">Explore service <b aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></b></span></a>
       <a class="service-card" routerLink="/services/ant-control"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.6" r="1.9"/><ellipse cx="12" cy="10.4" rx="1.5" ry="2"/><ellipse cx="12" cy="16.7" rx="2.7" ry="3.8"/><path d="M11.2 4.1C10.5 2.8 9.6 2.2 8.5 2M12.8 4.1c.7-1.3 1.6-1.9 2.7-2.1M10.6 9.6 8.4 8.6 7.1 6.8M10.5 10.6l-2.7.3-1.8 1.3M10.7 11.8l-2.1 1.7-.6 2.3M13.4 9.6l2.2-1 1.3-1.8M13.5 10.6l2.7.3 1.8 1.3M13.3 11.8l2.1 1.7.6 2.3"/></svg></span><h3>Ant control</h3><p>Target persistent ant trails, nesting areas and entry points rather than just the ants you see.</p><span class="explore">Explore service <b aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></b></span></a>
@@ -69,8 +76,7 @@
       <div class="home-actions"><a class="home-quote" [routerLink]="[]" fragment="quote">Get a free quote</a><a class="home-call" href="tel:+61406161308">Call 0406 161 308</a></div></section>
     <section class="personal section" id="residential"><div class="advice-image"><img loading="lazy" decoding="async" src="/assets/living.webp" width="1100" height="825" alt=""><div class="image-note">A HOME THAT FEELS GOOD TO COME BACK TO</div></div><div><div class="eyebrow light">A MORE THOUGHTFUL APPROACH</div><h2>Real solutions.<br>Clear communication.</h2><p>We take the time to understand your pest problem, explain your options and agree on the treatment before we begin. You’ll know what we’re doing, what it costs and what happens next.</p>
       <div class="home-actions"><a class="home-quote" [routerLink]="[]" fragment="quote">Get a free quote</a><a class="home-call" href="tel:+61406161308">Call 0406 161 308</a></div>
-      <p class="personal-links"><a routerLink="/content/service-commitment">Our service commitment</a><a routerLink="/content/about-us">About A1</a></p>
-      <h3>Professional Credentials</h3><ul>@for (credential of credentials; track credential[0]) {<li><span>{{ credential[0] }}<small>{{ credential[1] }}</small></span></li>}</ul></div></section>
+      <p class="personal-links"><a routerLink="/content/service-commitment">Our service commitment</a><a routerLink="/content/about-us">About A1</a></p></div></section>
     <section class="coverage" id="commercial">
       <div class="section-head"><div class="eyebrow">COMMERCIAL PEST CONTROL</div><h2>Commercial pest control for Melbourne businesses</h2><p>Protect your premises, reputation and daily operations. A1 offers one-off treatments and ongoing pest management tailored to your industry, your operating hours and your reporting needs.</p></div>
       <div class="coverage-grid industries">
@@ -128,7 +134,7 @@
         <p class="form-validation" role="alert" *ngIf="submissionAttempted && quoteForm.invalid">Please complete the required fields.</p>
         <p class="form-validation" role="alert" *ngIf="errorMessage">{{ errorMessage }}</p>
         <p role="status" *ngIf="submitted">Thank you! Your enquiry has been submitted.</p>
-        <p class="privacy">We’ll use your details to respond to your enquiry. <a routerLink="/content/privacy-policy">Privacy information</a>.</p>
+        <p class="privacy">We’ll use your details to respond to your enquiry. <a routerLink="/privacy-policy">Privacy policy</a>.</p>
       </form>
     </section>
   </main>

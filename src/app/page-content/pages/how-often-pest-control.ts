@@ -160,6 +160,6 @@ export const page: PageContent = {
     title: 'Choose a pest management schedule that suits your property',
     text: ['Let us know what pests you are experiencing, your property\'s history and its use. We can discuss inspection, targeted treatment and review options.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   }
 };

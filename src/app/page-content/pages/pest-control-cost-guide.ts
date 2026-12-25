@@ -181,6 +181,6 @@ export const page: PageContent = {
     title: 'Get an accurate pest control quote',
     text: ['Share your property type, suburb, pest concerns and affected areas. We will explain the proposed inclusions and total payable amount before you book.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   }
 };

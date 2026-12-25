@@ -8,6 +8,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#20252b">
     <meta name="description" content="Pest control in Melbourne for homes and businesses. A1 Termite & Pest Control offers targeted treatments, clear quotes and practical advice.">
+    <script>
+        // Pages can be read before the app starts, so these two rules cannot wait for it:
+        // a reloaded page opens at the top, and the browser never submits a form by itself.
+        if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+            history.scrollRestoration = 'manual';
+            if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+        }
+        addEventListener('submit', event => event.preventDefault());
+    </script>
     <link rel="icon" type="image/svg+xml" href="/assets/a1-favicon.svg">
     <link rel="preload" as="font" href="/assets/fonts/marcellus-latin.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="/assets/fonts/jost-latin.woff2" type="font/woff2" crossorigin>

@@ -25,6 +25,7 @@ export class QuoteHelperComponent implements AfterViewInit, OnDestroy {
   constructor(private router: Router, private zone: NgZone) {}
 
   ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return;
     this.observeQuote();
     this.navigation = this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) this.observeQuote();

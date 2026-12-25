@@ -172,6 +172,10 @@
         &<br>PEST CONTROL</span></a>
     <p>Professional pest management for Melbourne homes and businesses.</p><a href="tel:+61406161308">0406 161 308</a><small>© 2026 A1
       Termite & Pest Control · Service photos are illustrative.</small>
+    <div class="footer-links">
+      <span class="footer-title">Certifications</span>
+      <div class="footer-facts"><span>Victorian pest control licence {{ licenceNumber }}</span><span>ABN {{ abn }}</span></div>
+    </div>
     @for (group of footerGroups; track group.title) {
       <nav class="footer-links" [attr.aria-label]="group.title">
         <span class="footer-title">{{ group.title }}</span>

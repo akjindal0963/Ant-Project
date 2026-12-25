@@ -390,6 +390,6 @@ export const page: PageContent = {
     title: 'Protect your business with a tailored pest management plan',
     text: ['Tell us about your premises, pest activity, operating hours and any access or reporting requirements. Request a site-specific quote for offices, shops, showrooms and shared commercial spaces.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your business, affected areas and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).', service: 'Commercial Pest Control'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).', service: 'Commercial Pest Control'
   }
 };

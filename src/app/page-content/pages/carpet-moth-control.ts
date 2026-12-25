@@ -69,7 +69,7 @@ export const page: PageContent = {
     title: 'Tell us what you have noticed.',
     text: ['Share the property suburb and a brief description of the pest activity. We can discuss the service and appointment options.'],
     formTitle: 'Tell us what’s happening.',
-    formPrivacy: 'Your details will be used to respond to your enquiry. See our [Privacy Policy](/privacy).',
+    formPrivacy: 'Your details will be used to respond to your enquiry. See our [privacy policy](/privacy-policy).',
     service: 'Carpet Moth Control'
   },
   related: [

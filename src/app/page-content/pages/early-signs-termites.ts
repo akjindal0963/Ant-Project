@@ -181,6 +181,6 @@ export const page: PageContent = {
     title: 'Concerned about possible termite activity?',
     text: ['Tell us where you have seen suspicious evidence. Leave affected areas undisturbed and arrange an appropriate professional inspection.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   }
 };

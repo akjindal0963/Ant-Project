@@ -1,0 +1,73 @@
+:host { display: block; min-width: 0; }
+
+.licence-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  margin: 0;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 12% 0, rgba(54, 111, 230, .34), transparent 52%), linear-gradient(120deg, #151c25, #202a38 62%, #17202b);
+  box-shadow: 0 22px 44px -34px rgba(13, 30, 56, .7);
+  color: #fff;
+
+  // The fine line pattern printed on licences and certificates, kept to the corner without text.
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    width: 360px;
+    aspect-ratio: 1;
+    translate: 15% -50%;
+    opacity: .6;
+    mask-image: radial-gradient(closest-side, #000 48%, transparent 74%);
+    background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 400' fill='none' stroke='%239fc0ff' stroke-width='.7'%3E%3Cdefs%3E%3Cg id='e'%3E%3Cellipse rx='196' ry='74'/%3E%3Cellipse rx='120' ry='46'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23e' transform='rotate(0)'/%3E%3Cuse href='%23e' transform='rotate(9)'/%3E%3Cuse href='%23e' transform='rotate(18)'/%3E%3Cuse href='%23e' transform='rotate(27)'/%3E%3Cuse href='%23e' transform='rotate(36)'/%3E%3Cuse href='%23e' transform='rotate(45)'/%3E%3Cuse href='%23e' transform='rotate(54)'/%3E%3Cuse href='%23e' transform='rotate(63)'/%3E%3Cuse href='%23e' transform='rotate(72)'/%3E%3Cuse href='%23e' transform='rotate(81)'/%3E%3Cuse href='%23e' transform='rotate(90)'/%3E%3Cuse href='%23e' transform='rotate(99)'/%3E%3Cuse href='%23e' transform='rotate(108)'/%3E%3Cuse href='%23e' transform='rotate(117)'/%3E%3Cuse href='%23e' transform='rotate(126)'/%3E%3Cuse href='%23e' transform='rotate(135)'/%3E%3Cuse href='%23e' transform='rotate(144)'/%3E%3Cuse href='%23e' transform='rotate(153)'/%3E%3Cuse href='%23e' transform='rotate(162)'/%3E%3Cuse href='%23e' transform='rotate(171)'/%3E%3C/svg%3E");
+  }
+}
+
+.licence, .business { padding: clamp(28px, 3vw, 42px); }
+.business {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-left: 1px solid rgba(255, 255, 255, .14);
+}
+
+dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d5e1f5;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+svg {
+  flex: none;
+  fill: none;
+  stroke: #9fc0ff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+dd { margin: 0; color: #c3cede; font-size: 15px; line-height: 1.55; }
+.number { color: #fff; font-weight: 500; white-space: nowrap; }
+.licence .number { margin: 12px 0 14px; font-size: clamp(54px, 5vw, 72px); line-height: 1; letter-spacing: .02em; }
+.business .number { margin: 6px 0 8px; font-size: clamp(26px, 2.2vw, 31px); line-height: 1.2; letter-spacing: .01em; }
+
+a { color: #a9c6ff; font-weight: 500; white-space: nowrap; }
+a:hover { color: #fff; }
+a:focus-visible { outline-color: var(--focus-on-dark); }
+
+@media (max-width: 700px) {
+  .licence-card { grid-template-columns: minmax(0, 1fr); }
+  .licence-card::before { width: 260px; translate: 34% -66%; }
+  .licence, .business { padding: 26px 24px; }
+  .business { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+  // Fingers need more room than a mouse pointer.
+  a { display: inline-block; padding: 6px 0; }
+}

@@ -733,6 +733,7 @@
 .site-footer .footer-links a { color: var(--on-dark-muted); font-size: 13px; }
 .site-footer .footer-links a:hover { color: #8db4ff; }
 .site-footer .footer-title { color: #fff; font-size: 14px; font-weight: 500; }
+.footer-facts { color: #fff; font-size: 13px; }
 
 @media (max-width:760px) {
   .site-footer .footer-links { grid-template-columns: minmax(0, 1fr); gap: 8px; }

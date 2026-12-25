@@ -1,5 +1,11 @@
 # A1 website content migration audit
 
+## Update, 25 December 2026: licence, ABN and privacy policy
+
+- The business supplied Victorian pest control licence L013151 and ABN 81 699 211 160. They replace "available on request" on the home, About, Residential and Commercial pages, and the footer shows them on every page.
+- The privacy page is now a full policy at `/privacy-policy`. It also covers Facebook and Instagram lead forms, cookies and advertising tools. It has not had a legal review.
+- Every page is written out as plain HTML when the site is built.
+
 ## Update, 22 December 2026: matched to the reference site
 
 The Wix reference site could be opened this time, so its 76 pages were compared with ours page by page. Its wording now replaces the DOCX wording wherever the reference has the page. The sections below this one describe the earlier DOCX migration and are kept for history.
@@ -25,20 +31,21 @@ The Wix reference site could be opened this time, so its 76 pages were compared 
 |---|---|
 | Draft prices: annual plan $249, regular plan $420, commercial from $110 a visit, and six figures in the cost guide | "Personalised quote" |
 | Proposed response target, arrival window, and 90-day and 30-day follow-up periods | Left out of the service commitment page |
-| Licence number, ABN and insurer "to be added" | "Available on request" |
-| Privacy page says enquiries use Wix forms | "Website, form and email services", and it now mentions visitor statistics, because the live site uses Cloudflare Web Analytics |
+| Licence number, ABN and insurer "to be added" | Insurer "available on request". The licence and ABN were added on 25 December |
+| Privacy page says enquiries use Wix forms | Our own policy, rewritten on 25 December |
 
 The internal notices on the terms and termite management systems pages were also removed.
 
 **Still to confirm with the business**
 
-- The licence number, ABN and insurer. They go in `credentials` in `src/app/home/home.component.ts`.
+- That licence L013151 covers timber pests, because the site offers termite treatment. The licence card and the public register show what it covers.
+- The insurer.
 - That $180 is the full price including GST.
 - That the terms page has had its business and legal review. It was marked as a draft waiting for one.
 - Training and product accreditation for termite management systems, and the qualifications, agreement and cover for pre-purchase inspections.
 - A Wildlife Controller Licence, if A1 ever offers possum trapping itself. The page currently says A1 is not offering that.
 
-**Opening pages directly.** The live site runs on Cloudflare, which only serves files that exist. Until this update, every page except the home page gave a blank 404 when opened directly or refreshed, and `/services` redirected to itself. The rules in `src/legacy-routes/_redirects` fix both. A mistyped address elsewhere still gets Cloudflare's blank 404. Setting `not_found_handling` to `single-page-application` in the Cloudflare project shows our own not-found page instead.
+**Opening pages directly.** The live site runs on Cloudflare, which only serves files that exist. Until this update, every page except the home page gave a blank 404 when opened directly or refreshed, and `/services` redirected to itself. The rules in `src/legacy-routes/_redirects` fix both. A mistyped address outside `/services`, `/content` and `/service-areas` still gets Cloudflare's blank 404.
 
 ## Sources reviewed
 

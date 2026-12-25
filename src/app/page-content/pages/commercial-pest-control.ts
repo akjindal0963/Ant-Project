@@ -293,21 +293,11 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Professional credentials',
+      title: 'Certifications',
       blocks: [
-        { type: 'text', text: 'Ask our team for relevant business and service credentials before booking.' },
-        {
-          type: 'cards',
-          cards: [
-            {
-              title: 'Pest control licence',
-              body: ['Contact us to discuss licence requirements and the documentation applicable to your proposed service.']
-            },
-            { title: 'Australian Business Number', body: ['Business registration details are available on request.'] },
-            { title: 'Insurance', body: ['Contact us to discuss insurance documentation required for your site onboarding.'] }
-          ],
-          columns: 3
-        }
+        { type: 'text', text: 'Pest control is licensed work in Victoria. You can check both of our numbers on the public registers.' },
+        { type: 'certifications' },
+        { type: 'text', text: 'Contact us to discuss the insurance and other documentation required for your proposed service or site onboarding.' }
       ]
     },
     {
@@ -442,7 +432,7 @@ export const page: PageContent = {
     title: 'Protect your business with a tailored pest management plan',
     text: ['Whether you need a one-off treatment, scheduled pest management or coordinated servicing across multiple premises, contact our team to discuss your business and request a clear, site-specific quote.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).', service: 'Commercial Pest Control'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).', service: 'Commercial Pest Control'
   },
   related: [
     { label: 'Rodent control', href: '/services/rodent-control' },

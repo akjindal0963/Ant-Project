@@ -253,21 +253,11 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Professional credentials',
+      title: 'Certifications',
       blocks: [
-        { type: 'text', text: 'Ask our team for relevant business and service credentials before booking.' },
-        {
-          type: 'cards',
-          cards: [
-            {
-              title: 'Pest control licence',
-              body: ['Contact us to discuss licence requirements and the documentation applicable to your proposed service.']
-            },
-            { title: 'Australian Business Number', body: ['Business registration details are available on request.'] },
-            { title: 'Insurance', body: ['Contact us to discuss insurance documentation required for your site onboarding.'] }
-          ],
-          columns: 3
-        }
+        { type: 'text', text: 'Pest control is licensed work in Victoria. You can check both of our numbers on the public registers.' },
+        { type: 'certifications' },
+        { type: 'text', text: 'Contact us to discuss the insurance and other documentation required for your proposed service or site onboarding.' }
       ]
     },
     {
@@ -377,7 +367,7 @@ export const page: PageContent = {
     title: 'Ready to protect your home from unwanted pests?',
     text: ['Whether you need a one-off treatment or ongoing pest protection, tell us about your property and pest concerns. We can help you understand the next step and provide a personalised quote.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).', service: 'Residential Pest Control'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).', service: 'Residential Pest Control'
   },
   related: [{ label: 'Household pest services', href: '/services' }, { label: 'End-of-lease service', href: '/services/end-of-lease-pest-control' }]
 };

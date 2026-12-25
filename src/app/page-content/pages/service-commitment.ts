@@ -168,6 +168,6 @@ export const page: PageContent = {
     title: 'Speak with us about your pest concerns',
     text: ['Tell us what you are seeing and where. We will discuss the appropriate scope, price and service arrangements before you book.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   }
 };

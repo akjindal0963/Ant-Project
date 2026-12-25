@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
+import { PageHeadService } from '../page-head.service';
 
 @Component({
   selector: 'app-image-credits',
@@ -20,9 +20,8 @@ export class ImageCreditsComponent {
     { name: 'Monomorium pharaonis', file: 'Monomorium_pharaonis_casent0101472_profile_1.jpg' }
   ];
 
-  constructor(title: Title, meta: Meta) {
-    title.setTitle('Image Credits | A1 Termite & Pest Control');
-    meta.updateTag({ name: 'description', content: 'Credits for the Melbourne cityscape and ant specimen photography used by A1 Termite & Pest Control.' });
+  constructor(head: PageHeadService) {
+    head.describe('Image Credits | A1 Termite & Pest Control', 'Credits for the Melbourne cityscape and ant specimen photography used by A1 Termite & Pest Control.');
   }
 
   commonsUrl(file: string): string {

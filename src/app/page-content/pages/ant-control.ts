@@ -479,7 +479,7 @@ export const page: PageContent = {
     ],
     formTitle: 'Tell us what’s happening.', formText: 'Leave your details and we’ll contact you to discuss your ant problem.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
-    formPrivacy: 'We’ll use your details to respond to this enquiry. Read our [privacy information](/content/privacy-policy).',
+    formPrivacy: 'We’ll use your details to respond to this enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Ant Control'
   },
   related: [{ label: 'General pest control', href: '/services/general-pest-control' }, { label: 'Termite inspections', href: '/services/termite-inspections' }]

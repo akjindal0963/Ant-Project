@@ -27,7 +27,10 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 
 ## Architecture
 
-- `src/main.ts` bootstraps `AppComponent`, configures `provideRouter`, and enables anchor scrolling and scroll restoration.
+- The build writes every page out as finished HTML (`main.server.ts`, `prerender` in `angular.json`), so search engines and ad checks can read it without running the app. In the browser `src/main.ts` starts the app, which takes that HTML over. Both use `src/app/app.config.ts`.
+- Code that needs `window` or `document` must be skipped while the build draws the pages. `SiteLayoutComponent` shows the pattern (`inBrowser`).
+- `tools/page-list.mjs` runs before `npm run build`. It reads the list of pages from the app and writes `prerender-routes.txt`, `_redirects` and `sitemap.xml`. Change the script, not those files.
+- `src/app/page-head.service.ts` sets each page's title, description and official address.
 - `src/app/app.component.ts` hosts the root router outlet.
 - `src/app/app.routes.ts` mounts `SiteLayoutComponent` as the parent route. Home, Ant Control, the Services directory, shared service detail page and service area hub/detail pages are lazy-loaded child routes.
 - `src/app/site-layout/` owns the shared header, router outlet, footer and route-aware header quote link.
@@ -35,8 +38,9 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - `src/app/ant-page/` contains the Ant Control component and its page-specific HTML/SCSS/TypeScript.
 - `src/app/services/` contains the grouped Services directory. `src/app/service-page/` contains a reusable detail page and service content for 23 services.
 - `src/app/locations/` contains the suburb page template and the text of 33 suburb pages. Suburbs share a property type (apartments, gardens, estates or industrial), and each adds its own details.
-- `src/legacy-routes/` holds redirects for the old Wix addresses, and `_redirects`, the Cloudflare rules that open the app at every page address.
-- `src/app/page-content/` holds the text of all other content pages, one file per page in `pages/`, and the components that lay it out. In that text a link is written `[label](/path)` and bold is `**text**`. To add a page, create its file and list it in `page-loaders.ts`.
+- `src/legacy-routes/` holds two files the script writes: `_redirects`, which tells Cloudflare what to answer at each address, old Wix ones included, and `sitemap.xml`.
+- `src/app/page-content/` holds the text of all other content pages, one file per page in `pages/`, and the components that lay it out. In that text a link is written `[label](/path)` and bold is `**text**`. To add a page, create its file, list it in `page-loaders.ts` and run `npm run build`.
+- `src/app/business-details.ts` holds the pest control licence number and the ABN. `src/app/certifications/` shows them on the home, About, Residential and Commercial pages, and the footer shows them everywhere.
 - `src/styles.css` contains the shared design tokens (colours, gradients and font stacks as CSS custom properties) plus global reset, typography and overflow rules. Component styles are in SCSS files and use those tokens.
 - The latest visual refinement touched `src/app/home/home.component.scss`, `src/app/ant-page/ant-page.component.scss`, `src/app/site-layout/site-layout.component.scss` and `src/styles.css`.
 - `src/assets/technician-inspection.png`, `src/assets/home-interior.jpg` and `src/assets/home-living.jpg` are local Home image assets. The hero uses the natural-color technician inspection photo; the residential advice section uses the natural-color home photo. Angular copies `src/assets` to the build output via `angular.json`.
@@ -96,7 +100,8 @@ Responsive Angular demo website for A1 Termite & Pest Control, focused on Melbou
 - Page wording follows the Wix reference site (see the December 2026 update in `CONTENT_AUDIT.md`, which also lists what was changed for launch). Confirm business-specific authorisations and service scope before publishing specialist service claims.
 - Confirm whether the supplied phone, starting price ($180), service coverage, and appointment wording are approved client details.
 - Review final mobile screenshots on a real device or browser emulator after future CSS edits. Several layout refinements were made from full-page iPhone screenshots.
-- The project does not yet include deployment configuration, privacy policy content, or confirmed image attribution text.
+- The project does not yet include deployment configuration.
+- The privacy policy is at `/privacy-policy`. Meta lead forms link to it, so keep that address. Update the text and its date whenever the business changes how it handles personal information.
 
 ## Exact next steps
 

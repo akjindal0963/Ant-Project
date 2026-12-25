@@ -187,6 +187,6 @@ export const page: PageContent = {
     title: 'Have questions before your appointment?',
     text: ['Let us know about your pest concerns, property access, children, pets or sensitive occupants so we can discuss appropriate preparation.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   }
 };

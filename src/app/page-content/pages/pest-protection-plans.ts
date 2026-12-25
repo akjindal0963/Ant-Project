@@ -179,6 +179,6 @@ export const page: PageContent = {
     title: 'Ready to protect your property?',
     text: ['Whether you need a one-off treatment, annual protection or regular pest management, speak with us about your property and receive an appropriate, personalised quote.'],
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   }
 };

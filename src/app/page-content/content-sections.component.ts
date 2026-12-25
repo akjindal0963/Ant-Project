@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { CertificationsComponent } from '../certifications/certifications.component';
 import { ContentLinkDirective } from './content-link.directive';
 import { ContentLink, ContentPart, ContentSection, RichText } from './page-content.model';
 import { RichTextComponent } from './rich-text.component';
@@ -10,7 +11,7 @@ import { SuburbCheckerComponent } from './suburb-checker.component';
 @Component({
   selector: 'app-content-sections',
   standalone: true,
-  imports: [ContentLinkDirective, RichTextComponent, ServiceAreaLinksComponent, SuburbCheckerComponent],
+  imports: [CertificationsComponent, ContentLinkDirective, RichTextComponent, ServiceAreaLinksComponent, SuburbCheckerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-sections.component.html',
   styleUrl: './content-sections.component.scss'

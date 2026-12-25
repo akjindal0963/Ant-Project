@@ -27,12 +27,15 @@
 - [x] Match the wording of every page to the Wix reference site and add its 15 missing pages.
 - [x] Add Commercial and Resources menus to the header.
 - [x] Remove draft prices, placeholders and internal notices for launch, and make every page open directly on Cloudflare.
+- [x] Write every page out as plain HTML at build time.
+- [x] Show the licence number and ABN in a Certifications section and the footer.
+- [x] Publish a full privacy policy at `/privacy-policy`.
 
 ## Pending
 
 - [ ] Choose and connect the quote form to an email/API/CRM destination.
 - [ ] Confirm actual serviceable suburbs, phone number, price and appointment details before publishing.
-- [ ] Confirm privacy policy text and image attribution requirements.
-- [ ] Get the licence number, ABN, insurer and any approved plan prices from the business, and have the terms page reviewed (see `CONTENT_AUDIT.md`).
+- [ ] Have the business read the privacy policy and confirm it matches how they work.
+- [ ] Get the insurer and any approved plan prices from the business, and have the terms page reviewed (see `CONTENT_AUDIT.md`).
 - [ ] Complete final desktop/mobile visual review and client approval.
 - [ ] Configure and deploy the site when hosting/domain details are available.

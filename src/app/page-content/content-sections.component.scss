@@ -101,8 +101,9 @@ h2 { max-width: 900px; margin: 0 0 13px; font-size: clamp(25px, 3vw, 35px); line
 app-service-area-links, app-suburb-checker { margin-top: 26px; }
 .copy-cta+:is(.content-cards, .content-panel) { margin-top: 34px; }
 .content-section>:is(app-suburb-checker, .location-shortcuts, .content-panel):first-child { margin-top: 0; }
-.copy-paragraph+:is(.content-cards, .content-panel, .location-shortcuts), h2+:is(.content-cards, .content-panel) { margin-top: 24px; }
+.copy-paragraph+:is(.content-cards, .content-panel, .location-shortcuts, app-certifications), h2+:is(.content-cards, .content-panel) { margin-top: 24px; }
 :is(.content-cards, .content-panel, .content-table, .content-group, .copy-list, .link-cards, app-service-area-links, app-suburb-checker)+.copy-paragraph { margin-top: 26px; }
+app-certifications+.copy-paragraph { margin-top: 34px; }
 
 @media (max-width: 860px) {
   .content-cards.three, .link-cards.three { grid-template-columns: repeat(2, minmax(0,1fr)); }

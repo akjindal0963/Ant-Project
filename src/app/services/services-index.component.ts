@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { QuoteContent } from '../page-content/page-content.model';
 import { QuoteSectionComponent } from '../page-content/quote-section.component';
 import { serviceCategories } from '../page-content/service-categories';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
+import { PageHeadService } from '../page-head.service';
 
 @Component({
   selector: 'app-services-index',
@@ -25,10 +25,11 @@ export class ServicesIndexComponent {
     aside: ['Tell us where the activity is happening and what you have observed.'],
     formTitle: 'Not sure what pest it is?',
     formText: 'Tell us what you have seen and we will discuss the next step.',
-    formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+    formPrivacy: 'Read our [privacy policy](/privacy-policy).'
   };
 
-  constructor(meta: Meta) {
-    meta.updateTag({ name: 'description', content: 'Explore A1 Termite & Pest Control services in Melbourne, including ants, cockroaches, rodents, bed bugs, termites and other pest concerns.' });
+  constructor(head: PageHeadService) {
+    head.describe('Pest Control Services Melbourne | A1 Termite & Pest Control',
+      'Explore A1 Termite & Pest Control services in Melbourne, including ants, cockroaches, rodents, bed bugs, termites and other pest concerns.');
   }
 }

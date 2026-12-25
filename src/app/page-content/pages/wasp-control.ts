@@ -419,7 +419,7 @@ export const page: PageContent = {
     ],
     formTitle: 'Request your pest control quote.', formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
     formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
-    formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy information](/content/privacy-policy).',
+    formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Wasp Control'
   },
   related: [{ label: 'Bee management', href: '/services/bee-management' }, { label: 'Contact', href: '/contact' }]

@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
 import { QuoteContent } from '../page-content/page-content.model';
 import { QuoteSectionComponent } from '../page-content/quote-section.component';
 import { RichTextComponent } from '../page-content/rich-text.component';
 import { ServiceAreaLinksComponent } from '../page-content/service-area-links.component';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
+import { PageHeadService } from '../page-head.service';
 import { LocationCard, LocationFaq, localServices, serviceAreas, ServiceArea, settings } from './locations.data';
 
 type LocalService = { title: string; text: string; path: string; link: string };
@@ -54,16 +54,15 @@ export class LocationPageComponent {
     ['Ongoing pest management', 'Discuss scheduled pest management suited to your property and business requirements.']
   ];
 
-  constructor(route: ActivatedRoute, title: Title, meta: Meta) {
+  constructor(route: ActivatedRoute, head: PageHeadService) {
     route.paramMap.subscribe(params => {
       this.area = serviceAreas.find(item => item.slug === params.get('slug'));
       if (this.area) {
         this.describe(this.area);
-        title.setTitle(`Pest Control ${this.area.name} from $180 | A1 Pest Control`);
-        meta.updateTag({ name: 'description', content: `Need pest control in ${this.area.name}? A1 provides targeted residential and commercial pest treatments. Selected general pest treatments from $180. Request a free quote.` });
+        head.describe(`Pest Control ${this.area.name} from $180 | A1 Pest Control`,
+          `Need pest control in ${this.area.name}? A1 provides targeted residential and commercial pest treatments. Selected general pest treatments from $180. Request a free quote.`);
       } else {
-        title.setTitle('Service area | A1 Termite & Pest Control');
-        meta.updateTag({ name: 'description', content: 'Contact A1 Termite & Pest Control to check service availability across Melbourne.' });
+        head.describeMissing('Service area | A1 Termite & Pest Control', 'Contact A1 Termite & Pest Control to check service availability across Melbourne.');
       }
     });
   }
@@ -106,7 +105,7 @@ export class LocationPageComponent {
       text: [`Get professional advice and a personalised pest control quote for your ${name} home or business.`],
       formTitle: 'Get your free pest control quote',
       formText: 'Select your pest problem and leave your details. We will discuss the next step.',
-      formPrivacy: 'Read our [privacy information](/content/privacy-policy).'
+      formPrivacy: 'Read our [privacy policy](/privacy-policy).'
     };
   }
 }

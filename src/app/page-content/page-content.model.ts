@@ -52,6 +52,7 @@ export type ContentBlock =
   | { type: 'faqs'; items: { question: string; answer: RichText[] }[] }
   /** Blocks shared by many pages. */
   | { type: 'areas' }
+  | { type: 'certifications' }
   | { type: 'suburb-checker' }
   | { type: 'other-services' };
 
