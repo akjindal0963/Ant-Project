@@ -32,24 +32,21 @@
       </div>
     </section>
 
-    <section class="section mist" id="local-services" aria-labelledby="local-services-heading">
+    <section class="section" id="local-services" aria-labelledby="local-services-heading">
       <div class="section-head">
         <h2 id="local-services-heading">Pest control services in {{ place.name }}</h2>
-        <p>{{ place.serviceIntro ?? 'Start with these six priority treatment options for ' + place.name + ' properties. All ' + serviceCount + ' services remain available below.' }}</p>
+        <p>Find the right treatment for the pest you’re dealing with in {{ place.name }}. Not sure what it is? Call us and we’ll help you work out the next step.</p>
       </div>
-      <div class="entries three services">
-        @for (service of priorityServices; track service.path) {
+      <div class="services">
+        @for (service of services; track service.path) {
           <a class="service" [routerLink]="service.path">
             <svg class="pest" aria-hidden="true"><use [attr.href]="'/assets/pests.svg#' + service.slug"/></svg>
-            <h3>{{ service.title }}</h3><p>{{ service.text }}</p>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.text }}</p>
           </a>
         }
       </div>
-      <h3 class="more-title">More pest control and specialist services</h3>
-      <div class="entries three more-services">
-        @for (service of otherServices; track service.path) {<a class="service plain" [routerLink]="service.path"><strong>{{ service.title }}</strong><p>{{ service.text }}</p></a>}
-      </div>
-      <p class="intro specialist">For bee removal or mealybug enquiries, <a class="text-link" routerLink="/services">explore our full service list</a> and contact us to confirm specialist availability.</p>
+      <a class="button all-services" routerLink="/services">View all {{ serviceCount }} services</a>
     </section>
 
     @if (place.guide; as guide) {
@@ -108,12 +105,17 @@
       </div>
     </section>
 
-    <section class="page-section">
+    <section class="page-section local-faqs">
       <h2>Pest control FAQs in {{ place.name }}</h2>
       <div>
         <p class="intro">Practical answers about pest control for homes and businesses in {{ place.name }}.</p>
         <div class="faq">@for (faq of faqs; track faq.question) {<details><summary>{{ faq.question }}</summary><p><app-rich-text [text]="faq.answer" /></p></details>}</div>
         <p class="faq-help">Have a question? <a class="text-link" href="tel:+61406161308">Call 0406 161 308</a></p>
+      </div>
+      <div class="faq-panel">
+        <h3>Have a question?</h3>
+        <p>Speak with our team or request your personalised quote.</p>
+        <div class="actions"><a class="button" [routerLink]="[]" fragment="quote">Get a free quote</a><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a></div>
       </div>
     </section>
 

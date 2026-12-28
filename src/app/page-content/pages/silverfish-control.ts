@@ -294,15 +294,11 @@ export const page: PageContent = {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
         {
-          type: 'text',
-          text: 'Reference: [official or specialist guidance](https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/policies-and-guidelines/p/technical-note-number-22---silverfish.pdf).'
-        },
-        {
           type: 'faqs',
           items: [
             {
               question: 'How much does silverfish control cost in Melbourne?',
-              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on affected rooms, vulnerable stored materials, moisture conditions and access. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Do silverfish bite people?',

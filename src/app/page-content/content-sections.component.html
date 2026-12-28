@@ -1,15 +1,16 @@
 @for (section of sections; track $index) {
+  @if (isService && hasAreas(section)) {<app-suburb-checker id="suburb-checker" [map]="true" [quoteLink]="quoteLink" />}
   @if (isPriceBand(section)) {
   <section class="section on-dark price-band" [attr.id]="section.id ?? null">
     <h2>{{ section.title }}</h2>
     <div>
-      <p class="from">Starting from {{ startingPrice }}</p>
-      <p>{{ priceNote }}</p>
+      <p class="from">{{ isQuoteOnly ? 'Get a free quote' : 'Starting from ' + startingPrice }}</p>
+      @if (!isQuoteOnly) {<p>{{ priceNote }}</p>}
       <div class="actions"><a class="button" [contentLink]="quoteLink">Request a free quote</a><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a></div>
     </div>
   </section>
   } @else {
-  <section class="page-section" [class.wide]="isWide(section)" [attr.id]="section.id ?? null">
+  <section class="page-section" [class.wide]="isWide(section)" [class.faq-section]="isFaqWithPanel(section)" [attr.id]="section.id ?? null">
     @if (section.title) {<h2>{{ section.title }}</h2>}
     <div class="section-body">
       @for (block of section.blocks; track $index) {
@@ -71,6 +72,17 @@
             </div>
             <div class="actions"><a class="button outline" contentLink="/services">All pest control services</a></div>
           }
+          @case ('service-cards') {
+            <div class="service-cards">
+              @for (card of serviceCards(block.links); track card.slug) {
+                <a class="service" [contentLink]="'/services/' + card.slug">
+                  <svg class="pest" aria-hidden="true"><use [attr.href]="'/assets/pests.svg#' + card.slug"/></svg>
+                  <h3>{{ card.title }}</h3>
+                  <p>{{ card.text }}</p>
+                </a>
+              }
+            </div>
+          }
           @case ('table') {
             <table>
               <thead><tr>@for (column of block.columns; track $index) {<th scope="col">{{ column }}</th>}</tr></thead>
@@ -102,7 +114,7 @@
     </div>
   </section>
   }
-  @if (isService && hasChecker(section)) {<app-suburb-checker id="suburb-checker" [map]="true" [quoteLink]="quoteLink" />}
+  @if (isService && hasChecker(section) && !hasSuburbList) {<app-suburb-checker id="suburb-checker" [map]="true" [quoteLink]="quoteLink" />}
 }
 
 <ng-template #entry let-card>

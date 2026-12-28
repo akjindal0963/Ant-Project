@@ -312,13 +312,12 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Reference: [official or specialist guidance](https://www.health.vic.gov.au/environmental-health/fleas-pest-control).' },
         {
           type: 'faqs',
           items: [
             {
               question: 'How much does flea and tick control cost in Melbourne?',
-              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the pest identified, affected indoor or outdoor areas and recommended follow-up. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Why are fleas still jumping after treatment?',

@@ -43,7 +43,7 @@ export const page: PageContent = {
               title: 'Commercial pest protection',
               body: [
                 'Site-specific planned monitoring, agreed treatment, service records and prevention recommendations around your trading hours.',
-                '**From $180**'
+                '**Get a free quote**'
               ],
               links: [{ label: 'Explore commercial pest management', href: '/services/commercial-pest-control' }]
             }

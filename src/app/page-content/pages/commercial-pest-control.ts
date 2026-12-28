@@ -134,8 +134,7 @@ export const page: PageContent = {
           text: 'Choose the appropriate service for your premises, from targeted pest treatments to preventative monitoring and management.'
         },
         {
-          type: 'group', title: 'General commercial pest control',
-          text: 'Target common pests around work areas, entrances, staff facilities and storage.',
+          type: 'service-cards',
           links: [
             { label: 'Ant control', href: '/services/ant-control', text: 'Recurring trails and likely sources around kitchens and entrances.' },
             { label: 'Cockroach control', href: '/services/cockroach-control', text: 'Targeted assessment around equipment, food areas and drains.' },
@@ -145,36 +144,18 @@ export const page: PageContent = {
             {
               label: 'Millipede control', href: '/services/millipede-control',
               text: 'Assessment and advice for recurring entry and moisture conditions.'
-            }
-          ]
-        },
-        {
-          type: 'group', title: 'Rodents and timber pests',
-          text: 'Assess activity that can affect stock, access points and timber structures.',
-          links: [
+            },
             {
               label: 'Rat and mouse control', href: '/services/rodent-control',
               text: 'Inspection, monitoring, suitable secured control and entry-point advice.'
             },
             { label: 'Termite inspections', href: '/services/termite-inspections', text: 'Assess accessible areas of commercial structures.' },
             { label: 'Termite treatment', href: '/services/termite-treatment', text: 'Treatment options based on findings and site conditions.' },
-            { label: 'Termite prevention', href: '/services/termite-prevention', text: 'Risk reduction, management systems and inspection advice.' }
-          ]
-        },
-        {
-          type: 'group', title: 'Specialist indoor treatments',
-          text: 'Specific pests may need dedicated preparation, access arrangements or repeat visits.',
-          links: [
+            { label: 'Termite prevention', href: '/services/termite-prevention', text: 'Risk reduction, management systems and inspection advice.' },
             { label: 'Bed bug treatment', href: '/services/bed-bug-control', text: 'Accommodation and shared facility enquiries.' },
             { label: 'Fleas and ticks', href: '/services/flea-control', text: 'Site-specific assessment and treatment where suitable.' },
             { label: 'Carpet beetles', href: '/services/carpet-beetle-control', text: 'Textiles, stored fabric and affected areas.' },
-            { label: 'End-of-lease pest control', href: '/services/end-of-lease-pest-control', text: 'Tenancy handover treatment where appropriate.' }
-          ]
-        },
-        {
-          type: 'group', title: 'Outdoor and specialist enquiries',
-          text: 'We confirm legal requirements, service suitability and specialist availability before booking.',
-          links: [
+            { label: 'End-of-lease pest control', href: '/services/end-of-lease-pest-control', text: 'Tenancy handover treatment where appropriate.' },
             { label: 'Wasp nest management', href: '/services/wasp-control', text: 'Assessment around entrances and outdoor customer areas.' },
             { label: 'Bee swarms and colonies', href: '/services/bee-management', text: 'Identification and specialist referral where appropriate.' },
             {
@@ -362,7 +343,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does commercial pest control cost?',
-              answer: ['Commercial services start from $180. Your quote depends on the premises, pest risks, treatment scope, monitoring and service frequency. We explain the proposed inclusions and price before you book.']
+              answer: ['Get a free quote.']
             },
             {
               question: 'Do you offer regular pest management contracts?',

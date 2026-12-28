@@ -8,7 +8,7 @@ import { QuoteSectionComponent } from '../page-content/quote-section.component';
 import { RichTextComponent } from '../page-content/rich-text.component';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
 import { PageHeadService } from '../page-head.service';
-import { priceNote, startingPriceFor } from '../pricing';
+import { priceNote, isQuoteOnlyService, startingPriceFor } from '../pricing';
 import { serviceList } from '../service-page/service-list';
 
 interface HeroPicture { src: string; srcset?: string; width: number; height: number; position?: string; model?: boolean; }
@@ -48,7 +48,7 @@ export class SourceContentPageComponent {
       const { slug, content } = data['page'] as ResolvedPage;
       this.slug = slug;
       const isService = slug.startsWith('commercial-') || serviceList.some(service => service.slug === slug);
-      this.page = content && isService
+      this.page = content && isService && !isQuoteOnlyService(slug)
         ? { ...content, hero: { ...content.hero, price: { label: 'Starting from', value: startingPriceFor(slug), note: priceNote } } }
         : content;
       this.parent = content?.parent === undefined ? { label: 'Services', href: '/services' } : content.parent;

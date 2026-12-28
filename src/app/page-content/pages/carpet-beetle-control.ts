@@ -292,15 +292,11 @@ export const page: PageContent = {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
         {
-          type: 'text',
-          text: 'Reference: [official or specialist guidance](https://australian.museum/learn/animals/insects/australian-carpet-beetles/).'
-        },
-        {
           type: 'faqs',
           items: [
             {
               question: 'How much does carpet beetle control cost in Melbourne?',
-              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the extent of textile damage, affected rooms and concealed feeding sites. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Why are beetles appearing at the window?',

@@ -81,8 +81,7 @@ export const page: PageContent = {
             }
           ],
           columns: 3
-        },
-        { type: 'text', text: 'Reference: [Victorian building authority termite advice](https://www.vba.vic.gov.au/consumers/guides/termites).' }
+        }
       ]
     },
     {

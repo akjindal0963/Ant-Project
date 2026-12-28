@@ -246,7 +246,7 @@ export const page: PageContent = {
             },
             {
               question: 'How much does general pest control cost?',
-              answer: ['General pest treatments start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Do I need to leave my home?',
@@ -258,7 +258,7 @@ export const page: PageContent = {
             },
             {
               question: 'Do you treat businesses?',
-              answer: ['Yes. Commercial pest management starts from $180. The final price takes account of operating hours, monitoring and reporting needs.']
+              answer: ['Yes. Get a free quote for commercial pest management. The final price takes account of operating hours, monitoring and reporting needs.']
             },
             {
               question: 'Do you cover my suburb?',

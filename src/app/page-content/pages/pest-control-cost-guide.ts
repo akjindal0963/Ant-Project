@@ -4,9 +4,9 @@ export const page: PageContent = {
   label: 'Pest control cost guide', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
   title: 'How much does pest control cost in Melbourne?',
   seoTitle: 'How Much Does Pest Control Cost in Melbourne? | A1 Termite & Pest Control',
-  metaDescription: 'Understand Melbourne pest control costs, services from $180, follow-ups and factors affecting your final price.',
+  metaDescription: 'Understand Melbourne pest control costs, services from $180, termite quotes, follow-ups and factors affecting your final price.',
   hero: {
-    lead: 'Services start from $180. Understand what affects the final price.',
+    lead: 'Services start from $180, except termite and commercial work, which are by free quote. Understand what affects the final price.',
     text: 'Compare the scope, covered pests and visits before accepting a quote.',
     action: { label: 'Get a personalised quote', href: '#quote' }
   },
@@ -44,15 +44,15 @@ export const page: PageContent = {
             },
             {
               label: '[Termite inspection](/services/termite-inspections)',
-              note: 'Building accessibility and inspection scope affect pricing.', value: 'From $180'
+              note: 'Building accessibility and inspection scope affect pricing.', value: 'Get a free quote'
             },
             {
               label: '[Termite treatment and prevention](/services/termite-treatment)',
-              note: 'Site-specific inspection and management proposal required.', value: 'From $180'
+              note: 'Site-specific inspection and management proposal required.', value: 'Get a free quote'
             },
             {
               label: '[Commercial pest management](/services/commercial-pest-control)',
-              note: 'Site size, reporting, access and service frequency.', value: 'From $180'
+              note: 'Site size, reporting, access and service frequency.', value: 'Get a free quote'
             }
           ]
         }
@@ -121,8 +121,8 @@ export const page: PageContent = {
           type: 'faqs',
           items: [
             {
-              question: 'Is every service $180 to start?',
-              answer: ['Every service starts from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
+              question: 'Does every service start from $180?',
+              answer: ['Services start from $180, except termite and commercial work, which are by free quote. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Is one visit enough?',

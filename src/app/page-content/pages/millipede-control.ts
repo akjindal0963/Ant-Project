@@ -1,156 +1,346 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  label: 'Millipede control', title: 'Millipede control Melbourne',
+  label: 'Millipede control',
+  title: 'Millipede control in Melbourne',
   seoTitle: 'Millipede Control Melbourne | A1 Termite & Pest Control',
   metaDescription: 'Professional millipede assessment, prevention and targeted pest control for Melbourne homes and businesses.',
   hero: {
-    lead: 'Millipede identification, prevention and targeted pest control enquiries for Melbourne properties.',
-    text: 'Get a personalised quote based on pest activity, affected areas and property conditions.'
+    lead: 'Stop millipedes making their way indoors',
+    text: 'Finding millipedes on floors, walls or around the garage? We check how they are getting in and recommend treatment and prevention to suit your property.',
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
-      title: 'Why millipedes enter properties',
-      blocks: [
-        { type: 'text', text: 'Millipedes commonly live in moist organic matter outdoors and may enter buildings when conditions change.' },
-        {
-          type: 'cards',
-          cards: [
-            { title: 'Signs of activity', body: ['Look for slow-moving, many-legged arthropods around doors, garages, patios and damp areas.'] },
-            { title: 'Reduce outdoor shelter', body: ['Remove excessive leaf litter near entrances, improve drainage and manage damp garden edges.'] },
-            { title: 'Reduce entry', body: ['Check door seals, screens and gaps around foundations and service penetrations.'] }
-          ],
-          columns: 3
-        }
-      ]
-    },
-    {
       title: 'Why choose A1 for millipede control?',
       blocks: [
-        { type: 'text', text: 'Ask about assessment and treatment options for repeated indoor entry or activity around the property.' },
         {
           type: 'cards',
           cards: [
+            { title: 'Licensed local technicians', body: ['Professional pest control across Melbourne.'] },
             { title: 'Source-focused inspection', body: ['Identify likely entry points, moisture and outdoor shelter.'] },
-            { title: 'Targeted treatment & upfront pricing', body: ['Agree suitable methods and price, based on species and property conditions.'] },
+            { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
+            { title: 'Prevention & aftercare', body: ['Practical advice on entry points and damp areas.'] }
+          ]
+        }
+      ]
+    },
+    {
+      blocks: [
+        {
+          type: 'links',
+          label: 'On this page',
+          links: [
+            { label: 'Treatment methods', href: '#methods' },
+            { label: 'Our process', href: '#process' },
+            { label: 'Pricing', href: '#pricing' },
+            { label: 'Commercial', href: '#commercial' },
+            { label: 'Before & after', href: '#preparation' },
+            { label: 'Pest identification', href: '#species' },
+            { label: 'FAQs', href: '#faqs' }
+          ]
+        }
+      ]
+    },
+    {
+      title: 'Deal with millipedes where they start',
+      blocks: [
+        { type: 'text', text: '**Most millipedes found indoors have walked in from the garden.**' },
+        {
+          type: 'text',
+          text: 'Millipedes usually live outside in moist organic matter such as leaf litter, mulch and compost, where they feed on decaying plant material. They can move into buildings when conditions change, for example after rain or during dry weather.'
+        },
+        {
+          type: 'text',
+          text: 'Some are attracted to lights at night. Treating only the ones indoors leaves the outdoor population and the way in unchanged.'
+        }
+      ]
+    },
+    {
+      title: 'Why recurring millipede activity is worth addressing',
+      blocks: [
+        {
+          type: 'cards',
+          cards: [
+            { title: 'Numbers indoors', body: ['Large movements can bring many millipedes into living areas and garages.'] },
             {
-              title: 'Prevention & follow-up advice',
-              body: ['Address entry points and environmental conditions; results depend on surrounding pest pressure.']
+              title: 'Odour and staining',
+              body: ['Some species release a smelly fluid when disturbed or crushed, which can mark surfaces and irritate skin.']
+            },
+            { title: 'A sign of moisture', body: ['Repeated activity can point to damp areas or drainage that need attention.'] }
+          ],
+          columns: 3
+        },
+        {
+          type: 'actions',
+          links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+        }
+      ]
+    },
+    {
+      id: 'methods',
+      title: 'Our millipede treatment methods',
+      blocks: [
+        {
+          type: 'cards',
+          cards: [
+            { title: 'Identification', body: ['Distinguish millipedes from centipedes and other crawling pests.'] },
+            {
+              title: 'Perimeter treatment',
+              body: ['Apply suitable products around entry areas and outdoor harbourage where appropriate.']
+            },
+            { title: 'Exclusion advice', body: ['Recommend door seals, screens and sealing of accessible gaps.'] },
+            {
+              title: 'Moisture and shelter management',
+              body: ['Advise on leaf litter, mulch, drainage and lighting near the building.']
             }
-          ],
-          columns: 3
+          ]
         }
       ]
     },
     {
-      title: 'Where millipede activity occurs',
+      id: 'process',
+      title: 'What’s included in our millipede control process',
       blocks: [
-        { type: 'text', text: 'Repeated indoor entry can affect both homes and commercial properties.' },
+        { type: 'text', text: 'We address the source of recurring entry as well as the immediate nuisance.' },
         {
           type: 'cards',
           cards: [
-            { title: 'Homes and garages', body: ['Check doors, windows, patios, damp edges and accessible entry points.'] },
-            { title: 'Commercial premises', body: ['Assess loading entrances, storage areas and external perimeter conditions.'] },
-            { title: 'Gardens and shared areas', body: ['Review damp organic matter, drainage, vegetation and building access routes.'] }
-          ],
-          columns: 3
-        }
-      ]
-    },
-    {
-      title: 'Our millipede control process',
-      blocks: [
-        { type: 'text', text: 'Address the source of recurring entry as well as the immediate nuisance.' },
-        {
-          type: 'cards',
-          cards: [
-            { title: 'Identify the pest', body: ['Review sightings and distinguish millipedes from other crawling pests.'] },
-            { title: 'Inspect access and shelter', body: ['Check accessible entry points, moisture, leaf litter and external conditions.'] },
-            { title: 'Agree targeted management', body: ['Confirm suitable treatment scope, product restrictions and price for the property.'] },
-            { title: 'Review prevention', body: ['Recommend practical exclusion and moisture-management steps and discuss follow-up if required.'] }
+            {
+              title: 'Identify the pest',
+              body: ['Review sightings and confirm what is coming inside.'],
+              more: { label: 'What this involves', text: ['Where and when you see them helps show the source.'] }
+            },
+            {
+              title: 'Inspect access and shelter',
+              body: ['Check entry points, moisture, leaf litter and external conditions.'],
+              more: { label: 'What this involves', text: ['Garden beds against walls and gaps under doors are common places to look.'] }
+            },
+            {
+              title: 'Carry out targeted management',
+              body: ['Agree the treatment scope, any product restrictions and the price before work.'],
+              more: { label: 'What this involves', text: ['Treatment is planned around pets, children and garden use.'] }
+            },
+            {
+              title: 'Review prevention',
+              body: ['Recommend exclusion and moisture steps and discuss follow-up if needed.'],
+              more: { label: 'What this involves', text: ['Weather can cause new movement, so monitoring matters.'] }
+            }
           ],
           steps: true
         }
       ]
     },
     {
-      title: 'Practical prevention and aftercare',
+      id: 'pricing',
+      title: 'Millipede control pricing Melbourne',
+      blocks: [
+        {
+          type: 'panel',
+          title: 'Personalised service quote',
+          body: [
+            'Tell us where millipedes appear and how often they get in. We will explain the proposed inspection and treatment scope.',
+            ['Areas where activity is seen', 'Outdoor shelter and moisture', 'Extent of treatment', 'Follow-up requirements'],
+            'Pricing is based on the affected areas, extent of activity, external access and proposed treatment.',
+            '**What will the quote include?** We explain the proposed work, total amount payable, whether GST applies and any preparation requirements.',
+            '**What about follow-up?** Any recommended follow-up and its cost will be explained in your proposed quote.'
+          ],
+          actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+        }
+      ]
+    },
+    {
+      blocks: [
+        {
+          type: 'panel',
+          tone: 'dark',
+          title: 'Need help with millipedes?',
+          body: ['Discuss your property and request a personalised quote.'],
+          actions: [{ label: 'Call 0406 161 308', href: 'tel:+61406161308' }, { label: 'Get a free quote', href: '#quote' }]
+        }
+      ]
+    },
+    {
+      id: 'commercial',
+      title: 'Millipede control for Melbourne businesses',
+      blocks: [
+        { type: 'text', text: 'Assessment of entrances, storage areas and grounds for businesses and shared properties' },
+        {
+          type: 'text',
+          text: 'Millipedes can enter loading areas, storerooms and ground-floor spaces. Premises layout, service timing and monitoring needs are considered before agreeing a plan.'
+        },
+        {
+          type: 'actions',
+          links: [{ label: 'Discuss your premises', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+        },
+        {
+          type: 'cards',
+          cards: [
+            { title: 'Warehouses and loading areas', body: ['Assess doors, docks and external perimeter conditions.'] },
+            { title: 'Schools and childcare centres', body: ['Plan treatment around occupancy and outdoor play areas.'] },
+            { title: 'Offices and retail premises', body: ['Check entrances, lighting and damp garden edges.'] },
+            {
+              title: 'Flexible commercial appointments',
+              body: [
+                'Discuss operating hours and site access when requesting a quote. After-hours and weekend appointments are subject to availability.'
+              ]
+            }
+          ]
+        },
+        { type: 'links', links: [{ label: 'Explore commercial pest management', href: '/services/commercial-pest-control' }] }
+      ]
+    },
+    {
+      id: 'preparation',
+      title: 'Practical preparation and aftercare',
       blocks: [
         { type: 'text', text: 'Environmental conditions can influence recurring millipede activity.' },
         {
           type: 'cards',
           cards: [
-            { title: 'Manage damp shelter', body: ['Reduce excessive leaf litter and accumulated organic material close to building entrances.'] },
-            { title: 'Improve exclusion', body: ['Repair damaged door seals and screens and address accessible gaps where practical.'] },
             {
-              title: 'Monitor after treatment',
-              body: ['Follow treatment-specific instructions and report continued activity, especially after changes in weather.']
+              title: 'Before the visit',
+              body: [
+                [
+                  'Note where and when you have seen millipedes.',
+                  'Tell us about pets, ponds, aquariums and vegetable gardens.',
+                  'Clear access to doors, garage edges and perimeter walls.',
+                  'Leave some activity visible so it can be identified.'
+                ]
+              ]
+            },
+            {
+              title: 'After the visit',
+              body: [
+                [
+                  'Follow treatment-specific re-entry instructions.',
+                  'Sweep or vacuum dead millipedes rather than crushing them.',
+                  'Keep door seals and screens in good repair.',
+                  'Tell us about continued activity, especially after weather changes.'
+                ]
+              ]
             }
-          ],
-          columns: 3
+          ]
+        },
+        {
+          type: 'panel',
+          title: 'Reduce millipedes around your property',
+          body: [
+            [
+              '**Clear leaf litter:** Keep organic material away from walls and entrances.',
+              '**Manage moisture:** Fix leaks, improve drainage and avoid overwatering beds beside the house.',
+              '**Close gaps:** Seal under doors and around service penetrations where practical.',
+              '**Think about lighting:** Reduce unnecessary outdoor lights near entrances at night.'
+            ]
+          ]
         }
       ]
     },
     {
-      title: 'Millipede control quotations',
+      id: 'species',
+      title: 'Know the millipedes around your property',
       blocks: [
-        { type: 'text', text: 'Pricing is based on the affected areas, extent of activity, external access and proposed treatment.' },
+        { type: 'text', text: 'Millipedes are not insects. They have many body segments, most carrying two pairs of legs.' },
         {
           type: 'cards',
           cards: [
-            { title: 'Property assessment', body: ['Tell us where millipedes appear and how often they enter.'] },
-            { title: 'Targeted treatment', body: ['We confirm the treatment scope and whether any additional visits are recommended.'] },
-            { title: 'Commercial enquiries', body: ['Discuss premises layout, service timing and recurring monitoring requirements.'] }
-          ],
-          columns: 3
+            {
+              title: 'Portuguese millipede',
+              body: ['An introduced dark millipede that can appear in large numbers in southern Australia and is drawn to light.']
+            },
+            { title: 'Native millipedes', body: ['Usually stay in gardens and bush, helping break down plant material.'] },
+            { title: 'Centipedes', body: ['Flatter, faster, with one pair of legs per segment, and need different handling.'] },
+            { title: 'Slaters', body: ['Grey, segmented and often found in the same damp places.'] }
+          ]
         }
       ]
     },
     {
+      title: 'Signs of a millipede problem',
+      blocks: [
+        { type: 'text', text: 'Check damp, sheltered places and the edges of the building.' },
+        {
+          type: 'cards',
+          cards: [
+            { title: 'Millipedes on floors or walls', body: ['Often seen in the morning after moving overnight.'] },
+            { title: 'Activity near doors and garages', body: ['Gaps at thresholds are a common way in.'] },
+            { title: 'Curled or dried millipedes', body: ['Many die indoors, where it is too dry for them.'] },
+            { title: 'Numbers in mulch and leaf litter', body: ['A large outdoor population can keep feeding the problem.'] }
+          ]
+        }
+      ]
+    },
+    {
+      title: 'Why DIY millipede control often falls short',
+      blocks: [
+        { type: 'text', text: 'Spraying the millipedes you can see does not stop more arriving from outside.' },
+        { type: 'text', text: 'Lasting improvement usually needs treatment together with exclusion and less damp shelter.' },
+        {
+          type: 'cards',
+          cards: [
+            { title: 'Find the way in', body: ['Small gaps beneath doors and around pipes are easy to miss.'] },
+            { title: 'Treat the right places', body: ['Outdoor edges and harbourage matter more than open floors.'] },
+            { title: 'Use products safely', body: ['Labels, pets, waterways and gardens all need to be considered.'] },
+            { title: 'Manage conditions', body: ['Without changes to moisture and shelter, activity can return.'] }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'faqs',
       title: 'Frequently asked questions',
       blocks: [
         {
           type: 'faqs',
           items: [
             {
+              question: 'How much does millipede control cost in Melbourne?',
+              answer: [
+                'Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.'
+              ]
+            },
+            {
               question: 'Why are millipedes entering my property?',
-              answer: ['They commonly live in moist organic matter outdoors. Changes in moisture and weather can contribute to movement into buildings through gaps.']
+              answer: [
+                'They commonly live in moist organic matter outdoors. Changes in moisture and weather can contribute to movement into buildings through gaps.'
+              ]
             },
             {
               question: 'Are millipedes insects?',
               answer: ['No. They are many-legged arthropods, not insects. Correct identification helps guide management.']
             },
             {
+              question: 'Do millipedes damage houses?',
+              answer: ['They are generally a nuisance rather than a structural timber pest.']
+            },
+            {
+              question: 'Do millipedes bite?',
+              answer: ['Millipedes do not bite people, but the fluid some release can irritate skin and eyes, so avoid handling them.']
+            },
+            {
               question: 'Can you stop them returning permanently?',
-              answer: ['Exclusion and reducing damp shelter can help lower recurring activity, but surrounding conditions and pest pressure can change.']
+              answer: [
+                'Exclusion and reducing damp shelter can help lower recurring activity, but surrounding conditions and pest pressure can change.'
+              ]
             },
             {
               question: 'Do you treat warehouses and businesses?',
               answer: ['Yes, we can assess the affected premises and agree a suitable treatment scope and service timing.']
-            },
-            {
-              question: 'How much does millipede control cost?',
-              answer: ['Prices start from $180. We provide a quote based on affected areas, accessibility and the treatment required.']
-            },
-            {
-              question: 'Do you cover my suburb?',
-              answer: [
-                'We welcome enquiries across metropolitan Melbourne. Check your suburb below or contact us to confirm service availability.',
-                '[Search your suburb](#suburb-checker)'
-              ]
             }
           ]
         },
         {
-          type: 'panel', title: 'Have a question?', body: ['Speak with our team or request your personalised quote.'],
+          type: 'panel',
+          title: 'Have a question?',
+          body: ['Speak with our team or request your personalised quote.'],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },
     {
-      title: 'Pest control service areas across Melbourne',
+      title: 'Professional millipede control across Melbourne',
       blocks: [
-        { type: 'text', text: 'Search your suburb or postcode, or explore our local service pages by region.' },
+        { type: 'text', text: 'We welcome residential and commercial millipede enquiries throughout metropolitan Melbourne.' },
         { type: 'suburb-checker' },
         { type: 'areas' }
       ]
@@ -158,7 +348,10 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        {
+          type: 'text',
+          text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.'
+        },
         { type: 'other-services' },
         { type: 'links', links: [{ label: 'Protection plans', href: '/content/pest-protection-plans' }] }
       ]
@@ -209,10 +402,25 @@ export const page: PageContent = {
     }
   ],
   quote: {
-    title: 'Request your personalised pest control quote',
-    text: ['Tell us about the pest, property and suburb. We confirm the treatment scope, availability and price before booking.'],
-    formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
-    formPrivacy: 'Read our [privacy policy](/privacy-policy).', service: 'Millipede Control'
+    title: 'Request a millipede control quote',
+    text: [
+      'Tell us about the activity, your property and suburb. We confirm the treatment scope, availability and price before booking.'
+    ],
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    asideTitle: 'Tell us about your pest problem',
+    aside: [
+      'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
+      'Use the form on this page or call us directly.'
+    ],
+    formTitle: 'Request your pest control quote',
+    formText: 'Leave your details and we’ll contact you to discuss your enquiry.',
+    formCall: 'Prefer to talk? [Call 0406 161 308](tel:+61406161308)',
+    formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
+    service: 'Millipede Control'
   },
-  related: [{ label: 'General pest control', href: '/services/general-pest-control' }, { label: 'Service areas', href: '/service-areas' }]
+  related: [
+    { label: 'General pest control', href: '/services/general-pest-control' },
+    { label: 'Silverfish', href: '/services/silverfish-control' },
+    { label: 'Residential pest control', href: '/services/residential-pest-control' }
+  ]
 };

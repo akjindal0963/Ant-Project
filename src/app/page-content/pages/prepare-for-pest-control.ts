@@ -50,7 +50,7 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'Precautions vary by product and method. There is no universal re-entry period. See [Victorian Department of Health pesticide precautions](https://www.health.vic.gov.au/environmental-health/pesticide-classes-and-associated-hazards).'
+          text: 'Precautions vary by product and method. There is no universal re-entry period.'
         }
       ]
     },

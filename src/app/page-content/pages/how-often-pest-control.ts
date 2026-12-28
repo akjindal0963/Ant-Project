@@ -30,7 +30,7 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'Termite inspection guidance: [Victorian building authority\'s termite guide](https://www.vba.vic.gov.au/consumers/guides/termites). Food businesses: [Food Standards Australia New Zealand on controlling pests](https://www.foodstandards.gov.au/business/food-safety/pests). General pest review examples are indicative recommendations, not regulatory intervals.'
+          text: 'General pest review examples are indicative recommendations, not regulatory intervals.'
         }
       ]
     },

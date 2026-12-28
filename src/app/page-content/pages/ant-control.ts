@@ -357,7 +357,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does ant control cost in Melbourne?',
-              answer: ['Ant treatments start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'How quickly can you attend my property?',

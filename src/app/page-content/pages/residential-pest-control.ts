@@ -48,72 +48,9 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Find the right treatment for your home. Explore the service categories below for detailed information, preparation and prevention advice.'
+          text: 'Find the right treatment for your home. Explore the services below for detailed information, preparation and prevention advice.'
         },
-        {
-          type: 'group', title: 'General household pests',
-          text: 'Common household pest activity in kitchens, bathrooms, living areas and around your home.',
-          links: [
-            { label: 'General pest control', href: '/services/general-pest-control', text: 'Targeted treatment for selected common household pests.' },
-            { label: 'Ant control', href: '/services/ant-control', text: 'Recurring ant trails, nesting activity and prevention.' },
-            {
-              label: 'Cockroach control', href: '/services/cockroach-control',
-              text: 'Species-specific treatment for cupboards, appliances and drains.'
-            },
-            { label: 'Spider control', href: '/services/spider-control', text: 'Target sheltered areas, entrances and outdoor spaces.' },
-            {
-              label: 'Silverfish control', href: '/services/silverfish-control',
-              text: 'Manage activity in damp rooms, cupboards and stored materials.'
-            },
-            { label: 'Millipede control', href: '/services/millipede-control', text: 'Address recurring activity, moisture and entry points.' }
-          ]
-        },
-        {
-          type: 'group', title: 'Rodents and timber pests',
-          text: 'Assess pest activity that can affect roof spaces, stored goods or timber, with a clearly defined treatment scope.',
-          links: [
-            { label: 'Rat and mouse control', href: '/services/rodent-control', text: 'Assess activity, likely access points and suitable control.' },
-            {
-              label: 'Termite inspections', href: '/services/termite-inspections',
-              text: 'Assess accessible areas for signs of timber pest activity.'
-            },
-            { label: 'Termite treatment', href: '/services/termite-treatment', text: 'Treatment options based on findings and property conditions.' },
-            { label: 'Termite prevention', href: '/services/termite-prevention', text: 'Management options and ongoing inspection advice.' },
-            {
-              label: 'Pre-purchase timber pest inspection', href: '/services/pre-purchase-inspection',
-              text: 'Confirm specialist availability, inspection scope and reporting before booking.'
-            }
-          ]
-        },
-        {
-          type: 'group', title: 'Specialist indoor treatments',
-          text: 'These pests may require dedicated preparation, monitoring or additional visits.',
-          links: [
-            { label: 'Bed bug treatment', href: '/services/bed-bug-control', text: 'Identification, room preparation and treatment planning.' },
-            { label: 'Fleas and ticks', href: '/services/flea-control', text: 'Environmental treatment and pet-care coordination.' },
-            { label: 'Carpet beetles', href: '/services/carpet-beetle-control', text: 'Identify activity in carpets, wardrobes and stored clothing.' },
-            {
-              label: 'End-of-lease pest control', href: '/services/end-of-lease-pest-control',
-              text: 'Discuss rental handover and applicable treatment requirements.'
-            }
-          ]
-        },
-        {
-          type: 'group', title: 'Outdoor and specialist enquiries',
-          text: 'Get advice about activity around outdoor spaces and roof areas. Specialist availability and applicable restrictions are confirmed before booking.',
-          links: [
-            { label: 'Wasp nest management', href: '/services/wasp-control', text: 'Assessment of nests around eaves and outdoor areas.' },
-            { label: 'Bee swarms and colonies', href: '/services/bee-management', text: 'Identification and specialist referral where appropriate.' },
-            {
-              label: 'Possums in roof spaces', href: '/services/possum-management',
-              text: 'Lawful management enquiries and referral where appropriate.'
-            },
-            {
-              label: 'Mealybugs on plants', href: '/services/mealybug-control',
-              text: 'Plant pest identification and specialist advice where appropriate.'
-            }
-          ]
-        },
+        { type: 'service-cards' },
         { type: 'text', text: '**Not sure which pest you have?** Tell us what you have noticed and we can help determine the next step.' },
         { type: 'actions', links: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] }
       ]
@@ -301,7 +238,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does pest control cost?',
-              answer: ['Treatments start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Do you offer residential and commercial pest control?',

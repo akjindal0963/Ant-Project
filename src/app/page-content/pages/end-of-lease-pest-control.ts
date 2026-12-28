@@ -303,15 +303,11 @@ export const page: PageContent = {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
         {
-          type: 'text',
-          text: 'Reference: [official or specialist guidance](https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/pests-infestations-and-mould).'
-        },
-        {
           type: 'faqs',
           items: [
             {
               question: 'How much does end-of-lease pest control cost in Melbourne?',
-              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the requested service, property size, access and handover timing. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Is pest control always compulsory when moving out in Victoria?',

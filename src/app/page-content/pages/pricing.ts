@@ -3,9 +3,9 @@ import { PageContent } from '../page-content.model';
 export const page: PageContent = {
   label: 'Pricing & quotes', parent: null, title: 'Pest control prices Melbourne',
   seoTitle: 'Pest Control Prices Melbourne | A1 Termite & Pest Control',
-  metaDescription: 'A1 pest control services start from $180. See what affects the final price.',
+  metaDescription: 'A1 pest control services start from $180, except termite and commercial work, which are by free quote. See what affects the final price.',
   hero: {
-    lead: 'A1 pest control services start from $180. See what affects the final price.',
+    lead: 'A1 pest control services start from $180, except termite and commercial work, which are by free quote. See what affects the final price.',
     text: 'Get a personalised quote and clear treatment advice before booking.'
   },
   sections: [
@@ -23,11 +23,11 @@ export const page: PageContent = {
             },
             {
               title: 'Specialist services',
-              body: ['Termites, bed bugs and other specialist work start from $180.'],
+              body: ['Bed bugs and other specialist work start from $180. Get a free quote for termite work.'],
               links: [{ label: 'Specialist services', href: '/services' }]
             },
             {
-              title: 'Commercial programmes', body: ['One-off visits and ongoing monitoring start from $180.'],
+              title: 'Commercial programmes', body: ['Get a free quote for one-off visits and ongoing monitoring.'],
               links: [{ label: 'Commercial pest control', href: '/services/commercial-pest-control' }]
             }
           ],
@@ -38,7 +38,7 @@ export const page: PageContent = {
     {
       title: 'Pest control pricing and packages',
       blocks: [
-        { type: 'text', text: 'All services start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.' },
+        { type: 'text', text: 'All services start from $180, except termite and commercial work, which are by free quote. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.' },
         {
           type: 'cards',
           cards: [
@@ -49,7 +49,7 @@ export const page: PageContent = {
             },
             {
               title: 'Specialist treatment from $180',
-              body: ['Rodent, bed bug, termite and other specialist services.'],
+              body: ['Rodent, bed bug and other specialist services. Get a free quote for termite work.'],
               links: [{ label: 'Explore services', href: '/services' }]
             },
             {
@@ -58,7 +58,7 @@ export const page: PageContent = {
               links: [{ label: 'Protection plans', href: '/content/pest-protection-plans' }]
             },
             {
-              title: 'Commercial pest management from $180',
+              title: 'Commercial pest management: get a free quote',
               body: ['The quote considers site size, operating hours, monitoring, documentation and service frequency.'],
               links: [{ label: 'Commercial pest control', href: '/services/commercial-pest-control' }]
             }

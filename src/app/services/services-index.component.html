@@ -15,7 +15,7 @@
     <h2>Explore all pest control services</h2>
     <div>
       <p>Choose a category or browse the complete directory below.</p>
-      <p><strong>All services start from $180.</strong> Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.</p>
+      <p><strong>All services start from $180, except termite and commercial work, which are by free quote.</strong> Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.</p>
       <nav class="text-links" aria-label="Service categories">
         @for (category of categories; track category.id) {<a class="text-link" [routerLink]="[]" [fragment]="category.id">{{ category.title }}</a>}
       </nav>

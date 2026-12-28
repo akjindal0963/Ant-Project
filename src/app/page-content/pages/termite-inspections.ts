@@ -152,7 +152,7 @@ export const page: PageContent = {
             '**What will the quote include?** We explain the proposed work, total amount payable, whether GST applies and any preparation requirements.',
             '**What about follow-up?** Any recommended follow-up and its cost will be explained in your proposed quote.',
             '**Specialist requirements** Any specialist report requirements, further investigation and inspector availability will be confirmed before booking.',
-            '*Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
+            'Get a free quote. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
           ],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -347,7 +347,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does a termite inspection cost in Melbourne?',
-              answer: ['Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Pricing depends on the inspection purpose, property size, construction, access and report scope. We confirm the scope and price before booking.']
+              answer: ['Get a free quote.']
             },
             { question: 'Does a termite inspection guarantee no termites?', answer: ['No. Termites may remain concealed within inaccessible areas.'] },
             {
@@ -372,10 +372,6 @@ export const page: PageContent = {
         {
           type: 'panel', title: 'Have a question?', body: ['Speak with our team or request your personalised quote.'],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
-        },
-        {
-          type: 'text',
-          text: 'Technical reference: [official Australian or Victorian guidance](https://www.consumer.vic.gov.au/housing/buying-and-selling-property/buying-property/inspect-properties-before-you-buy).'
         }
       ]
     },

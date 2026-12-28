@@ -87,8 +87,7 @@ export const page: PageContent = {
           text: 'Explore our full range of pest management services. We recommend the treatments relevant to your premises, pest activity and operational requirements rather than treating every pest as part of a standard visit.'
         },
         {
-          type: 'group', title: 'General commercial pest control',
-          text: 'Target common pest activity around staff kitchens, customer areas, stockrooms and shared facilities.',
+          type: 'service-cards',
           links: [
             {
               label: 'General pest control', href: '/services/general-pest-control',
@@ -113,13 +112,7 @@ export const page: PageContent = {
             {
               label: 'Millipede control', href: '/services/millipede-control',
               text: 'Assess recurring entry from moist exterior areas and recommend suitable prevention.'
-            }
-          ]
-        },
-        {
-          type: 'group', title: 'Rodents and timber pests',
-          text: 'Address rodent activity and timber pest concerns with inspection, monitoring and appropriate specialist treatment.',
-          links: [
+            },
             {
               label: 'Rat and mouse control', href: '/services/rodent-control',
               text: 'Assess shared building services, storage and waste areas; plan appropriate secured control, monitoring and entry-point advice.'
@@ -139,13 +132,7 @@ export const page: PageContent = {
             {
               label: 'Pre-purchase timber pest inspections', href: '/services/pre-purchase-inspection',
               text: 'For relevant property acquisitions, confirm specialist inspection suitability, scope and reporting before booking.'
-            }
-          ]
-        },
-        {
-          type: 'group', title: 'Specialist indoor treatments',
-          text: 'Available where relevant to the premises. Treatment planning accounts for staff, customer access and sensitive stock.',
-          links: [
+            },
             {
               label: 'Bed bug treatment', href: '/services/bed-bug-control',
               text: 'Investigate suspected activity in upholstered seating, staff facilities and stored textiles; agree preparation, access and follow-up.'
@@ -161,13 +148,7 @@ export const page: PageContent = {
             {
               label: 'End-of-lease pest control', href: '/services/end-of-lease-pest-control',
               text: 'For applicable tenancy handovers, confirm the pest concern and agreed treatment requirements.'
-            }
-          ]
-        },
-        {
-          type: 'group', title: 'Outdoor and specialist services',
-          text: 'Assess reported activity around customer entrances, service corridors and external areas. Confirm legal requirements, access and specialist suitability before booking.',
-          links: [
+            },
             {
               label: 'Wasp nest management', href: '/services/wasp-control',
               text: 'Assess suspected nests around outdoor areas and entrances; agree appropriate access restrictions.'

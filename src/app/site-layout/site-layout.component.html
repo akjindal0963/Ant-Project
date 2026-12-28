@@ -119,5 +119,24 @@
     </div>
     <div class="footer-end"><small>© 2026 A1 Termite &amp; Pest Control</small><small>Service photos are illustrative.</small></div>
   </footer>
+  @if (!mobileOpen && !directory) {
+    <div class="call-bar">
+      <a href="tel:+61406161308" aria-label="Call Ash now on 0406 161 308">
+        <span class="call-bar-ring" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 5 1.5v3a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 4 5.7 2.5 2.5 0 0 1 6.5 3Z"/></svg>
+        </span>
+        <span class="call-bar-text" aria-hidden="true">
+          <span class="call-bar-ask call-bar-cycle"><span>Ants? Call Ash now</span><span>Spiders? Call Ash now</span><span>Cockroaches? Call Ash now</span></span>
+          <span class="call-bar-number">0406 161 308</span>
+        </span>
+        <span class="call-bar-shield" aria-hidden="true">
+          <svg class="shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.400 9-8 11-4.600-2-8-6-8-11V5Z"/></svg>
+          <span class="call-bar-pests call-bar-cycle">
+            @for (pest of ['ant-control', 'spider-control', 'cockroach-control']; track pest) {<svg class="bug"><use [attr.href]="'/assets/pests.svg#' + pest" /></svg>}
+          </span>
+        </span>
+      </a>
+    </div>
+  }
 </div>
 <app-quote-helper [quotePath]="quotePath" />

@@ -295,15 +295,11 @@ export const page: PageContent = {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
         {
-          type: 'text',
-          text: 'Reference: [official or specialist guidance](https://www.dpird.nsw.gov.au/agriculture/horticulture/pomes/pests-etc/mealybugs).'
-        },
-        {
           type: 'faqs',
           items: [
             {
               question: 'How much does mealybug management cost in Melbourne?',
-              answer: ['Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Pricing depends on the affected plants, extent of activity and availability of horticultural specialist support. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             { question: 'Are mealybugs dangerous to people?', answer: ['They feed on plants rather than biting people.'] },
             {

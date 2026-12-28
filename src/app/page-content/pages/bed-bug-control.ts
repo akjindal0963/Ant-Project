@@ -343,7 +343,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does bed bug treatment cost in Melbourne?',
-              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the number of affected rooms, infestation extent, access and the treatment and follow-up required. We provide a personalised quote and explain any additional visit charges before booking.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'How can I tell whether I have bed bugs?',

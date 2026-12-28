@@ -298,15 +298,11 @@ export const page: PageContent = {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
         {
-          type: 'text',
-          text: 'Reference: [official or specialist guidance](https://www.health.vic.gov.au/environmental-health/european-wasps-pest-control).'
-        },
-        {
           type: 'faqs',
           items: [
             {
               question: 'How much does wasp control cost in Melbourne?',
-              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the species, nest location, safe access and treatment requirements. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Can European wasps sting more than once?',

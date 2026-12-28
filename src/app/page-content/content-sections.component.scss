@@ -43,6 +43,14 @@ details:not(.faq details) > p { margin-top: 8px; }
 .link-entry:hover strong { color: var(--link); }
 .service-group h3 + p { max-width: 40em; margin: 8px 0 30px; color: var(--slate); }
 .section-body > .service-group + .service-group { margin-top: 58px; padding-top: 48px; border-top: 1px solid var(--line); }
+.service-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(44px, 4.8vw, 70px) clamp(28px, 3.4vw, 52px); }
+.service-cards h3 { margin-bottom: 8px; font-size: clamp(23px, 1.9vw, 27px); }
+@media (min-width: 621px) { .service-cards .pest { width: 76px; height: 76px; margin-bottom: 22px; } }
+@media (max-width: 1000px) { .service-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .service-cards { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .service-cards h3 { margin-bottom: 4px; }
+}
 .services { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px clamp(30px, 4.4vw, 64px); }
 .services .link-entry { position: relative; padding-left: 68px; }
 .services .pest { position: absolute; top: 2px; left: 0; width: 46px; height: 46px; margin: 0; }
@@ -58,6 +66,16 @@ details:not(.faq details) > p { margin-top: 8px; }
 .panel.on-dark { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
 .panel.on-dark p { color: var(--fog); }
 .panel.on-dark .actions { margin: 0; }
+
+// The "Have a question?" box fills the space under the title beside the questions
+@media (min-width: 961px) {
+  .faq-section { grid-template-rows: auto 1fr; }
+  .faq-section > h2 { position: static; grid-area: 1 / 1; }
+  .faq-section .section-body { display: contents; }
+  .faq-section .section-body > * { grid-column: 2; margin: 0; }
+  .faq-section .section-body > .faq:first-child { grid-row: 1 / span 2; }
+  .faq-section .section-body > .panel { grid-area: 2 / 1; align-self: start; }
+}
 
 // Links to other places on the page or site
 .page-links > div { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 18px; }

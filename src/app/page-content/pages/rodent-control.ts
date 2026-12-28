@@ -353,7 +353,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does rat and mouse control cost in Melbourne?',
-              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the extent of activity, affected areas, access points and monitoring requirements. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'How do you tell whether it is a rat or a possum?',
@@ -384,10 +384,6 @@ export const page: PageContent = {
         {
           type: 'panel', title: 'Have a question?', body: ['Speak with our team or request your personalised quote.'],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
-        },
-        {
-          type: 'text',
-          text: 'Technical reference: [official Australian or Victorian guidance](https://www.health.vic.gov.au/environmental-health/rodents-pest-control).'
         }
       ]
     },

@@ -54,7 +54,9 @@ export type ContentBlock =
   | { type: 'areas' }
   | { type: 'certifications' }
   | { type: 'suburb-checker' }
-  | { type: 'other-services' };
+  | { type: 'other-services' }
+  /** Services as the home page shows them, a grid of cards with the pest drawn above each name. Every service unless a page words its own. */
+  | { type: 'service-cards'; links?: ContentLink[] };
 
 export interface ContentSection {
   id?: string;

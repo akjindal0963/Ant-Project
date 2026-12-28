@@ -152,7 +152,7 @@ export const page: PageContent = {
             '**What will the quote include?** We explain the proposed work, total amount payable, whether GST applies and any preparation requirements.',
             '**What about follow-up?** Any recommended follow-up and its cost will be explained in your proposed quote.',
             '**Specialist requirements** System installation requirements, authorisation, maintenance and future inspections will be confirmed in the proposed scope.',
-            '*Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
+            'Get a free quote. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
           ],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -335,7 +335,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does termite prevention cost in Melbourne?',
-              answer: ['Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Pricing depends on construction, existing protection, site conditions and the management system proposed. We confirm the scope and price before booking.']
+              answer: ['Get a free quote.']
             },
             {
               question: 'Can you make my house termite-proof?',
@@ -366,10 +366,6 @@ export const page: PageContent = {
         {
           type: 'panel', title: 'Have a question?', body: ['Speak with our team or request your personalised quote.'],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
-        },
-        {
-          type: 'text',
-          text: 'Technical reference: [official Australian or Victorian guidance](https://www.health.vic.gov.au/environmental-health/pest-control-licence-applications).'
         }
       ]
     },

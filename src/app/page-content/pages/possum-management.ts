@@ -309,15 +309,11 @@ export const page: PageContent = {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
         {
-          type: 'text',
-          text: 'Reference: [official or specialist guidance](https://www.vic.gov.au/wildlife-controller-licence-guide/wildlife-controller-licence-conditions).'
-        },
-        {
           type: 'faqs',
           items: [
             {
               question: 'How much does possum management cost in Melbourne?',
-              answer: ['Prices start from $350. Specialist availability and authorisation where required are confirmed before booking. Pricing depends on the animal identified, roof access, entry points and availability of authorised wildlife assistance. We confirm the scope and price before booking.']
+              answer: ['Prices start from $350. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Can possums be relocated to another suburb?',

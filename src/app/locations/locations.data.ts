@@ -15,7 +15,6 @@ interface SuburbCopy {
   /** Wording that replaces the standard text on this suburb's page. */
   intro?: string[];
   riskIntro?: string;
-  serviceIntro?: string;
   nearbyIntro?: string;
   areasIntro?: string;
   faqs?: LocationFaq[];
@@ -231,13 +230,12 @@ const copy: Record<string, SuburbCopy> = {
       'We assess signs of pest activity, accessible entry points and conditions that may encourage pests. Whether you are seeing ants in the kitchen, hearing rodents in the roof or concerned about termite damage, contact us to discuss an appropriate treatment.'
     ],
     riskIntro: 'These are potential pest risks to look out for in local homes and businesses, rather than measured suburb infestation rates.',
-    serviceIntro: `Start with these six priority treatment options for homes and businesses. All ${serviceCount} services are available below.`,
     nearbyIntro: 'We also provide pest control in these nearby Wyndham suburbs:',
     areasIntro: 'From Werribee to Melbourne\'s northern, eastern and south-eastern suburbs, explore our local pest control service areas.',
     faqs: [
       {
         question: 'What is included in the $180 starting price?',
-        answer: 'Services start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
+        answer: 'Services start from $180, except termite and commercial work, which are by free quote. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
       },
       {
         question: 'Do you offer termite inspections in Werribee?',

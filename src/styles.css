@@ -318,6 +318,8 @@ main :is(.form-status, .form-validation) { animation: appear .25s ease-out; }
     line-height: 1.16;
 }
 .page-section > :is(:only-child, .full) { grid-column: 1 / -1; }
+/* A title that followed the scroll would run over a full-width block below it. */
+.page-section:has(> .full) > h2 { position: static; }
 @media (max-width: 960px) {
     .page-section { grid-template-columns: minmax(0, 1fr); }
     .page-section > h2 { position: static; max-width: 20em; }
@@ -358,4 +360,9 @@ main :is(.form-status, .form-validation) { animation: appear .25s ease-out; }
 .price-band .from + p { margin-top: 16px; }
 @media (max-width: 960px) {
     .price-band { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The phone call bar steps aside while the enquiry form is being typed in */
+@media (max-width: 680px) {
+    .site-shell:has(app-quote-section :is(input, textarea, select):focus) .call-bar { display: none; }
 }
