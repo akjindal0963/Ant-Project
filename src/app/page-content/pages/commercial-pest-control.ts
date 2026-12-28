@@ -107,6 +107,7 @@ export const page: PageContent = {
               links: [
                 { label: 'Bed bug treatment', href: '/services/bed-bug-control' },
                 { label: 'Carpet beetle control', href: '/services/carpet-beetle-control' },
+                { label: 'Carpet moth control', href: '/services/carpet-moth-control' },
                 { label: 'Flea and tick control', href: '/services/flea-control' },
                 { label: 'End-of-lease pest control', href: '/services/end-of-lease-pest-control' }
               ]
@@ -155,6 +156,7 @@ export const page: PageContent = {
             { label: 'Bed bug treatment', href: '/services/bed-bug-control', text: 'Accommodation and shared facility enquiries.' },
             { label: 'Fleas and ticks', href: '/services/flea-control', text: 'Site-specific assessment and treatment where suitable.' },
             { label: 'Carpet beetles', href: '/services/carpet-beetle-control', text: 'Textiles, stored fabric and affected areas.' },
+            { label: 'Carpet moth control', href: '/services/carpet-moth-control', text: 'Assess textile moth activity around rugs, carpets, wardrobes and stored clothing.' },
             { label: 'End-of-lease pest control', href: '/services/end-of-lease-pest-control', text: 'Tenancy handover treatment where appropriate.' },
             { label: 'Wasp nest management', href: '/services/wasp-control', text: 'Assessment around entrances and outdoor customer areas.' },
             { label: 'Bee swarms and colonies', href: '/services/bee-management', text: 'Identification and specialist referral where appropriate.' },

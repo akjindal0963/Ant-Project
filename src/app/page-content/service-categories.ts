@@ -32,6 +32,7 @@ const categories: { id: string; title: string; text: string; services: ServiceSu
     services: [
       { slug: 'bed-bug-control', title: 'Bed bug control', text: 'Inspection, preparation and targeted treatment of bed bugs in bedrooms and accommodation.' },
       { slug: 'carpet-beetle-control', title: 'Carpet beetle control', text: 'Identify larvae and sources affecting carpets, wool, stored clothing and furnishings.' },
+      { slug: 'carpet-moth-control', title: 'Carpet moth control', text: 'Assess textile moth activity around rugs, carpets, wardrobes and stored clothing.' },
       { slug: 'end-of-lease-pest-control', title: 'End-of-lease pest control', text: 'Arrange the appropriate pest treatment for your rental property and agreed move-out requirements.' },
       { slug: 'flea-control', title: 'Flea and tick control', text: 'Environmental flea treatment enquiries and suitable assessment of tick activity.' }
     ]

@@ -158,6 +158,7 @@ export const page: PageContent = {
               label: 'Carpet beetle control', href: '/services/carpet-beetle-control',
               text: 'Identify activity around relevant carpets, fabrics and stored materials.'
             },
+            { label: 'Carpet moth control', href: '/services/carpet-moth-control', text: 'Assess textile moth activity around rugs, carpets, wardrobes and stored clothing.' },
             {
               label: 'End-of-lease pest control', href: '/services/end-of-lease-pest-control',
               text: 'For applicable tenancy handovers, confirm the pest concern and agreed treatment requirements.'

@@ -184,6 +184,7 @@ const allLocalServices: { slug: string; title: string; text: string; local?: boo
   { slug: 'bed-bug-control', title: 'Bed bug treatment', text: 'Assessment and targeted treatment for bed bug activity in bedrooms and affected furniture.', local: true },
   { slug: 'bee-management', title: 'Bee management', text: 'Discuss suspected bee activity and suitable removal or relocation options.' },
   { slug: 'carpet-beetle-control', title: 'Carpet beetle control', text: 'Identify activity affecting carpets, natural fibres, clothing and stored fabrics.', local: true },
+  { slug: 'carpet-moth-control', title: 'Carpet moth control', text: 'Assess textile moth activity around rugs, carpets, wardrobes and stored clothing.', local: true },
   {
     slug: 'cockroach-control', title: 'Cockroach control',
     text: 'Inspection and treatment of cockroach activity in kitchens, appliances and concealed hiding places.',

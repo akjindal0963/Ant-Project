@@ -26,6 +26,7 @@ export class HomeComponent {
     { slug: 'termite-prevention', title: 'Termite prevention', text: 'Explore property-specific termite management systems, maintenance and risk reduction.' },
     { slug: 'pre-purchase-inspection', title: 'Pre-purchase timber pest inspection', text: 'Discuss inspection scope, access, reporting and limitations before buying a property.' },
     { slug: 'carpet-beetle-control', title: 'Carpet beetle control', text: 'Identify larvae and sources affecting carpets, wool, stored clothing and furnishings.' },
+    { slug: 'carpet-moth-control', title: 'Carpet moth control', text: 'Assess textile moth activity around rugs, carpets, wardrobes and stored clothing.' },
     { slug: 'flea-control', title: 'Flea & tick control', text: 'Environmental flea treatment enquiries and suitable assessment of tick activity.' },
     { slug: 'silverfish-control', title: 'Silverfish control', text: 'Targeted management of silverfish affecting stored paper, clothing and sheltered areas.' },
     { slug: 'bee-management', title: 'Bee management', text: 'Discuss bee identification, swarm or hive activity and suitable specialist options.' },
