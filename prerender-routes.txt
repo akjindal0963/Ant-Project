@@ -28,6 +28,7 @@
 /content/pest-control-cost-guide
 /content/pest-control-guides
 /content/pest-protection-plans
+/services/possum-management
 /content/prepare-for-pest-control
 /pricing
 /privacy-policy
@@ -37,7 +38,6 @@
 /content/service-commitment
 /services/silverfish-control
 /services/spider-control
-/services/termite-barriers
 /services/termite-inspections
 /services/termite-prevention
 /services/termite-treatment
