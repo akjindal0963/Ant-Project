@@ -1,0 +1,1 @@
+import{G as r,i as o}from"./chunk-QNJL5VOB.js";var s=(()=>{class t{constructor(){this.open=r(!1)}static{this.\u0275fac=function(e){return new(e||t)}}static{this.\u0275prov=o({token:t,factory:t.\u0275fac,providedIn:"root"})}}return t})();export{s as a};

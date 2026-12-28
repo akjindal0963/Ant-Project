@@ -7,7 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Found active termites? Arrange an assessment',
     text: 'If you suspect termites in timber, a wall or a floor, avoid disturbing the area or applying household spray. We assess accessible evidence and discuss a treatment plan based on the infestation and building.',
-    price: { label: 'Specialist service', value: 'Personalised quote', note: 'Pricing depends on the assessment, property and agreed treatment scope.' },
     points: ['Melbourne property enquiries', 'Clear personalised quotes'],
     note: 'Specialist timber-pest work and reporting depend on the technician’s relevant Victorian authorisations and the agreed service scope.'
   },
@@ -148,7 +147,7 @@ export const page: PageContent = {
             '**What will the quote include?** We explain the proposed work, total amount payable, whether GST applies and any preparation requirements.',
             '**What about follow-up?** Any recommended follow-up and its cost will be explained in your proposed quote.',
             '**Specialist requirements** Appropriate timber-pest authorisation and specialist availability must be confirmed before treatment.',
-            '*A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking.'
+            '*Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
           ],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -326,13 +325,12 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'faqs',
           items: [
             {
               question: 'How much does termite treatment cost in Melbourne?',
-              answer: ['A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking. Pricing depends on the activity identified, construction, access, treatment method and monitoring requirements. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Pricing depends on the activity identified, construction, access, treatment method and monitoring requirements. We confirm the scope and price before booking.']
             },
             { question: 'Should I spray termites I can see?', answer: ['No. Leave activity undisturbed and request qualified inspection.'] },
             {

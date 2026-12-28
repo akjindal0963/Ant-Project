@@ -7,10 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Professional ant control for homes and businesses across Melbourne.',
     text: 'Stop dealing with the same ant problem week after week. Our technicians investigate nesting sites, identify the species and select targeted treatments to control infestations at their source.',
-    price: {
-      label: 'Treatment pricing', value: 'Personalised quote',
-      note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
-    },
     points: ['Residential & commercial', 'Free personalised quotes']
   },
   sections: [
@@ -356,13 +352,12 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'faqs',
           items: [
             {
               question: 'How much does ant control cost in Melbourne?',
-              answer: ['Selected general pest treatments start from $180. Dedicated ant treatment prices depend on property size, species, severity and treatment requirements.']
+              answer: ['Ant treatments start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'How quickly can you attend my property?',

@@ -7,10 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Get recurring cockroaches under control',
     text: 'Cockroaches hiding behind appliances or inside cupboards can keep breeding long after the visible insects are gone. We identify the species and target the areas supporting the infestation.',
-    price: {
-      label: 'Treatment pricing', value: 'Personalised quote',
-      note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
-    },
     points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
@@ -388,13 +384,12 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'faqs',
           items: [
             {
               question: 'How much does cockroach control cost in Melbourne?',
-              answer: ['Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on cockroach species, breeding activity, affected rooms and follow-up requirements. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on cockroach species, breeding activity, affected rooms and follow-up requirements. We confirm the scope and price before booking.']
             },
             {
               question: 'Why do German cockroaches keep returning?',

@@ -7,7 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'White cottony pests on your plants?',
     text: 'Mealybugs feed on plant sap and can spread between plants. Share details of the affected plants so we can discuss the right horticultural assessment or specialist referral.',
-    price: { label: 'Specialist service', value: 'Personalised quote', note: 'Pricing depends on the assessment, property and agreed treatment scope.' },
     points: ['Melbourne property enquiries', 'Clear personalised quotes'],
     note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.'
   },
@@ -150,7 +149,7 @@ export const page: PageContent = {
             '**What will the quote include?** We explain the proposed work, total amount payable, whether GST applies and any preparation requirements.',
             '**What about follow-up?** Any recommended follow-up and its cost will be explained in your proposed quote.',
             '**Specialist requirements** Horticultural treatment or referral availability must be confirmed before booking.',
-            '*A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking.'
+            '*Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
           ],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -295,7 +294,6 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'text',
           text: 'Reference: [official or specialist guidance](https://www.dpird.nsw.gov.au/agriculture/horticulture/pomes/pests-etc/mealybugs).'
@@ -305,7 +303,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does mealybug management cost in Melbourne?',
-              answer: ['A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking. Pricing depends on the affected plants, extent of activity and availability of horticultural specialist support. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Pricing depends on the affected plants, extent of activity and availability of horticultural specialist support. We confirm the scope and price before booking.']
             },
             { question: 'Are mealybugs dangerous to people?', answer: ['They feed on plants rather than biting people.'] },
             {

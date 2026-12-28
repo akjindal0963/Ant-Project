@@ -22,7 +22,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does pest control cost?',
-              answer: ['Selected general treatments start from $180. The actual price depends on the pest, property size, activity, access and number of visits required. Specialist services are quoted separately.']
+              answer: ['All services start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Do you charge for a quote?',

@@ -11,7 +11,7 @@ export const page: PageContent = {
       id: 'local-services', title: 'Suburbs by region',
       blocks: [
         { type: 'areas' },
-        { type: 'text', text: 'Selected general pest treatments start from $180. Final pricing depends on the pest, property and required work. Not sure about your address? [Ask us about service availability](#quote) or call [0406 161 308](tel:+61406161308).' }
+        { type: 'text', text: 'Services start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property. Not sure about your address? [Ask us about service availability](#quote) or call [0406 161 308](tel:+61406161308).' }
       ]
     }
   ],

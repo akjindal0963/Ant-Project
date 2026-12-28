@@ -7,10 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Protect books, papers and stored belongings',
     text: 'Seeing silverfish in a bathroom, wardrobe or storage cupboard? We inspect likely hiding places, moisture conditions and vulnerable materials to recommend targeted control.',
-    price: {
-      label: 'Treatment pricing', value: 'Personalised quote',
-      note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
-    },
     points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
@@ -297,7 +293,6 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'text',
           text: 'Reference: [official or specialist guidance](https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/policies-and-guidelines/p/technical-note-number-22---silverfish.pdf).'
@@ -307,7 +302,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does silverfish control cost in Melbourne?',
-              answer: ['Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on affected rooms, vulnerable stored materials, moisture conditions and access. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on affected rooms, vulnerable stored materials, moisture conditions and access. We confirm the scope and price before booking.']
             },
             {
               question: 'Do silverfish bite people?',

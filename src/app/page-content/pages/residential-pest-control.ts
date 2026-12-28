@@ -212,14 +212,14 @@ export const page: PageContent = {
           type: 'list',
           items: [
             'General pest treatments with an agreed scope and clear inclusions.',
-            'Termites, rodents, bed bugs and other specialist treatments are quoted individually.',
+            'Termites, rodents, bed bugs and other specialist treatments also start from $180.',
             'Any additional visits or follow-up arrangements are explained before work proceeds.'
           ]
         },
         { type: 'links', links: [{ label: 'View our pest control pricing guide', href: '/pricing' }] },
         {
-          type: 'panel', title: 'Selected general pest treatments', price: 'From $180',
-          body: ['Personalised pricing based on your home and pest problem.'],
+          type: 'panel', title: 'Residential pest treatments', price: 'From $180',
+          body: ['Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
@@ -301,7 +301,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does pest control cost?',
-              answer: ['Selected general pest treatments start from $180. Pricing depends on the pest, property size, activity, access and treatment required. Specialist services are quoted separately.']
+              answer: ['Treatments start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Do you offer residential and commercial pest control?',

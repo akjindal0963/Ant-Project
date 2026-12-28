@@ -350,3 +350,12 @@ main :is(.form-status, .form-validation) { animation: appear .25s ease-out; }
         transition: none !important;
     }
 }
+
+/* The dark starting-price band on suburb and service pages. */
+.price-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px var(--gutter); }
+.price-band p { max-width: 36em; color: var(--fog); }
+.price-band .from { color: #fff; font-size: clamp(46px, 5vw, 70px); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
+.price-band .from + p { margin-top: 16px; }
+@media (max-width: 960px) {
+    .price-band { grid-template-columns: minmax(0, 1fr); }
+}

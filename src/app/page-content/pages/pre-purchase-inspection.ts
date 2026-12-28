@@ -121,7 +121,7 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Specialist inspections are individually quoted. Confirm the applicable scope, qualifications and report requirements before booking.'
+          text: 'Inspections start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property. Confirm the applicable scope, qualifications and report requirements before booking.'
         },
         {
           type: 'cards',
@@ -143,7 +143,6 @@ export const page: PageContent = {
     {
       title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'faqs',
           items: [

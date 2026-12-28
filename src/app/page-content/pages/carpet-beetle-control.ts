@@ -7,10 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Protect wool, carpets and stored fabrics',
     text: 'Finding unexplained holes, shed larval skins or beetles near a window? We investigate the feeding material and recommend a treatment plan that protects your belongings.',
-    price: {
-      label: 'Treatment pricing', value: 'Personalised quote',
-      note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
-    },
     points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
@@ -295,7 +291,6 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'text',
           text: 'Reference: [official or specialist guidance](https://australian.museum/learn/animals/insects/australian-carpet-beetles/).'
@@ -305,7 +300,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does carpet beetle control cost in Melbourne?',
-              answer: ['Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the extent of textile damage, affected rooms and concealed feeding sites. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the extent of textile damage, affected rooms and concealed feeding sites. We confirm the scope and price before booking.']
             },
             {
               question: 'Why are beetles appearing at the window?',

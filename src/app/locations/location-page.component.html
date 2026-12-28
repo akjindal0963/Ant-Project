@@ -5,7 +5,7 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span><a routerLink="/content/service-areas">Service areas</a><span aria-hidden="true">/</span><span>{{ place.name }}</span></nav>
         <h1>Pest control {{ place.name }} for homes &amp; businesses</h1>
         <p class="lead">Professional pest and termite control solutions for {{ place.name }} homes, rental properties and commercial premises.</p>
-        <p class="location-price">Pest control from <strong>$180</strong><small>Selected general pest treatments. Final pricing depends on the pest, property and treatment required.</small></p>
+        <p class="location-price">Pest control starting from <strong>$180</strong><small>Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.</small></p>
         <div class="actions"><a class="button" [routerLink]="[]" fragment="quote">Get a free quote</a><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a></div>
       </div>
       <app-coverage-map [found]="[place]" [near]="nearbyAreas" />
@@ -35,7 +35,7 @@
     <section class="section mist" id="local-services" aria-labelledby="local-services-heading">
       <div class="section-head">
         <h2 id="local-services-heading">Pest control services in {{ place.name }}</h2>
-        <p>{{ place.serviceIntro ?? 'Start with these six priority treatment options for ' + place.name + ' properties. All 19 services remain available below.' }}</p>
+        <p>{{ place.serviceIntro ?? 'Start with these six priority treatment options for ' + place.name + ' properties. All ' + serviceCount + ' services remain available below.' }}</p>
       </div>
       <div class="entries three services">
         @for (service of priorityServices; track service.path) {
@@ -49,7 +49,7 @@
       <div class="entries three more-services">
         @for (service of otherServices; track service.path) {<a class="service plain" [routerLink]="service.path"><strong>{{ service.title }}</strong><p>{{ service.text }}</p></a>}
       </div>
-      <p class="intro specialist">For bee removal, possum management or mealybug enquiries, <a class="text-link" routerLink="/services">explore our full service list</a> and contact us to confirm specialist availability.</p>
+      <p class="intro specialist">For bee removal or mealybug enquiries, <a class="text-link" routerLink="/services">explore our full service list</a> and contact us to confirm specialist availability.</p>
     </section>
 
     @if (place.guide; as guide) {
@@ -59,7 +59,7 @@
           <p class="intro">{{ guide.text }}</p>
           <div class="entries">
             <article><h3>Plan your visit</h3><p>{{ guide.visit }}</p><div class="text-links"><a class="text-link" routerLink="/services/residential-pest-control">Residential pest control</a><a class="text-link" routerLink="/services/commercial-pest-control">Commercial pest control</a></div></article>
-            <article><h3>Find the right treatment</h3><p>Use the service directory to understand treatment options and preparation.</p><div class="text-links"><a class="text-link" routerLink="/services">All 19 pest services</a><a class="text-link" routerLink="/content/prepare-for-pest-control">Preparation guide</a></div></article>
+            <article><h3>Find the right treatment</h3><p>Use the service directory to understand treatment options and preparation.</p><div class="text-links"><a class="text-link" routerLink="/services">All {{ serviceCount }} pest services</a><a class="text-link" routerLink="/content/prepare-for-pest-control">Preparation guide</a></div></article>
           </div>
         </div>
       </section>
@@ -80,12 +80,11 @@
       </div>
     </section>
 
-    <section class="section on-dark location-cost">
+    <section class="section on-dark price-band">
       <h2>How much does pest control cost in {{ place.name }}?</h2>
       <div>
-        <p class="from">From $180</p>
-        <p class="lead">Selected general pest treatments</p>
-        <p>The final price depends on property size, pest species, infestation level and treatment requirements. Before booking, we confirm the treatment scope, preparation and whether follow-up is recommended. Termite, bed bug and other specialist treatments are quoted individually.</p>
+        <p class="from">Starting from $180</p>
+        <p>Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.</p>
         <div class="actions"><a class="button" [routerLink]="[]" fragment="quote">Request a free quote</a><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a></div>
       </div>
     </section>
@@ -95,13 +94,14 @@
       <div class="entries three">@for (reason of reasons; track reason[0]) {<article><h3>{{ reason[0] }}</h3><p>{{ reason[1] }}</p></article>}</div>
     </section>
 
+    <app-suburb-checker id="suburb-checker" [map]="true" />
+
     <section class="page-section">
       <h2>Nearby suburbs and Melbourne service areas</h2>
       <div>
         <p class="intro">{{ place.nearbyIntro ?? 'We also provide pest control in these nearby service areas:' }}</p>
         <div class="text-links nearby-links">@for (nearby of nearbyAreas; track nearby.slug) {<a class="text-link" [routerLink]="['/service-areas', nearby.slug]">{{ nearby.name }}</a>}</div>
       </div>
-      <app-suburb-checker id="suburb-checker" class="full" />
       <div class="full">
         <p class="intro">{{ place.areasIntro ?? 'From ' + place.name + ' to other suburbs across metropolitan Melbourne, explore our local pest control service areas.' }}</p>
         <app-service-area-links />

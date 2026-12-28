@@ -1,0 +1,4 @@
+$ORIGIN a1termiteandpestcontrol.com.au.
+autodiscover	3600	IN	CNAME	autodiscover.outlook.com.
+selector1._domainkey	3600	IN	CNAME	selector1-a1termiteandpestcontrol-com-au._domainkey.a1termitepestcontrol.d-v1.dkim.mail.microsoft.
+selector2._domainkey	3600	IN	CNAME	selector2-a1termiteandpestcontrol-com-au._domainkey.a1termitepestcontrol.d-v1.dkim.mail.microsoft.

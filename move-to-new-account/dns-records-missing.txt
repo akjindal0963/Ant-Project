@@ -1,0 +1,8 @@
+$ORIGIN a1termiteandpestcontrol.com.au.
+; Import under DNS > Records > Import in the NEW Cloudflare account.
+; The entry for the main website is not here: connecting the domain to the Worker creates it.
+
+www	1	IN	A	192.0.2.1 ; cf_tags=cf-proxied:true
+rsend.send	3600	IN	CNAME	rsend-apne1.forge.rmta.net. ; cf_tags=cf-proxied:false
+send.send	3600	IN	CNAME	send.forge.rmta.net. ; cf_tags=cf-proxied:false
+resend._domainkey.send	3600	IN	TXT	"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDCdb5nvhUITan9iEzXudqTrPphC8USxlmmMi79CYGXEP/7rqZTNp365MeT20YtgwBeQjH7AfCN06idoqibP/gkdlkTO1gAZSFh9iUdOPQNfTRwLbVcn5G7LrPjqA/KNGPMnoNL1vtDXzpMmax5hVH4nmIBmxpCosnXM+UxIzPkVwIDAQAB"

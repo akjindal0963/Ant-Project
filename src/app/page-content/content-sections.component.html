@@ -1,4 +1,14 @@
 @for (section of sections; track $index) {
+  @if (isPriceBand(section)) {
+  <section class="section on-dark price-band" [attr.id]="section.id ?? null">
+    <h2>{{ section.title }}</h2>
+    <div>
+      <p class="from">Starting from {{ startingPrice }}</p>
+      <p>{{ priceNote }}</p>
+      <div class="actions"><a class="button" [contentLink]="quoteLink">Request a free quote</a><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a></div>
+    </div>
+  </section>
+  } @else {
   <section class="page-section" [class.wide]="isWide(section)" [attr.id]="section.id ?? null">
     @if (section.title) {<h2>{{ section.title }}</h2>}
     <div class="section-body">
@@ -85,12 +95,14 @@
             <app-certifications />
           }
           @case ('suburb-checker') {
-            <app-suburb-checker id="suburb-checker" [quoteLink]="quoteLink" />
+            @if (!isService) {<app-suburb-checker id="suburb-checker" [quoteLink]="quoteLink" />}
           }
         }
       }
     </div>
   </section>
+  }
+  @if (isService && hasChecker(section)) {<app-suburb-checker id="suburb-checker" [map]="true" [quoteLink]="quoteLink" />}
 }
 
 <ng-template #entry let-card>

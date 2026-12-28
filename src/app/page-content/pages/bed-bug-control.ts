@@ -7,10 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Stop bed bugs spreading beyond the bedroom',
     text: 'Bed bugs hide in seams, furniture joints and nearby cracks. We inspect sleeping areas, plan targeted treatment and explain preparation and follow-up before you book.',
-    price: {
-      label: 'Treatment pricing', value: 'Personalised quote',
-      note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
-    },
     points: ['Residential & accommodation enquiries', 'Individual treatment plans']
   },
   sections: [
@@ -342,13 +338,12 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'faqs',
           items: [
             {
               question: 'How much does bed bug treatment cost in Melbourne?',
-              answer: ['Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the number of affected rooms, infestation extent, access and the treatment and follow-up required. We provide a personalised quote and explain any additional visit charges before booking.']
+              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the number of affected rooms, infestation extent, access and the treatment and follow-up required. We provide a personalised quote and explain any additional visit charges before booking.']
             },
             {
               question: 'How can I tell whether I have bed bugs?',

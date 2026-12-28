@@ -1,4 +1,5 @@
 import { ResolveFn } from '@angular/router';
+import { isHidden } from '../hidden-services';
 import { PageContent } from './page-content.model';
 
 /** One lazily loaded file per page, keyed by the last part of its address. */
@@ -50,11 +51,22 @@ const pageLoaders: Record<string, () => Promise<{ page: PageContent }>> = {
   'wasp-control': () => import('./pages/wasp-control')
 };
 
+/** Drops cards and links in the page wording that lead to a service not offered yet. */
+function withoutHidden<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value
+      .filter(item => !isHidden(String(item?.href ?? '').split('/').pop()!))
+      .map(withoutHidden) as T;
+  }
+  if (value === null || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withoutHidden(item)])) as T;
+}
+
 export interface ResolvedPage { slug: string; content?: PageContent; }
 
 /** Loads the words before the page opens, so links to a #section have somewhere to land. */
 export const resolvePage: ResolveFn<ResolvedPage> = async route => {
   const slug = route.paramMap.get('slug') ?? (route.data['slug'] as string | undefined) ?? '';
   const load = Object.hasOwn(pageLoaders, slug) ? pageLoaders[slug] : undefined;
-  return { slug, content: (await load?.())?.page };
+  return { slug, content: withoutHidden((await load?.())?.page) };
 };

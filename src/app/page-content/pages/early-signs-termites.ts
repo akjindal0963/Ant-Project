@@ -1,4 +1,5 @@
 import { PageContent } from '../page-content.model';
+import { offersPrePurchase } from '../../hidden-services';
 
 export const page: PageContent = {
   label: 'Early signs of termites', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
@@ -132,10 +133,10 @@ export const page: PageContent = {
               question: 'What is the difference between termite inspection and treatment?',
               answer: ['An inspection looks for accessible evidence and risk factors, while treatment addresses identified activity or forms part of a building-specific management plan. An inspection alone does not prevent future attack.']
             },
-            {
+            ...(offersPrePurchase ? [{
               question: 'What if I am buying a home?',
               answer: ['A pre-purchase timber pest inspection has a different purpose, reporting scope and limitations from active termite treatment. Discuss the required scope before purchase.']
-            }
+            }] : [])
           ]
         },
         {
@@ -153,7 +154,7 @@ export const page: PageContent = {
           type: 'cards',
           cards: [
             {
-              title: 'Inspections and detection', body: ['Arrange a timber pest assessment or discuss pre-purchase inspection needs.'],
+              title: 'Inspections and detection', body: [offersPrePurchase ? 'Arrange a timber pest assessment or discuss pre-purchase inspection needs.' : 'Arrange a timber pest assessment.'],
               links: [
                 { label: 'Termite inspections', href: '/services/termite-inspections' },
                 { label: 'Pre-purchase timber pest inspections', href: '/services/pre-purchase-inspection' }

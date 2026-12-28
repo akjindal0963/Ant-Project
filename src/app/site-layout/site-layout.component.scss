@@ -27,14 +27,8 @@
 }
 
 .brand-mark {
-  font: 400 39px/.95 var(--font-display);
-  letter-spacing: -.03em;
-}
-
-.brand-mark span {
-  margin-left: 1px;
-  font: 500 .96em/1 var(--font-body);
-  color: #80abff;
+  width: auto;
+  height: 44px;
 }
 
 .brand-name {
@@ -552,7 +546,7 @@
 
 @media (max-width: 680px) {
   .site-header { gap: 8px; }
-  .brand-mark { font-size: 32px; }
+  .brand-mark { height: 34px; }
   .brand-name { font-size: 9px; letter-spacing: .12em; }
   .site-brand { gap: 8px; }
   .header-phone { display: none; }

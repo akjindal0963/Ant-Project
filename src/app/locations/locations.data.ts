@@ -1,3 +1,5 @@
+import { isHidden } from '../hidden-services';
+import { serviceCount } from '../page-content/service-categories';
 import { areaList } from './area-list';
 
 /** What a suburb is mostly made of. It decides the shared risks, first services and last question on its page. */
@@ -177,7 +179,7 @@ export const settings: Record<Setting, { risks: LocationCard[]; services: string
 };
 
 /** Every service with its description on the suburb pages. "local" titles name the suburb. */
-export const localServices: { slug: string; title: string; text: string; local?: boolean }[] = [
+const allLocalServices: { slug: string; title: string; text: string; local?: boolean }[] = [
   { slug: 'general-pest-control', title: 'General pest control', text: 'Discuss common pest activity and a treatment scope suited to your property.' },
   { slug: 'ant-control', title: 'Ant control', text: 'Targeted treatments for ants entering kitchens, bathrooms, gardens and outdoor entertaining areas.', local: true },
   { slug: 'bed-bug-control', title: 'Bed bug treatment', text: 'Assessment and targeted treatment for bed bug activity in bedrooms and affected furniture.', local: true },
@@ -219,6 +221,8 @@ export const localServices: { slug: string; title: string; text: string; local?:
   { slug: 'wasp-control', title: 'Wasp removal', text: 'Arrange an assessment of suspected wasp activity and discuss suitable removal options.', local: true }
 ];
 
+export const localServices = allLocalServices.filter(service => !isHidden(service.slug));
+
 const copy: Record<string, SuburbCopy> = {
   werribee: {
     setting: 'werribee',
@@ -227,13 +231,13 @@ const copy: Record<string, SuburbCopy> = {
       'We assess signs of pest activity, accessible entry points and conditions that may encourage pests. Whether you are seeing ants in the kitchen, hearing rodents in the roof or concerned about termite damage, contact us to discuss an appropriate treatment.'
     ],
     riskIntro: 'These are potential pest risks to look out for in local homes and businesses, rather than measured suburb infestation rates.',
-    serviceIntro: 'Start with these six priority treatment options for homes and businesses. All 19 services are available below.',
+    serviceIntro: `Start with these six priority treatment options for homes and businesses. All ${serviceCount} services are available below.`,
     nearbyIntro: 'We also provide pest control in these nearby Wyndham suburbs:',
     areasIntro: 'From Werribee to Melbourne\'s northern, eastern and south-eastern suburbs, explore our local pest control service areas.',
     faqs: [
       {
         question: 'What is included in the $180 starting price?',
-        answer: 'The starting price applies to selected standard general pest treatments. Tell us the pest and property details to confirm the applicable scope and price before booking. Specialist treatments are quoted separately.'
+        answer: 'Services start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
       },
       {
         question: 'Do you offer termite inspections in Werribee?',

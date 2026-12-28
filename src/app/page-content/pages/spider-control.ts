@@ -7,10 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Manage spiders and recurring webs around your property',
     text: 'Spiders around doors, garages, outdoor furniture or inside rooms can be unsettling. We identify likely species and focus treatment on areas where contact or recurring activity is a concern.',
-    price: {
-      label: 'Treatment pricing', value: 'Personalised quote',
-      note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
-    },
     points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
@@ -350,13 +346,12 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'faqs',
           items: [
             {
               question: 'How much does spider control cost in Melbourne?',
-              answer: ['Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the areas affected, likely species, property access and treatment scope. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the areas affected, likely species, property access and treatment scope. We confirm the scope and price before booking.']
             },
             {
               question: 'Do all spiders need treatment?',

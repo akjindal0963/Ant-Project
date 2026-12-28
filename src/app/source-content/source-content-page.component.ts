@@ -8,6 +8,8 @@ import { QuoteSectionComponent } from '../page-content/quote-section.component';
 import { RichTextComponent } from '../page-content/rich-text.component';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
 import { PageHeadService } from '../page-head.service';
+import { priceNote, startingPriceFor } from '../pricing';
+import { serviceList } from '../service-page/service-list';
 
 interface HeroPicture { src: string; srcset?: string; width: number; height: number; position?: string; model?: boolean; }
 
@@ -45,7 +47,10 @@ export class SourceContentPageComponent {
     route.data.subscribe(data => {
       const { slug, content } = data['page'] as ResolvedPage;
       this.slug = slug;
-      this.page = content;
+      const isService = slug.startsWith('commercial-') || serviceList.some(service => service.slug === slug);
+      this.page = content && isService
+        ? { ...content, hero: { ...content.hero, price: { label: 'Starting from', value: startingPriceFor(slug), note: priceNote } } }
+        : content;
       this.parent = content?.parent === undefined ? { label: 'Services', href: '/services' } : content.parent;
       this.picture = pictures[slug] === undefined ? technician : pictures[slug];
       if (content) head.describe(content.seoTitle, content.metaDescription);

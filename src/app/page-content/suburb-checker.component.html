@@ -45,7 +45,6 @@
       }
     </div>
 
-    <p class="suburb-source">Appointment times and specialist treatments are subject to confirmation. Locality reference: <a contentLink="https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-admin">Vicmap</a>.@if (map) { Each dot on the map is a suburb we service.}</p>
   </form>
   @if (map) {<app-coverage-map [found]="answer === 'yes' ? found : []" [choosable]="true" (choose)="choose($event)" />}
 </div>

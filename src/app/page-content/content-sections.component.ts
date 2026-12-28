@@ -1,5 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { priceNote, startingPrice } from '../pricing';
+import { serviceList } from '../service-page/service-list';
 import { CertificationsComponent } from '../certifications/certifications.component';
 import { ContentLinkDirective } from './content-link.directive';
 import { ContentLink, ContentPart, ContentSection, RichText } from './page-content.model';
@@ -22,6 +24,23 @@ export class ContentSectionsComponent {
   /** Slug of the open page, left out of its "Other pest control services" list. */
   @Input() slug = '';
   @Input() quoteLink = '#quote';
+
+  readonly startingPrice = startingPrice;
+  readonly priceNote = priceNote;
+
+  /** A page's pricing section is shown as the same short price band the suburb pages use. */
+  isPriceBand({ title, blocks }: ContentSection): boolean {
+    return /pricing/i.test(title ?? '') && blocks.some(block => block.type === 'panel');
+  }
+
+  /** Service pages show the suburb search full width with the map; other pages keep it in the column. */
+  get isService(): boolean {
+    return this.slug.startsWith('commercial-') || serviceList.some(service => service.slug === this.slug);
+  }
+
+  hasChecker({ blocks }: ContentSection): boolean {
+    return blocks.some(block => block.type === 'suburb-checker');
+  }
 
   get otherServices(): ServiceSummary[] {
     return serviceCategories.flatMap(category => category.services).filter(service => service.slug !== this.slug);

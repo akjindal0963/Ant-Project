@@ -47,7 +47,7 @@ export class InspectionComponent implements AfterViewInit, OnDestroy {
   private trigger?: HTMLButtonElement;
   private watchdog?: number;
 
-  playback: 'idle' | 'playing' | 'paused' = this.motion?.matches || this.limitData ? 'idle' : 'playing';
+  playback: 'idle' | 'playing' | 'paused' = 'idle';
   get touring(): boolean { return this.playback !== 'idle'; }
 
   hasPlayed = false;
@@ -71,6 +71,12 @@ export class InspectionComponent implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     if (!this.motion) return;
     this.motion.addEventListener('change', this.motionChanged);
+    // The house opens on the foundations view. Set here, not in the written-out HTML, so the
+    // cutaway's load event is not missed. The film plays when asked for, once this is closed.
+    void Promise.resolve().then(() => {
+      this.selected = this.spots[2];
+      this.changeDetector.markForCheck();
+    });
     // The picture starts loading before the app does, so it may already have failed.
     const { complete, naturalWidth } = this.house.nativeElement;
     if (complete && !naturalWidth) void Promise.resolve().then(() => this.showPhotoInstead());

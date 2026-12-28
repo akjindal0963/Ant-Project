@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { resolvePage } from './page-content/page-loaders';
+import { hiddenServices } from './hidden-services';
 import { SiteLayoutComponent } from './site-layout/site-layout.component';
 
 export const loadHome = () => import('./home/home.component').then(m => m.HomeComponent);
@@ -14,6 +15,9 @@ export const routes: Routes = [
   // Outside the site layout: the page behind the business card's QR code is just its four buttons.
   { path: 'connect', loadComponent: () => import('./connect/connect.component').then(m => m.ConnectComponent) },
   { path: '', component: SiteLayoutComponent, children: [
+    // Services not offered yet: every address they had opens the services page.
+    ...hiddenServices.flatMap(slug => ['services/', 'content/', ''].map(folder => (
+      { path: folder + slug, redirectTo: 'services', pathMatch: 'full' as const }))),
     { path: '', loadComponent: loadHome, title: 'Pest Control Melbourne | A1 Termite & Pest Control' },
     { path: 'ants.html', redirectTo: 'services/ant-control', pathMatch: 'full' },
     { path: 'index.html', redirectTo: '', pathMatch: 'full' },

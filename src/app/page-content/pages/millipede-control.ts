@@ -109,7 +109,6 @@ export const page: PageContent = {
     {
       title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'faqs',
           items: [
@@ -131,7 +130,7 @@ export const page: PageContent = {
             },
             {
               question: 'How much does millipede control cost?',
-              answer: ['We provide a quote based on affected areas, accessibility and the treatment required.']
+              answer: ['Prices start from $180. We provide a quote based on affected areas, accessibility and the treatment required.']
             },
             {
               question: 'Do you cover my suburb?',

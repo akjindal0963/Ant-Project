@@ -4,6 +4,7 @@ import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scrol
 import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
 import { abn, licenceNumber } from '../business-details';
 import { serviceGroups, serviceList } from '../service-page/service-list';
+import { serviceCount } from '../page-content/service-categories';
 import { areaList, serviceAreaGroups } from '../locations/area-list';
 import { loadSuburbs, matchingSuburbs, readSearch, simplify, Suburb } from '../page-content/suburb-search';
 import { filter, Subscription } from 'rxjs';
@@ -86,7 +87,7 @@ const footerGroups: { title: string; links: { label: string; path: string; fragm
     { label: 'Termite treatment', path: '/services/termite-treatment' },
     { label: 'Bed bug control', path: '/services/bed-bug-control' },
     { label: 'End-of-lease pest control', path: '/services/end-of-lease-pest-control' },
-    { label: 'View all 19 services', path: '/services' }
+    { label: `View all ${serviceCount} services`, path: '/services' }
   ] },
   { title: 'Commercial', links: [
     { label: 'Restaurants and cafes', path: '/services/commercial-restaurant-pest-control' },

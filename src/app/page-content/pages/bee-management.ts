@@ -7,7 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Found a bee swarm or established hive?',
     text: 'We can discuss what you are seeing and help establish the appropriate next step. Relocation or specialist work depends on identification, safe access and confirmed service availability.',
-    price: { label: 'Specialist service', value: 'Personalised quote', note: 'Pricing depends on the assessment, property and agreed treatment scope.' },
     points: ['Melbourne property enquiries', 'Clear personalised quotes'],
     note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.'
   },
@@ -153,7 +152,7 @@ export const page: PageContent = {
             '**What will the quote include?** We explain the proposed work, total amount payable, whether GST applies and any preparation requirements.',
             '**What about follow-up?** Any recommended follow-up and its cost will be explained in your proposed quote.',
             '**Specialist requirements** Specialist availability and any building work are confirmed separately before booking.',
-            '*A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking.'
+            '*Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
           ],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -310,14 +309,13 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         { type: 'text', text: 'Reference: [official or specialist guidance](https://www.beekeepers.org.au/swarms/).' },
         {
           type: 'faqs',
           items: [
             {
               question: 'How much does bee management cost in Melbourne?',
-              answer: ['A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking. Pricing depends on whether the bees are a temporary swarm or established hive, access and specialist availability. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Pricing depends on whether the bees are a temporary swarm or established hive, access and specialist availability. We confirm the scope and price before booking.']
             },
             {
               question: 'Will a bee swarm leave on its own?',

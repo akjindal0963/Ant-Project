@@ -9,7 +9,7 @@
           <a class="button" [routerLink]="[]" fragment="quote">Get a free quote</a>
           <a class="button outline" href="tel:+61406161308">Call 0406 161 308</a>
         </div>
-        <p class="hero-price">General pest control from <strong>$180</strong><small>For selected standard treatments. Specialist services quoted individually. Same-day and emergency appointments subject to availability.</small></p>
+        <p class="hero-price">Pest control starting from <strong>$180</strong><small>Note: Final prices will depend on the type of treatment, level of infestation, and size of the property. Same-day and emergency appointments subject to availability.</small></p>
       </div>
       <app-inspection />
     </section>
@@ -43,16 +43,7 @@
           </a>
         }
       </div>
-      <div class="more-services">
-        <div>
-          <h3>More pest control services</h3>
-          <p>Specialist treatment availability and applicable requirements are confirmed before booking.</p>
-          <a class="button" routerLink="/services">View all 19 services</a>
-        </div>
-        @for (group of moreServices; track group.title) {
-          <div><h4>{{ group.title }}</h4><ul>@for (service of group.services; track service.slug) {<li><a class="text-link" [routerLink]="['/services', service.slug]">{{ service.label }}</a></li>}</ul></div>
-        }
-      </div>
+      <a class="button all-services" routerLink="/services">View all {{ services.length }} services</a>
     </section>
 
     <app-suburb-checker id="suburb-checker" [map]="true" />
@@ -106,9 +97,9 @@
         <p>Know the scope and cost before work starts. We provide personalised quotes based on your pest problem, property size, access and treatment requirements.</p>
       </div>
       <ul class="prices">
-        <li><h3>General pest control</h3><p>For selected standard treatments. We’ll confirm the pests and areas included in your quote.</p><div><strong>From $180</strong><a class="text-link" routerLink="/services/general-pest-control">View general pest control</a></div></li>
-        <li><h3>Specialist pest treatments</h3><p>Termites, rodents, bed bugs and other specialist services are quoted individually to suit the work required.</p><div><strong>Personalised quote</strong><a class="text-link" routerLink="/pricing">View pricing &amp; quote details</a></div></li>
-        <li><h3>Ongoing pest protection</h3><p>Regular servicing and monitoring for homes or businesses that need ongoing protection. Ask about a plan for your property.</p><div><strong>Custom quote</strong><a class="text-link" routerLink="/content/pest-protection-plans">Explore protection plans</a></div></li>
+        <li><h3>General pest control</h3><p>We’ll confirm the pests and areas included in your quote.</p><div><strong>Starting from $180</strong><a class="text-link" routerLink="/services/general-pest-control">View general pest control</a></div></li>
+        <li><h3>Specialist pest treatments</h3><p>Termites, rodents, bed bugs and other specialist services.</p><div><div class="actions"><a class="button outline" href="tel:+61406161308">0406 161 308</a><a class="button" [routerLink]="[]" fragment="quote">Get a free quote</a></div><a class="text-link" routerLink="/pricing">View pricing &amp; quote details</a></div></li>
+        <li><h3>Ongoing pest protection</h3><p>Regular servicing and monitoring for homes or businesses that need ongoing protection. Ask about a plan for your property.</p><div><div class="actions"><a class="button outline" href="tel:+61406161308">0406 161 308</a><a class="button" [routerLink]="[]" fragment="quote">Get a free quote</a></div><a class="text-link" routerLink="/content/pest-protection-plans">Explore protection plans</a></div></li>
       </ul>
       <div class="actions"><a class="button" [routerLink]="[]" fragment="quote">Get a free personalised quote</a><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a></div>
     </section>
@@ -119,7 +110,7 @@
         <p>Don’t wait until a small problem becomes a recurring infestation. Here are some signs it’s time to get a professional assessment.</p>
         <h3>Not sure which pest you have?</h3>
         <p>Share what you’ve noticed and where it’s happening. We’ll discuss the problem and advise whether an inspection or treatment is the right next step.</p>
-        <p class="text-links"><a class="text-link" href="tel:+61406161308">Call 0406 161 308</a><a class="text-link" [routerLink]="[]" fragment="quote">Request a free quote</a></p>
+        <div class="actions"><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a><a class="button" [routerLink]="[]" fragment="quote">Request a free quote</a></div>
       </div>
       <ul class="rows">
         <li><h3>Droppings, gnaw marks or scratching sounds</h3><p>Especially in cupboards, garages or roof spaces.</p></li>
@@ -135,7 +126,7 @@
         <p>Helpful answers about pest control for Melbourne homes and businesses.</p>
         <h3>Have a question?</h3>
         <p>Speak with our team or request a personalised quote.</p>
-        <p class="text-links"><a class="text-link" href="tel:+61406161308">Call 0406 161 308</a><a class="text-link" [routerLink]="[]" fragment="quote">Get a free quote</a></p>
+        <div class="actions"><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a><a class="button" [routerLink]="[]" fragment="quote">Get a free quote</a></div>
       </div>
       <div class="faq">
         @for (faq of faqs; track faq[0]; let first = $first) {<details [open]="first"><summary>{{ faq[0] }}</summary><p>{{ faq[1] }}</p></details>}
@@ -150,14 +141,14 @@
         <ul><li>Free personalised quotes</li><li>Residential and commercial services</li><li>Same-day, emergency and weekend appointments subject to availability</li></ul>
         <h3>Speak directly with our team</h3>
         <p>Call to discuss your pest problem or send an enquiry if you prefer a callback.</p>
-        <a class="large-phone" href="tel:+61406161308">0406 161 308</a>
+        <a class="button outline large-phone" href="tel:+61406161308">0406 161 308</a>
         <small>Serving metropolitan Melbourne.</small>
       </div>
       <form class="quote-form" #quoteForm="ngForm" (ngSubmit)="submitQuote(quoteForm)">
         <h3>Request a free quote</h3>
         <p>Tell us what’s happening and we’ll discuss the best next step.</p>
         <div class="form-fields">
-          <label>Pest or service required <span>*</span><select name="pest" [(ngModel)]="form.pest" required><option value="" disabled>Select a service</option><option>General pest control</option><option>Ants</option><option>Cockroaches</option><option>Rodents</option><option>Spiders</option><option>Bed bugs</option><option>Fleas or ticks</option><option>Wasps or bees</option><option>Termite inspection</option><option>Suspected termites</option><option>Termite management system</option><option>Pre-purchase inspection</option><option>End-of-lease treatment</option><option>Other / Not sure</option></select></label>
+          <label>Pest or service required <span>*</span><select name="pest" [(ngModel)]="form.pest" required><option value="" disabled>Select a service</option><option>General pest control</option><option>Ants</option><option>Cockroaches</option><option>Rodents</option><option>Spiders</option><option>Bed bugs</option><option>Fleas or ticks</option><option>Wasps or bees</option><option>Termite inspection</option><option>Suspected termites</option><option>Termite management system</option>@if (offersPrePurchase) {<option>Pre-purchase inspection</option>}<option>End-of-lease treatment</option><option>Other / Not sure</option></select></label>
           <label>Address of site <span>*</span><input name="address" [(ngModel)]="form.address" autocomplete="street-address" placeholder="Street, suburb and postcode" required></label>
           <label>Full name <span>*</span><input name="name" [(ngModel)]="form.name" autocomplete="name" required></label>
           <label>Phone number <span>*</span><input name="phone" [(ngModel)]="form.phone" autocomplete="tel" type="tel" required></label>

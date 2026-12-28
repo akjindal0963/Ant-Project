@@ -59,10 +59,6 @@
 /content/pest-control-guides/  /content/pest-control-guides  301
 /content/pest-protection-plans  /content/pest-protection-plans/  200
 /content/pest-protection-plans/  /content/pest-protection-plans  301
-/services/possum-management  /services/possum-management/  200
-/services/possum-management/  /services/possum-management  301
-/services/pre-purchase-inspection  /services/pre-purchase-inspection/  200
-/services/pre-purchase-inspection/  /services/pre-purchase-inspection  301
 /content/prepare-for-pest-control  /content/prepare-for-pest-control/  200
 /content/prepare-for-pest-control/  /content/prepare-for-pest-control  301
 /pricing  /pricing/  200
@@ -253,12 +249,12 @@
 /pest-protection-plans  /content/pest-protection-plans  301
 /pest-protection-plans.html  /content/pest-protection-plans  301
 /services/pest-protection-plans  /content/pest-protection-plans  301
-/possum-management  /services/possum-management  301
-/possum-management.html  /services/possum-management  301
-/content/possum-management  /services/possum-management  301
-/pre-purchase-inspection  /services/pre-purchase-inspection  301
-/pre-purchase-inspection.html  /services/pre-purchase-inspection  301
-/content/pre-purchase-inspection  /services/pre-purchase-inspection  301
+/possum-management  /services  302
+/possum-management.html  /services  302
+/content/possum-management  /services  302
+/pre-purchase-inspection  /services  302
+/pre-purchase-inspection.html  /services  302
+/content/pre-purchase-inspection  /services  302
 /prepare-for-pest-control  /content/prepare-for-pest-control  301
 /prepare-for-pest-control.html  /content/prepare-for-pest-control  301
 /services/prepare-for-pest-control  /content/prepare-for-pest-control  301
@@ -322,10 +318,10 @@
 /locations.html  /content/service-areas  301
 /pest-control-pricing  /pricing  301
 /pest-control-pricing.html  /pricing  301
-/possum-removal  /services/possum-management  301
-/possum-removal.html  /services/possum-management  301
-/pre-purchase-timber-pest-inspection  /services/pre-purchase-inspection  301
-/pre-purchase-timber-pest-inspection.html  /services/pre-purchase-inspection  301
+/possum-removal  /services  302
+/possum-removal.html  /services  302
+/pre-purchase-timber-pest-inspection  /services  302
+/pre-purchase-timber-pest-inspection.html  /services  302
 /termite-inspection  /services/termite-inspections  301
 /termite-inspection.html  /services/termite-inspections  301
 /wasp-removal  /services/wasp-control  301
@@ -396,6 +392,10 @@
 /pest-control-port-melbourne.html  /service-areas/port-melbourne  301
 /pest-control-caroline-springs  /service-areas/caroline-springs  301
 /pest-control-caroline-springs.html  /service-areas/caroline-springs  301
+/services/pre-purchase-inspection  /services  302
+/services/pre-purchase-inspection/  /services  302
+/services/possum-management  /services  302
+/services/possum-management/  /services  302
 
 # Anything else in these folders opens the "page not found" page.
 /services/*  /404/  200

@@ -7,10 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Stop recurring rats and mice around your property',
     text: 'Droppings in the pantry, gnaw marks or scratching in the roof? We investigate movement routes, nesting areas and entry points, then recommend targeted control and practical prevention.',
-    price: {
-      label: 'Treatment pricing', value: 'Personalised quote',
-      note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
-    },
     points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
@@ -352,13 +348,12 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'faqs',
           items: [
             {
               question: 'How much does rat and mouse control cost in Melbourne?',
-              answer: ['Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the extent of activity, affected areas, access points and monitoring requirements. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the extent of activity, affected areas, access points and monitoring requirements. We confirm the scope and price before booking.']
             },
             {
               question: 'How do you tell whether it is a rat or a possum?',

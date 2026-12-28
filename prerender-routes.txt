@@ -28,8 +28,6 @@
 /content/pest-control-cost-guide
 /content/pest-control-guides
 /content/pest-protection-plans
-/services/possum-management
-/services/pre-purchase-inspection
 /content/prepare-for-pest-control
 /pricing
 /privacy-policy

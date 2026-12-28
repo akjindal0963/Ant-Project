@@ -11,7 +11,6 @@
 .entries { row-gap: clamp(40px, 4.4vw, 62px); }
 .service h3 { font-size: clamp(23px, 2vw, 28px); }
 
-.coverage { padding: 0 var(--site-inset) var(--section); }
 
 @media (max-width: 620px) { .entries { row-gap: 32px; } }
 @media (max-width: 960px) {

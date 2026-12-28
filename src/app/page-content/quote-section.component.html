@@ -2,7 +2,7 @@
   <div class="quote-intro">
     <h2>{{ quote.title }}</h2>
     @for (text of quote.text; track $index) {<p><app-rich-text [text]="text" /></p>}
-    <a class="quote-phone" href="tel:+61406161308">0406 161 308</a>
+    <a class="button outline quote-phone" href="tel:+61406161308">0406 161 308</a>
     @for (line of quote.small; track $index) {<small>{{ line }}</small>}
     @if (quote.asideTitle) {
       <div class="quote-aside">

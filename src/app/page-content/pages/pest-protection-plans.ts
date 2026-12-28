@@ -21,7 +21,7 @@ export const page: PageContent = {
               title: 'One-off pest control',
               body: [
                 'For an isolated pest problem. An inspection and targeted general treatment of agreed pests and accessible areas, with practical prevention advice.',
-                '**Selected services from $180**'
+                '**From $180**'
               ],
               links: [{ label: 'Explore general pest control', href: '/services/general-pest-control' }]
             },
@@ -29,21 +29,21 @@ export const page: PageContent = {
               title: 'Annual home protection',
               body: [
                 'A scheduled annual general pest service, a reminder for your next review and guidance on keeping common pests under control.',
-                '**Personalised quote**'
+                '**From $180**'
               ]
             },
             {
               title: 'Regular preventative protection',
               body: [
                 'For recurring activity or properties with elevated pest pressure. Scheduled inspections, targeted treatments when appropriate, and a review of property conditions.',
-                '**Personalised quote**'
+                '**From $180**'
               ]
             },
             {
               title: 'Commercial pest protection',
               body: [
                 'Site-specific planned monitoring, agreed treatment, service records and prevention recommendations around your trading hours.',
-                '**Personalised quote**'
+                '**From $180**'
               ],
               links: [{ label: 'Explore commercial pest management', href: '/services/commercial-pest-control' }]
             }

@@ -4,9 +4,9 @@ export const page: PageContent = {
   label: 'Pest control cost guide', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
   title: 'How much does pest control cost in Melbourne?',
   seoTitle: 'How Much Does Pest Control Cost in Melbourne? | A1 Termite & Pest Control',
-  metaDescription: 'Understand Melbourne pest control costs, selected general pest treatments from $180, specialist quotations, follow-ups and factors affecting your final price.',
+  metaDescription: 'Understand Melbourne pest control costs, services from $180, follow-ups and factors affecting your final price.',
   hero: {
-    lead: 'Selected general pest treatments start from $180. Understand what affects pricing and why specialist pest problems require a personalised quote.',
+    lead: 'Services start from $180. Understand what affects the final price.',
     text: 'Compare the scope, covered pests and visits before accepting a quote.',
     action: { label: 'Get a personalised quote', href: '#quote' }
   },
@@ -16,43 +16,43 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'The advertised starting price applies only to selected general pest treatments. All other services are quoted individually, and the price is confirmed before booking.'
+          text: 'Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
         },
         {
           type: 'table', columns: ['Service', 'Price or quotation'],
           rows: [
             {
               label: '[General pest control](/services/general-pest-control)',
-              note: 'Selected standard treatments; property size, areas and covered pests are confirmed in your quote.',
+              note: 'Property size, areas and covered pests are confirmed in your quote.',
               value: 'From $180'
             },
             {
               label: '[Specialist German cockroach control](/services/cockroach-control)',
-              note: 'Pricing depends on infestation, property and required visits.', value: 'Personalised quote'
+              note: 'Pricing depends on infestation, property and required visits.', value: 'From $180'
             },
             {
               label: '[Rodent control](/services/rodent-control)',
-              note: 'Assessment and agreed controls; monitoring visits may be separate.', value: 'Personalised quote'
+              note: 'Assessment and agreed controls; monitoring visits may be separate.', value: 'From $180'
             },
             {
               label: '[Bed bug treatment](/services/bed-bug-control)',
-              note: 'Room scope and repeat-visit programme assessed separately.', value: 'Personalised quote'
+              note: 'Room scope and repeat-visit programme assessed separately.', value: 'From $180'
             },
             {
               label: '[Flea and tick control](/services/flea-control)', note: 'Indoor/outdoor scope and preparation affect the quote.',
-              value: 'Personalised quote'
+              value: 'From $180'
             },
             {
               label: '[Termite inspection](/services/termite-inspections)',
-              note: 'Building accessibility and inspection scope affect pricing.', value: 'Personalised quote'
+              note: 'Building accessibility and inspection scope affect pricing.', value: 'From $180'
             },
             {
               label: '[Termite treatment and prevention](/services/termite-treatment)',
-              note: 'Site-specific inspection and management proposal required.', value: 'Personalised quote after assessment'
+              note: 'Site-specific inspection and management proposal required.', value: 'From $180'
             },
             {
               label: '[Commercial pest management](/services/commercial-pest-control)',
-              note: 'Site size, reporting, access and service frequency.', value: 'Personalised quote'
+              note: 'Site size, reporting, access and service frequency.', value: 'From $180'
             }
           ]
         }
@@ -121,8 +121,8 @@ export const page: PageContent = {
           type: 'faqs',
           items: [
             {
-              question: 'Does the $180 starting price cover every pest?',
-              answer: ['No. It applies to selected general treatments only. Specialist pests, severe infestations, additional areas or recurring programmes may be quoted separately.']
+              question: 'Is every service $180 to start?',
+              answer: ['Every service starts from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Is one visit enough?',

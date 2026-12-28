@@ -11,6 +11,7 @@ const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL('src/app/' + path, root), 'utf8');
 const names = (path, pattern) => [...read(path).matchAll(pattern)].map(match => match[1]);
 
+const hidden = [...read('hidden-services.ts').match(/hiddenServices[^=]*=\s*\[([^\]]*)\]/)[1].matchAll(/'([a-z0-9-]+)'/g)].map(match => match[1]);
 const pages = names('page-content/page-loaders.ts', /'([a-z0-9-]+)': \(\) => import/g);
 const services = names('service-page/service-list.ts', /slug: '([a-z0-9-]+)'/g);
 const suburbs = names('locations/area-list.ts', /slug: '([a-z0-9-]+)'/g);
@@ -21,7 +22,7 @@ const addressOf = slug => {
   if (slug === 'pricing' || slug === 'privacy-policy') return '/' + slug;
   return (services.includes(slug) || slug.startsWith('commercial-') ? '/services/' : '/content/') + slug;
 };
-const addresses = ['/', '/services', ...pages.map(addressOf), ...suburbs.map(slug => '/service-areas/' + slug), '/image-credits', '/connect'];
+const addresses = ['/', '/services', ...pages.filter(slug => !hidden.includes(slug)).map(addressOf), ...suburbs.map(slug => '/service-areas/' + slug), '/image-credits', '/connect'];
 
 /** Names used by the earlier website or in short links, and the page each one means today. */
 const otherNames = {
@@ -42,6 +43,14 @@ for (const slug of pages) {
 for (const [name, slug] of Object.entries(otherNames)) alsoAt(name, addressOf(slug));
 for (const slug of suburbs) alsoAt('pest-control-' + slug, '/service-areas/' + slug);
 
+// A service not offered yet has no page for now. 302: the move is temporary.
+const temporary = new Set();
+for (const slug of hidden) {
+  const address = addressOf(slug);
+  for (const [old, target] of moved) if (target === address) { moved.set(old, '/services'); temporary.add(old); }
+  for (const old of [address, address + '/']) { moved.set(old, '/services'); temporary.add(old); }
+}
+
 const missing = '/404';
 const rules = [
   '# Written by tools/page-list.mjs. Change that file, not this one.',
@@ -50,7 +59,7 @@ const rules = [
   ...addresses.filter(address => address !== '/').flatMap(address => [`${address}  ${address}/  200`, `${address}/  ${address}  301`]),
   '',
   '# Earlier and shorter addresses.',
-  ...[...moved].map(([old, address]) => `${old}  ${address}  301`),
+  ...[...moved].map(([old, address]) => `${old}  ${address}  ${temporary.has(old) ? 302 : 301}`),
   '',
   '# Anything else in these folders opens the "page not found" page.',
   ...['/services/*', '/content/*', '/service-areas/*'].map(folder => `${folder}  ${missing}/  200`)

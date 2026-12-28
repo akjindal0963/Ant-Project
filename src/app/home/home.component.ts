@@ -7,9 +7,11 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
 import { PageHeadService } from '../page-head.service';
+import { isHidden, offersPrePurchase } from '../hidden-services';
 
 @Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CertificationsComponent, RouterLink, FormsModule, SuburbCheckerComponent], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
 export class HomeComponent {
+  readonly offersPrePurchase = offersPrePurchase;
   readonly services = [
     { slug: 'general-pest-control', title: 'General pest control', text: 'Treat common household pests with a service matched to your property and pest activity.' },
     { slug: 'ant-control', title: 'Ant control', text: 'Target persistent ant trails, nesting areas and entry points rather than just the ants you see.' },
@@ -18,20 +20,19 @@ export class HomeComponent {
     { slug: 'termite-inspections', title: 'Termite inspections', text: 'Investigate termite activity and identify conditions that could put your property at risk.' },
     { slug: 'spider-control', title: 'Spider control', text: 'Manage unwanted spiders and recurring webs around your home or business.' },
     { slug: 'bed-bug-control', title: 'Bed bug control', text: 'Assess likely harbourage areas and develop a targeted treatment plan.' },
-    { slug: 'end-of-lease-pest-control', title: 'End-of-lease pest control', text: 'Arrange the agreed pest treatment before handing back your rental property.' }
-  ];
-  readonly moreServices = [
-    { title: 'Termite & timber pest services', services: [
-      { slug: 'termite-treatment', label: 'Termite treatment' }, { slug: 'termite-prevention', label: 'Termite prevention' },
-      { slug: 'pre-purchase-inspection', label: 'Pre-purchase timber pest inspection' }] },
-    { title: 'Specialist indoor treatments', services: [
-      { slug: 'carpet-beetle-control', label: 'Carpet beetle control' }, { slug: 'flea-control', label: 'Flea & tick control' },
-      { slug: 'silverfish-control', label: 'Silverfish control' }] },
-    { title: 'Outdoor & specialist enquiries', services: [
-      { slug: 'bee-management', label: 'Bee management' }, { slug: 'mealybug-control', label: 'Mealybug management' },
-      { slug: 'millipede-control', label: 'Millipede control' }, { slug: 'possum-management', label: 'Possum management' },
-      { slug: 'wasp-control', label: 'Wasp management' }] }
-  ];
+    { slug: 'end-of-lease-pest-control', title: 'End-of-lease pest control', text: 'Arrange the agreed pest treatment before handing back your rental property.' },
+    { slug: 'termite-treatment', title: 'Termite treatment', text: 'Assessment and treatment planning for suspected or confirmed active termites.' },
+    { slug: 'termite-prevention', title: 'Termite prevention', text: 'Explore property-specific termite management systems, maintenance and risk reduction.' },
+    { slug: 'pre-purchase-inspection', title: 'Pre-purchase timber pest inspection', text: 'Discuss inspection scope, access, reporting and limitations before buying a property.' },
+    { slug: 'carpet-beetle-control', title: 'Carpet beetle control', text: 'Identify larvae and sources affecting carpets, wool, stored clothing and furnishings.' },
+    { slug: 'flea-control', title: 'Flea & tick control', text: 'Environmental flea treatment enquiries and suitable assessment of tick activity.' },
+    { slug: 'silverfish-control', title: 'Silverfish control', text: 'Targeted management of silverfish affecting stored paper, clothing and sheltered areas.' },
+    { slug: 'bee-management', title: 'Bee management', text: 'Discuss bee identification, swarm or hive activity and suitable specialist options.' },
+    { slug: 'mealybug-control', title: 'Mealybug management', text: 'Assessment of affected plants and appropriate horticultural guidance or specialist referral.' },
+    { slug: 'millipede-control', title: 'Millipede control', text: 'Identify moisture, shelter and building entry conditions contributing to recurring millipedes.' },
+    { slug: 'possum-management', title: 'Possum management', text: 'Discuss roof activity and lawful, humane specialist management options.' },
+    { slug: 'wasp-control', title: 'Wasp management', text: 'Assessment of suspected wasp nests, safe access and suitable treatment options.' }
+  ].filter(service => !isHidden(service.slug));
   readonly benefits = [
     ['Licensed local technicians', 'Work with a Melbourne pest control business that understands local properties and common pest problems.'],
     ['Fast response when you need it', 'Ask about the earliest available appointment, including same-day, emergency and weekend services.'],
@@ -53,7 +54,7 @@ export class HomeComponent {
     { title: 'Need pest control for another type of business?', path: '/services/commercial-pest-control', text: 'Tell us about your premises and requirements. We’ll discuss a suitable service plan, whether you need a one-off visit or regular pest management.' }
   ];
   readonly faqs = [
-    ['How much will pest control cost?', 'Selected general pest treatments start from $180. Your quote depends on the pest, property size, extent of activity and treatment required. Specialist treatments are individually quoted.'],
+    ['How much will pest control cost?', 'All services start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'],
     ['Can I book a same-day appointment?', 'Call us to check our earliest availability. Same-day, after-hours and weekend appointments depend on the service and schedule.'],
     ['Do I need more than one visit?', 'Some pest problems need monitoring or a series of visits. We explain the expected approach and whether follow-up visits are included or quoted separately.'],
     ['What about children and pets?', 'Tell us about children, pets and aquariums before your visit. Precautions depend on the treatment and product used. We explain preparation, access restrictions and when treated areas can be used again.'],

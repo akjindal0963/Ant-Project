@@ -1,4 +1,5 @@
 import { PageContent } from '../page-content.model';
+import { offersPrePurchase } from '../../hidden-services';
 
 export const page: PageContent = {
   label: 'Termite inspections', title: 'Termite inspections in Melbourne',
@@ -7,7 +8,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Find signs of termite activity before damage goes unnoticed',
     text: 'A professional timber pest inspection can help identify evidence of termites, conditions that increase risk and areas that need further investigation. We agree the inspection and report scope before booking.',
-    price: { label: 'Specialist service', value: 'Personalised quote', note: 'Pricing depends on the assessment, property and agreed treatment scope.' },
     points: ['Melbourne property enquiries', 'Clear personalised quotes'],
     note: 'Specialist timber-pest work and reporting depend on the technician’s relevant Victorian authorisations and the agreed service scope.'
   },
@@ -97,10 +97,10 @@ export const page: PageContent = {
               title: 'Inspection aids and reporting',
               body: ['Any tools used must suit the scope; the report records observations, inaccessible areas and recommended further action.']
             },
-            {
+            ...(offersPrePurchase ? [{
               title: 'Pre-purchase enquiries',
               body: ['Confirm whether a separate pre-purchase timber pest report is needed and its applicable scope before booking.']
-            }
+            }] : [])
           ]
         }
       ]
@@ -114,7 +114,7 @@ export const page: PageContent = {
           cards: [
             {
               title: 'Confirm the purpose of the inspection',
-              body: ['Establish whether it is for routine maintenance, suspicious activity or pre-purchase due diligence.'],
+              body: [offersPrePurchase ? 'Establish whether it is for routine maintenance, suspicious activity or pre-purchase due diligence.' : 'Establish whether it is for routine maintenance or suspicious activity.'],
               more: {
                 label: 'What this involves',
                 text: ['Agree on the report type, building areas and appropriately qualified inspector before booking.']
@@ -146,13 +146,13 @@ export const page: PageContent = {
         {
           type: 'panel', title: 'Personalised service quote',
           body: [
-            'Tell us whether you need a routine inspection, a pre-purchase report or an assessment of suspected activity. We will confirm the inspection scope and price.',
+            offersPrePurchase ? 'Tell us whether you need a routine inspection, a pre-purchase report or an assessment of suspected activity. We will confirm the inspection scope and price.' : 'Tell us whether you need a routine inspection or an assessment of suspected activity. We will confirm the inspection scope and price.',
             ['Purpose and report type', 'Property size and construction', 'Subfloor, roof and perimeter access', 'Any further investigation required'],
             'Pricing depends on the inspection purpose, property size, construction, access and report scope.',
             '**What will the quote include?** We explain the proposed work, total amount payable, whether GST applies and any preparation requirements.',
             '**What about follow-up?** Any recommended follow-up and its cost will be explained in your proposed quote.',
             '**Specialist requirements** Any specialist report requirements, further investigation and inspector availability will be confirmed before booking.',
-            '*A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking.'
+            '*Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
           ],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -342,13 +342,12 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'faqs',
           items: [
             {
               question: 'How much does a termite inspection cost in Melbourne?',
-              answer: ['A personalised quote is provided before booking. Specialist availability, authorisation where required, and final pricing are confirmed before booking. Pricing depends on the inspection purpose, property size, construction, access and report scope. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Pricing depends on the inspection purpose, property size, construction, access and report scope. We confirm the scope and price before booking.']
             },
             { question: 'Does a termite inspection guarantee no termites?', answer: ['No. Termites may remain concealed within inaccessible areas.'] },
             {
@@ -360,10 +359,10 @@ export const page: PageContent = {
               question: 'Do you use thermal imaging?',
               answer: ['No tool should be assumed to be included. Ask for the actual inspection scope and methods.']
             },
-            {
+            ...(offersPrePurchase ? [{
               question: 'Can you provide pre-purchase reports?',
               answer: ['The exact report scope, inspector qualifications and availability must be confirmed before booking.']
-            },
+            }] : []),
             {
               question: 'How often do homes need termite inspections?',
               answer: ['Frequency varies by risk, existing systems and the inspecting professional’s advice.']

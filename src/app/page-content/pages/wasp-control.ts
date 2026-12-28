@@ -7,10 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Wasp nest near your home or business?',
     text: 'Wasps can become defensive around an active nest. Keep people and pets clear while we assess the likely species, location and safe treatment options.',
-    price: {
-      label: 'Treatment pricing', value: 'Personalised quote',
-      note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
-    },
     points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
@@ -301,7 +297,6 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'text',
           text: 'Reference: [official or specialist guidance](https://www.health.vic.gov.au/environmental-health/european-wasps-pest-control).'
@@ -311,7 +306,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does wasp control cost in Melbourne?',
-              answer: ['Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the species, nest location, safe access and treatment requirements. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the species, nest location, safe access and treatment requirements. We confirm the scope and price before booking.']
             },
             {
               question: 'Can European wasps sting more than once?',

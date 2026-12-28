@@ -7,10 +7,6 @@ export const page: PageContent = {
   hero: {
     lead: 'Address fleas in your home and assess tick concerns',
     text: 'Recurring fleas around pet bedding, carpets or furniture can be difficult to manage without addressing the environment. We identify the pest and discuss the right property treatment alongside veterinary care where needed.',
-    price: {
-      label: 'Treatment pricing', value: 'Personalised quote',
-      note: 'Your quote depends on the pest, property, infestation and agreed treatment scope.'
-    },
     points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
@@ -316,14 +312,13 @@ export const page: PageContent = {
     {
       id: 'faqs', title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         { type: 'text', text: 'Reference: [official or specialist guidance](https://www.health.vic.gov.au/environmental-health/fleas-pest-control).' },
         {
           type: 'faqs',
           items: [
             {
               question: 'How much does flea and tick control cost in Melbourne?',
-              answer: ['Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the pest identified, affected indoor or outdoor areas and recommended follow-up. We confirm the scope and price before booking.']
+              answer: ['Prices start from $180. Your price depends on the property, infestation and treatment required and is confirmed before booking. Pricing depends on the pest identified, affected indoor or outdoor areas and recommended follow-up. We confirm the scope and price before booking.']
             },
             {
               question: 'Why are fleas still jumping after treatment?',

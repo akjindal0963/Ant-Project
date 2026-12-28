@@ -3,9 +3,9 @@ import { PageContent } from '../page-content.model';
 export const page: PageContent = {
   label: 'General pest control', title: 'General pest control Melbourne',
   seoTitle: 'General Pest Control Melbourne | A1 Termite & Pest Control',
-  metaDescription: 'Targeted general pest control for Melbourne homes and businesses, with selected treatments from $180.',
+  metaDescription: 'Targeted general pest control for Melbourne homes and businesses.',
   hero: {
-    lead: 'Targeted general pest control for Melbourne homes and businesses, with selected treatments from $180.',
+    lead: 'Targeted general pest control for Melbourne homes and businesses.',
     text: 'Get a personalised quote and clear treatment advice before booking.'
   },
   sections: [
@@ -216,9 +216,9 @@ export const page: PageContent = {
     {
       title: 'General pest control pricing Melbourne',
       blocks: [
-        { type: 'text', text: 'Transparent starting price for selected standard general pest treatments.' },
+        { type: 'text', text: 'A clear starting price for general pest treatments.' },
         {
-          type: 'panel', title: 'Selected general pest treatments', price: 'From $180',
+          type: 'panel', title: 'General pest treatments', price: 'From $180',
           body: [
             'The quote confirms the covered pests, property size, agreed areas and proposed treatment before work begins.',
             '**What affects your quote?**',
@@ -228,7 +228,7 @@ export const page: PageContent = {
               'Specialist treatment or follow-up needs',
               'Commercial access and monitoring requirements'
             ],
-            'Specialist pest treatments and commercial services are individually quoted.'
+            'Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
           ],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -237,7 +237,6 @@ export const page: PageContent = {
     {
       title: 'Frequently asked questions',
       blocks: [
-        { type: 'text', text: 'Useful information before arranging a service.' },
         {
           type: 'faqs',
           items: [
@@ -247,7 +246,7 @@ export const page: PageContent = {
             },
             {
               question: 'How much does general pest control cost?',
-              answer: ['Selected general pest treatments start from $180. The final quote depends on the property, pests and service scope.']
+              answer: ['General pest treatments start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Do I need to leave my home?',
@@ -259,7 +258,7 @@ export const page: PageContent = {
             },
             {
               question: 'Do you treat businesses?',
-              answer: ['Yes. Commercial pest management is individually quoted, taking account of operating hours, monitoring and reporting needs.']
+              answer: ['Yes. Commercial pest management starts from $180. The final price takes account of operating hours, monitoring and reporting needs.']
             },
             {
               question: 'Do you cover my suburb?',
@@ -270,7 +269,7 @@ export const page: PageContent = {
             },
             {
               question: 'Are all pests included in the $180 starting price?',
-              answer: ['No. It applies to selected general pest treatments. Specialist pests and additional work are quoted separately.']
+              answer: ['Services start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Can pest control be arranged around children and pets?',

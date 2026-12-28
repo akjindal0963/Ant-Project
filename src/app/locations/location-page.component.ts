@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CoverageMapComponent } from '../page-content/coverage-map.component';
 import { QuoteContent } from '../page-content/page-content.model';
 import { QuoteSectionComponent } from '../page-content/quote-section.component';
+import { serviceCount } from '../page-content/service-categories';
 import { RichTextComponent } from '../page-content/rich-text.component';
 import { ServiceAreaLinksComponent } from '../page-content/service-area-links.component';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
@@ -19,6 +20,7 @@ type LocalService = { slug: string; title: string; text: string; path: string };
   styleUrl: './location-page.component.scss'
 })
 export class LocationPageComponent {
+  readonly serviceCount = serviceCount;
   area?: ServiceArea;
   intro: string[] = [];
   risks: LocationCard[] = [];
@@ -61,7 +63,7 @@ export class LocationPageComponent {
       if (this.area) {
         this.describe(this.area);
         head.describe(`Pest Control ${this.area.name} from $180 | A1 Pest Control`,
-          `Need pest control in ${this.area.name}? A1 provides targeted residential and commercial pest treatments. Selected general pest treatments from $180. Request a free quote.`);
+          `Need pest control in ${this.area.name}? A1 provides targeted residential and commercial pest treatments. Services from $180. Request a free quote.`);
       } else {
         head.describeMissing('Service area | A1 Termite & Pest Control', 'Contact A1 Termite & Pest Control to check service availability across Melbourne.');
       }
@@ -93,7 +95,7 @@ export class LocationPageComponent {
       { question: 'Do you provide ongoing commercial pest control?', answer: 'Yes. Treatment schedules can be arranged according to your business requirements.' },
       { question: 'How long does a residential pest control treatment take?', answer: 'A standard residential general pest treatment typically takes approximately 45 minutes to one hour. The exact duration depends on the property size, pest activity, accessibility and treatment requirements. Specialist treatments may take longer.' },
       ...area.faqs ?? [
-        { question: 'What is included in the $180 starting price?', answer: 'The starting price applies to selected standard general pest treatments. Contact us to confirm scope and price before booking. Specialist treatments are quoted separately.' },
+        { question: 'What is included in the $180 starting price?', answer: 'Services start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.' },
         { question: `What if I suspect termite activity in ${name}?`, answer: 'Avoid disturbing suspected activity and arrange an appropriate inspection. See our [termite inspection service](/services/termite-inspections).' },
         { question: 'What if I have children or pets at the property?', answer: 'Tell us about children, pets, aquariums and other concerns before booking. Follow the treatment-specific precautions and re-entry instructions provided.' },
         { question: 'How often should pest control be arranged?', answer: 'The appropriate frequency depends on building conditions, pest activity, previous treatment and site use. Discuss a suitable schedule with us.' }

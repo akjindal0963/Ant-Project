@@ -51,10 +51,9 @@ input::placeholder { color: #6c7784; opacity: 1; }
   form > p { margin-top: 8px; color: var(--slate); font-size: 17px; }
   label { grid-area: 1 / 2; align-self: end; margin: 0; }
   .search-row { grid-area: 2 / 2; align-self: start; margin-top: 8px; }
-  .suburb-result, .suburb-source { grid-column: 1 / -1; }
+  .suburb-result { grid-column: 1 / -1; }
   .suburb-result:has(*) { margin-top: 26px; padding-top: 24px; border-top: 1px solid #d3dbe6; }
   .suburb-result p { max-width: 44em; color: var(--slate); font-size: 17px; }
-  form > .suburb-source { margin-top: 20px; font-size: 15px; }
   :is(a, li button) { color: var(--link); font-weight: 500; }
   // In a narrow column the field moves below the text. Phones do the same without container support.
   @container (max-width: 860px) { @include stacked; }
@@ -84,8 +83,6 @@ input::placeholder { color: #6c7784; opacity: 1; }
   .suburb-result .suburb-next { color: #fff; font-size: 18px; }
   .suburb-next a, li :is(a, button) { border-bottom: 1px solid rgba(255, 255, 255, .55); }
   :is(.suburb-next a, li a, li button):hover { border-color: #fff; }
-  .suburb-source { margin-top: 26px; color: #e6eeff; font-size: 15px; }
-  .suburb-source a { font-weight: 500; }
   @media (max-width: 960px) {
     grid-template-columns: minmax(0, 1fr);
     app-coverage-map { width: min(100%, 560px); }

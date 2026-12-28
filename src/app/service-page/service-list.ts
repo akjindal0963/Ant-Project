@@ -1,3 +1,5 @@
+import { isHidden } from '../hidden-services';
+
 // Only summaries are needed by the navigation and the services grid.
 export const serviceList = [
   { slug: 'general-pest-control', title: 'General Pest Control in Melbourne', group: 'Pest control', summary: 'A practical starting point for common insect activity around your home or workplace.' },
@@ -25,8 +27,10 @@ export const serviceList = [
   { slug: 'end-of-lease-pest-control', title: 'End-of-Lease Pest and Flea Treatments', group: 'Property services', summary: 'Arrange an agreed pest service around cleaning, vacating and key return.' },
 ] as const;
 
+const offered = serviceList.filter(service => !isHidden(service.slug));
+
 export const serviceGroups = [
-  { title: 'Pest control', description: 'Treatment and advice for common household and workplace pests.', services: serviceList.filter(service => service.group === 'Pest control') },
-  { title: 'Termite services', description: 'Inspections, active treatments and planning for termite risk.', services: serviceList.filter(service => service.group === 'Termite services') },
-  { title: 'Property services', description: 'Pest services shaped around residential, commercial and rental properties.', services: serviceList.filter(service => service.group === 'Property services') }
+  { title: 'Pest control', description: 'Treatment and advice for common household and workplace pests.', services: offered.filter(service => service.group === 'Pest control') },
+  { title: 'Termite services', description: 'Inspections, active treatments and planning for termite risk.', services: offered.filter(service => service.group === 'Termite services') },
+  { title: 'Property services', description: 'Pest services shaped around residential, commercial and rental properties.', services: offered.filter(service => service.group === 'Property services') }
 ];

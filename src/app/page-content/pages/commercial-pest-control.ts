@@ -362,7 +362,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does commercial pest control cost?',
-              answer: ['Commercial pricing is quotation-based and depends on the premises, pest risks, treatment scope, monitoring and service frequency. We explain the proposed inclusions and price before you book.']
+              answer: ['Commercial services start from $180. Your quote depends on the premises, pest risks, treatment scope, monitoring and service frequency. We explain the proposed inclusions and price before you book.']
             },
             {
               question: 'Do you offer regular pest management contracts?',

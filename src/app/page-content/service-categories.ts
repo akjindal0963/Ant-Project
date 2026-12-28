@@ -1,7 +1,9 @@
+import { isHidden } from '../hidden-services';
+
 export interface ServiceSummary { slug: string; title: string; text: string; }
 
 /** The services page, group by group. Other pages list the same cards under "Other pest control services". */
-export const serviceCategories: { id: string; title: string; text: string; services: ServiceSummary[] }[] = [
+const categories: { id: string; title: string; text: string; services: ServiceSummary[] }[] = [
   {
     id: 'all-services', title: 'General pest control',
     text: 'Find the right treatment for common household and commercial pests.',
@@ -36,7 +38,7 @@ export const serviceCategories: { id: string; title: string; text: string; servi
   },
   {
     id: 'specialist-enquiries', title: 'Outdoor and specialist enquiries',
-    text: 'Bee, possum and mealybug enquiries may require specialist qualifications or referral. Direct availability and appropriate authorisations are confirmed before booking.',
+    text: 'Bee and mealybug enquiries may require specialist qualifications or referral. Direct availability and appropriate authorisations are confirmed before booking.',
     services: [
       { slug: 'bee-management', title: 'Bee management', text: 'Discuss bee identification, swarm or hive activity and suitable specialist options.' },
       { slug: 'mealybug-control', title: 'Mealybug management', text: 'Assessment of affected plants and appropriate horticultural guidance or specialist referral.' },
@@ -46,3 +48,10 @@ export const serviceCategories: { id: string; title: string; text: string; servi
     ]
   }
 ];
+
+export const serviceCategories = categories.map(category => ({
+  ...category, services: category.services.filter(service => !isHidden(service.slug))
+}));
+
+/** How many services are offered, for "View all … services". */
+export const serviceCount = serviceCategories.reduce((total, category) => total + category.services.length, 0);

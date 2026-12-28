@@ -3,9 +3,9 @@ import { PageContent } from '../page-content.model';
 export const page: PageContent = {
   label: 'Pricing & quotes', parent: null, title: 'Pest control prices Melbourne',
   seoTitle: 'Pest Control Prices Melbourne | A1 Termite & Pest Control',
-  metaDescription: 'Understand A1 pest control starting prices, specialist quotations and factors that affect the cost of treatment.',
+  metaDescription: 'A1 pest control services start from $180. See what affects the final price.',
   hero: {
-    lead: 'Understand A1 pest control starting prices, specialist quotations and factors that affect the cost of treatment.',
+    lead: 'A1 pest control services start from $180. See what affects the final price.',
     text: 'Get a personalised quote and clear treatment advice before booking.'
   },
   sections: [
@@ -18,16 +18,16 @@ export const page: PageContent = {
           cards: [
             {
               title: 'General treatments',
-              body: ['The advertised starting price applies only to selected general treatments; confirm the final price for your property.'],
+              body: ['General pest treatments start from $180.'],
               links: [{ label: 'General pest control', href: '/services/general-pest-control' }]
             },
             {
               title: 'Specialist services',
-              body: ['Termites, bed bugs, wildlife and other specialist work require a personalised quote based on assessment.'],
+              body: ['Termites, bed bugs and other specialist work start from $180.'],
               links: [{ label: 'Specialist services', href: '/services' }]
             },
             {
-              title: 'Commercial programmes', body: ['One-off visits and ongoing monitoring are quoted for the site and scope.'],
+              title: 'Commercial programmes', body: ['One-off visits and ongoing monitoring start from $180.'],
               links: [{ label: 'Commercial pest control', href: '/services/commercial-pest-control' }]
             }
           ],
@@ -38,27 +38,27 @@ export const page: PageContent = {
     {
       title: 'Pest control pricing and packages',
       blocks: [
-        { type: 'text', text: 'Selected general pest treatments from $180. All other scopes and prices are confirmed before booking.' },
+        { type: 'text', text: 'All services start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.' },
         {
           type: 'cards',
           cards: [
             {
               title: 'General pest treatment from $180',
-              body: ['A starting price for selected general pest treatments. Property size, pest type and treatment needs may affect the quote.'],
+              body: ['For common household pests. Property size, pest type and treatment needs affect the final price.'],
               links: [{ label: 'General pest control', href: '/services/general-pest-control' }]
             },
             {
-              title: 'Specialist treatment by personalised quote',
-              body: ['Rodent, bed bug, termite and other specialist services are assessed individually.'],
+              title: 'Specialist treatment from $180',
+              body: ['Rodent, bed bug, termite and other specialist services.'],
               links: [{ label: 'Explore services', href: '/services' }]
             },
             {
-              title: 'Regular protection by custom quote',
+              title: 'Regular protection from $180',
               body: ['Discuss preventative and ongoing servicing options based on the property and pest pressure.'],
               links: [{ label: 'Protection plans', href: '/content/pest-protection-plans' }]
             },
             {
-              title: 'Commercial pest management by custom quote',
+              title: 'Commercial pest management from $180',
               body: ['The quote considers site size, operating hours, monitoring, documentation and service frequency.'],
               links: [{ label: 'Commercial pest control', href: '/services/commercial-pest-control' }]
             }

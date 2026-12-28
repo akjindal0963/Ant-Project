@@ -28,19 +28,13 @@ article li::marker { color: #8b97a6; }
 article .text-links { margin-top: 12px; font-size: 17px; }
 .after-rows { margin-top: 26px; }
 
-.location-cost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px var(--gutter); }
-.location-cost p { max-width: 36em; color: var(--fog); }
-.location-cost .from { color: #fff; font-size: clamp(46px, 5vw, 70px); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
-.location-cost .lead { margin: 10px 0 16px; color: #fff; }
 
 .nearby-links { font-size: 19px; }
 .nearby-links, .intro:has(+ .nearby-links) { margin-bottom: 14px; }
-app-suburb-checker { margin-bottom: 22px; }
 .faq-help { margin-top: 28px; }
 .unavailable { min-height: 60vh; }
 .unavailable .lead { max-width: 34em; margin-top: 18px; color: var(--slate); }
 
 @media (max-width: 860px) {
   app-coverage-map { justify-self: center; width: min(100% - 2 * var(--site-inset), 520px); margin: 0 0 40px; }
-  .location-cost { grid-template-columns: minmax(0, 1fr); }
 }
