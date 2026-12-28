@@ -79,4 +79,5 @@
 /service-areas/port-melbourne
 /service-areas/caroline-springs
 /image-credits
+/connect
 /404

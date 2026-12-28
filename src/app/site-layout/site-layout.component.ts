@@ -126,7 +126,7 @@ export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   /** There is no window while the build writes the pages out as HTML. */
   private readonly inBrowser = typeof window !== 'undefined';
   /** The first page is already on screen, and perhaps being read, when the app takes it over. */
-  private takingOver = this.inBrowser && !!document.querySelector('[ng-server-context]');
+  private takingOver = this.inBrowser && !!document.querySelector('[ng-server-context]') && !inject(Router).navigated;
 
   constructor(private router: Router, private scroller: ViewportScroller, private menu: MenuVisibility, private zone: NgZone) {
     scroller.setOffset(() => [0, this.header?.nativeElement.offsetHeight ?? 0]);

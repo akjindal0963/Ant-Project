@@ -161,6 +161,8 @@
 /service-areas/caroline-springs/  /service-areas/caroline-springs  301
 /image-credits  /image-credits/  200
 /image-credits/  /image-credits  301
+/connect  /connect/  200
+/connect/  /connect  301
 
 # Earlier and shorter addresses.
 /index.html  /  301

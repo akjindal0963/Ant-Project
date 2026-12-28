@@ -11,6 +11,8 @@ const advicePages = ['pest-protection-plans', 'service-commitment', 'pest-contro
   'how-often-pest-control', 'prepare-for-pest-control', 'early-signs-termites'];
 
 export const routes: Routes = [
+  // Outside the site layout: the page behind the business card's QR code is just its four buttons.
+  { path: 'connect', loadComponent: () => import('./connect/connect.component').then(m => m.ConnectComponent) },
   { path: '', component: SiteLayoutComponent, children: [
     { path: '', loadComponent: loadHome, title: 'Pest Control Melbourne | A1 Termite & Pest Control' },
     { path: 'ants.html', redirectTo: 'services/ant-control', pathMatch: 'full' },

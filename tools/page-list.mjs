@@ -21,7 +21,7 @@ const addressOf = slug => {
   if (slug === 'pricing' || slug === 'privacy-policy') return '/' + slug;
   return (services.includes(slug) || slug.startsWith('commercial-') ? '/services/' : '/content/') + slug;
 };
-const addresses = ['/', '/services', ...pages.map(addressOf), ...suburbs.map(slug => '/service-areas/' + slug), '/image-credits'];
+const addresses = ['/', '/services', ...pages.map(addressOf), ...suburbs.map(slug => '/service-areas/' + slug), '/image-credits', '/connect'];
 
 /** Names used by the earlier website or in short links, and the page each one means today. */
 const otherNames = {
