@@ -104,7 +104,7 @@
       <div class="actions"><a class="button" [routerLink]="[]" fragment="quote">Get a free personalised quote</a><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a></div>
     </section>
 
-    <app-reviews />
+    @if (showReviews) {<app-reviews />}
 
     <section class="section beside">
       <div>

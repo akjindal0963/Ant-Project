@@ -24,3 +24,6 @@ export const movedPages: Record<string, string> = {
   'pest-control-guides': 'faqs',
   'pest-protection-plans': 'residential-pest-control'
 };
+
+/** Customer reviews are put away for now: set to true and build again to show them. */
+export const showReviews: boolean = false;

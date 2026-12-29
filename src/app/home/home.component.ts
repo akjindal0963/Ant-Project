@@ -7,12 +7,14 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
 import { ReviewsComponent } from '../reviews/reviews.component';
+import { showReviews } from '../hidden-services';
 import { PageHeadService } from '../page-head.service';
 import { isHidden, offersPrePurchase, offersTermiteBarriers } from '../hidden-services';
 import { serviceOptions } from '../page-content/quote-section.component';
 
 @Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CertificationsComponent, RouterLink, FormsModule, SuburbCheckerComponent, ReviewsComponent], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
 export class HomeComponent {
+  readonly showReviews = showReviews;
   readonly offersPrePurchase = offersPrePurchase;
   readonly offersTermiteBarriers = offersTermiteBarriers;
   readonly services = [

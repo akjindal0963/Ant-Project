@@ -2,6 +2,7 @@ import { AfterViewInit, Component, ElementRef, HostListener, inject, NgZone, OnD
 import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { ReviewsComponent } from '../reviews/reviews.component';
+import { showReviews } from '../hidden-services';
 import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
 import { abn, licenceNumber } from '../business-details';
 import { serviceGroups, serviceList } from '../service-page/service-list';
@@ -117,6 +118,7 @@ const footerGroups: { title: string; links: { label: string; path: string; fragm
 
 @Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink, QuoteHelperComponent, ReviewsComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
 export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
+  readonly showReviews = showReviews;
   private quoteFrame = 0;
   private lastPage?: string;
   private pageChanged = false;
