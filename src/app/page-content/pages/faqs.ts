@@ -22,7 +22,7 @@ export const page: PageContent = {
           items: [
             {
               question: 'How much does pest control cost?',
-              answer: ['All services start from $180, except termite and commercial work, which are by free quote. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
+              answer: ['All services start from $180, except termite and commercial work, which are by free quote. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Do you charge for a quote?',

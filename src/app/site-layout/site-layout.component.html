@@ -101,6 +101,7 @@
     <div class="menu-shade" aria-hidden="true" (click)="closeNavMenus()"></div>
   }
   <router-outlet />
+  @if (current !== 'Home') {<app-reviews />}
   <footer class="site-footer on-dark">
     <div class="footer-columns">
       <div class="footer-about">

@@ -6,10 +6,11 @@ import { enquiryProblem, sendContactEnquiry } from '../contact-enquiry';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SuburbCheckerComponent } from '../page-content/suburb-checker.component';
+import { ReviewsComponent } from '../reviews/reviews.component';
 import { PageHeadService } from '../page-head.service';
 import { isHidden, offersPrePurchase, offersTermiteBarriers } from '../hidden-services';
 
-@Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CertificationsComponent, RouterLink, FormsModule, SuburbCheckerComponent], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
+@Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CertificationsComponent, RouterLink, FormsModule, SuburbCheckerComponent, ReviewsComponent], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
 export class HomeComponent {
   readonly offersPrePurchase = offersPrePurchase;
   readonly offersTermiteBarriers = offersTermiteBarriers;
@@ -56,7 +57,7 @@ export class HomeComponent {
     { title: 'Need pest control for another type of business?', path: '/services/commercial-pest-control', text: 'Tell us about your premises and requirements. We’ll discuss a suitable service plan, whether you need a one-off visit or regular pest management.' }
   ];
   readonly faqs = [
-    ['How much will pest control cost?', 'All services start from $180, except termite and commercial work, which are by free quote. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'],
+    ['How much will pest control cost?', 'All services start from $180, except termite and commercial work, which are by free quote. Final prices will depend on the type of treatment, level of infestation, and size of the property.'],
     ['Can I book a same-day appointment?', 'Call us to check our earliest availability. Same-day, after-hours and weekend appointments depend on the service and schedule.'],
     ['Do I need more than one visit?', 'Some pest problems need monitoring or a series of visits. We explain the expected approach and whether follow-up visits are included or quoted separately.'],
     ['What about children and pets?', 'Tell us about children, pets and aquariums before your visit. Precautions depend on the treatment and product used. We explain preparation, access restrictions and when treated areas can be used again.'],

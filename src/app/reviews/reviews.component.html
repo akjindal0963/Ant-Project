@@ -1,0 +1,66 @@
+<section class="section on-dark" id="reviews" aria-labelledby="reviews-title">
+  <div class="section-head">
+    <h2 id="reviews-title">Customer reviews</h2>
+    <p>{{ samples ? 'These are sample reviews that show the layout. Customer reviews will appear here.' : 'Real feedback from real customers. We check each review against a booking and publish it only with permission.' }}</p>
+  </div>
+
+  @if (reviews.length) {
+    @if (!samples) {
+    <div class="slider-head">
+      <p class="average"><strong>{{ average }}</strong> out of 5 from {{ reviews.length }} {{ reviews.length === 1 ? 'review' : 'reviews' }} on this website</p>
+    </div>
+    }
+    <div class="stage">
+    <ul #track class="cards" tabindex="0" aria-label="Customer reviews, scroll sideways for more" [class.dragging]="dragging"
+      (scroll)="measure()" (pointerdown)="grab($event)" (pointermove)="pull($event)" (pointerup)="release()" (pointercancel)="release()">
+      @for (review of reviews; track $index) {
+        <li>
+          <p class="rating" role="img" [attr.aria-label]="review.rating + ' out of 5 stars'">@for (star of stars; track star) {<span [class.lit]="star <= review.rating">★</span>}</p>
+          <blockquote>{{ review.text }}</blockquote>
+          <p class="who"><strong>{{ review.name }}</strong>{{ review.suburb }} · {{ review.service }}</p>
+        </li>
+      }
+    </ul>
+      @if (!atStart || !atEnd) {
+        <button type="button" class="arrow previous" aria-label="Previous reviews" [disabled]="atStart" (click)="move(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+        <button type="button" class="arrow next" aria-label="Next reviews" [disabled]="atEnd" (click)="move(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+      }
+    </div>
+  }
+
+  <div class="invite">
+    <div>
+      <h3>Had a treatment with us?</h3>
+      <p>Tell other Melbourne customers how it went. Good or bad, we read every one.</p>
+    </div>
+    @if (!open) {<button class="button" type="button" (click)="open = true">Write a review</button>}
+  </div>
+
+  @if (open) {
+    @if (sent) {
+      <p class="thanks" role="status">Thank you. We’ve received your review and will check it before it appears here.</p>
+    } @else {
+      <form #reviewForm="ngForm" (ngSubmit)="submit(reviewForm)">
+        <fieldset>
+          <legend>Your rating <span>*</span></legend>
+          <div class="pick">
+            @for (star of stars; track star) {
+              <label [class.lit]="star <= form.rating"><input type="radio" name="rating" [value]="star" [(ngModel)]="form.rating"><span aria-hidden="true">★</span><span class="hidden-text">{{ star }} out of 5</span></label>
+            }
+          </div>
+        </fieldset>
+        <label>Your name <span>*</span><input name="name" [(ngModel)]="form.name" autocomplete="name" maxlength="100" required></label>
+        <label>Suburb <span>*</span><input name="suburb" [(ngModel)]="form.suburb" autocomplete="address-level2" maxlength="60" required></label>
+        <label>Service you had <span>*</span><input name="service" [(ngModel)]="form.service" placeholder="For example, ant control" maxlength="80" required></label>
+        <label>Phone <span>*</span><input name="phone" type="tel" [(ngModel)]="form.phone" autocomplete="tel" maxlength="30" required><small>To match your booking. Never published.</small></label>
+        <label class="wide">Your review <span>*</span><textarea name="text" [(ngModel)]="form.text" rows="4" maxlength="1500" required></textarea></label>
+        <label class="wide consent"><input type="checkbox" name="consent" [(ngModel)]="form.consent" required>I agree that my name, suburb, service and review can be published on this website. <a routerLink="/privacy-policy">Privacy policy</a></label>
+        <div class="wide">
+          <button class="button" type="submit" [disabled]="sending">{{ sending ? 'Sending…' : 'Send my review' }}</button>
+          @if (attempted && (reviewForm.invalid || !form.rating)) {<p class="problem" role="alert">Please choose a rating and complete the required fields.</p>}
+          @if (error) {<p class="problem" role="alert">{{ error }}</p>}
+        </div>
+      </form>
+    }
+  }
+</section>

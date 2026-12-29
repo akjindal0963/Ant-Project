@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, ElementRef, HostListener, inject, NgZone, OnDestroy, ViewChild } from '@angular/core';
 import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
+import { ReviewsComponent } from '../reviews/reviews.component';
 import { QuoteHelperComponent } from '../quote-helper/quote-helper.component';
 import { abn, licenceNumber } from '../business-details';
 import { serviceGroups, serviceList } from '../service-page/service-list';
@@ -115,7 +116,7 @@ const footerGroups: { title: string; links: { label: string; path: string; fragm
   ] }
 ];
 
-@Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink, QuoteHelperComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
+@Component({ selector: 'app-site-layout', standalone: true, imports: [RouterOutlet, RouterLink, QuoteHelperComponent, ReviewsComponent], templateUrl: './site-layout.component.html', styleUrl: './site-layout.component.scss' })
 export class SiteLayoutComponent implements AfterViewInit, OnDestroy {
   private quoteFrame = 0;
   private lastPage?: string;

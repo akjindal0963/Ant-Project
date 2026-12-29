@@ -236,7 +236,7 @@ const copy: Record<string, SuburbCopy> = {
     faqs: [
       {
         question: 'What is included in the $180 starting price?',
-        answer: 'Services start from $180, except termite and commercial work, which are by free quote. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
+        answer: 'Services start from $180, except termite and commercial work, which are by free quote. Final prices will depend on the type of treatment, level of infestation, and size of the property.'
       },
       {
         question: 'Do you offer termite inspections in Werribee?',

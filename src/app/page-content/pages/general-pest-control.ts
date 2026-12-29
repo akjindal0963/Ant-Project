@@ -269,7 +269,7 @@ export const page: PageContent = {
             },
             {
               question: 'Are all pests included in the $180 starting price?',
-              answer: ['Services start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.']
+              answer: ['Services start from $180. Final prices will depend on the type of treatment, level of infestation, and size of the property.']
             },
             {
               question: 'Can pest control be arranged around children and pets?',
