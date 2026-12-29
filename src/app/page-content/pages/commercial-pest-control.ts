@@ -113,7 +113,7 @@ export const page: PageContent = {
               ]
             },
             {
-              title: 'Outdoor and specialist services',
+              title: 'Outdoor and plant pests',
               body: ['Choose a service to explore the treatment scope and preparation requirements.'],
               links: [
                 { label: 'Wasp removal', href: '/services/wasp-control' },
@@ -159,14 +159,14 @@ export const page: PageContent = {
             { label: 'Carpet moth control', href: '/services/carpet-moth-control', text: 'Assess textile moth activity around rugs, carpets, wardrobes and stored clothing.' },
             { label: 'End-of-lease pest control', href: '/services/end-of-lease-pest-control', text: 'Tenancy handover treatment where appropriate.' },
             { label: 'Wasp nest management', href: '/services/wasp-control', text: 'Assessment around entrances and outdoor customer areas.' },
-            { label: 'Bee swarms and colonies', href: '/services/bee-management', text: 'Identification and specialist referral where appropriate.' },
+            { label: 'Bee swarms and colonies', href: '/services/bee-management', text: 'Identification, relocation or removal.' },
             {
               label: 'Possums in roof spaces', href: '/services/possum-management',
-              text: 'Lawful wildlife management enquiries and referral where appropriate.'
+              text: 'Lawful wildlife management for roof spaces and buildings.'
             },
             {
               label: 'Mealybugs on plants', href: '/services/mealybug-control',
-              text: 'Plant pest identification and specialist advice where appropriate.'
+              text: 'Plant pest identification and treatment.'
             }
           ]
         },
@@ -365,7 +365,7 @@ export const page: PageContent = {
             },
             {
               question: 'Can you service food businesses, schools and childcare centres?',
-              answer: ['We assess site-specific requirements, access, sensitive areas, hygiene and treatment suitability before agreeing the service. Specialist requirements are confirmed before booking.']
+              answer: ['We assess site-specific requirements, access, sensitive areas, hygiene and treatment suitability before agreeing the service.']
             },
             {
               question: 'Will treatment disrupt our operations?',
@@ -417,6 +417,6 @@ export const page: PageContent = {
     { label: 'Rodent control', href: '/services/rodent-control' },
     { label: 'Cockroach control', href: '/services/cockroach-control' },
     { label: 'Ant control', href: '/services/ant-control' },
-    { label: 'Contact', href: '/contact' }
+    { label: 'Contact', href: '/content/contact-us' }
   ]
 };

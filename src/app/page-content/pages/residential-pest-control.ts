@@ -58,7 +58,7 @@ export const page: PageContent = {
     {
       title: 'Helpful advice before booking',
       blocks: [
-        { type: 'text', text: 'Understand pricing, preparation and ongoing protection.' },
+        { type: 'text', text: 'Understand pricing and preparation.' },
         {
           type: 'cards',
           cards: [
@@ -68,17 +68,9 @@ export const page: PageContent = {
             },
             {
               title: 'Pricing', body: ['Understand how the service scope affects your quote.'],
-              links: [{ label: 'Cost guide', href: '/content/pest-control-cost-guide' }]
-            },
-            {
-              title: 'Ongoing protection', body: ['Consider a preventative plan based on property conditions.'],
-              links: [
-                { label: 'Treatment frequency', href: '/content/how-often-pest-control' },
-                { label: 'Protection plans', href: '/content/pest-protection-plans' }
-              ]
+              links: [{ label: 'Pricing and quotes', href: '/pricing' }]
             }
-          ],
-          columns: 3
+          ]
         }
       ]
     },
@@ -149,7 +141,7 @@ export const page: PageContent = {
           type: 'list',
           items: [
             'General pest treatments with an agreed scope and clear inclusions.',
-            'Termites, rodents, bed bugs and other specialist treatments also start from $180.',
+            'Rodents, bed bugs and other specialist treatments also start from $180. Get a free quote for termite work.',
             'Any additional visits or follow-up arrangements are explained before work proceeds.'
           ]
         },
@@ -185,7 +177,7 @@ export const page: PageContent = {
         },
         {
           type: 'actions',
-          links: [{ label: 'Enquire about a protection plan', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
+          links: [{ label: 'Enquire about ongoing protection', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
       ]
     },

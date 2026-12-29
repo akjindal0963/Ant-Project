@@ -105,7 +105,7 @@ export const page: PageContent = {
               body: ['Ask for the agent\'s written requirements and discuss the reported pest concern.'],
               more: {
                 label: 'What this involves',
-                text: ['A property manager\'s preference should not be automatically presented as a legal requirement.']
+                text: ['A property manager\'s preference is not automatically a legal requirement.']
               }
             },
             {
@@ -225,8 +225,8 @@ export const page: PageContent = {
           body: [
             [
               '**Keep pet resting areas clean:** Keep pet bedding and carpets clean during tenancy.',
-              '**Report pest activity during tenancy:** Treat pets for fleas on veterinary advice where needed.',
-              '**Store food and remove waste:** Report persistent pest activity early.',
+              '**Report pest activity during tenancy:** Tell your property manager about persistent pest activity early.',
+              '**Store food and remove waste:** Keep food sealed and take rubbish out regularly.',
               '**Keep treatment records:** Confirm lease-specific requirements well before moving day.'
             ]
           ]
@@ -355,7 +355,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },
@@ -421,6 +421,6 @@ export const page: PageContent = {
   related: [
     { label: 'Flea and tick control', href: '/services/flea-control' },
     { label: 'Residential pest control', href: '/services/residential-pest-control' },
-    { label: 'Contact', href: '/contact' }
+    { label: 'Contact', href: '/content/contact-us' }
   ]
 };

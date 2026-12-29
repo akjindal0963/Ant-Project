@@ -11,3 +11,16 @@ export const isHidden = (slug: string): boolean => hiddenServices.includes(slug)
 
 export const offersPrePurchase = !isHidden('pre-purchase-inspection');
 export const offersTermiteBarriers = !isHidden('termite-barriers');
+
+/**
+ * Advice pages folded into another page or put away for now. Each old address opens the page named here,
+ * and links to it are left out. Protection plans is only hidden: remove its line to bring it back.
+ * tools/page-list.mjs reads this list too, so keep it as plain quoted names.
+ */
+export const movedPages: Record<string, string> = {
+  'pest-control-cost-guide': 'pricing',
+  'how-often-pest-control': 'faqs',
+  'service-commitment': 'faqs',
+  'pest-control-guides': 'faqs',
+  'pest-protection-plans': 'residential-pest-control'
+};

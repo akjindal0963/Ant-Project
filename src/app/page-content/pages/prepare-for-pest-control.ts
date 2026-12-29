@@ -1,7 +1,7 @@
 import { PageContent } from '../page-content.model';
 
 export const page: PageContent = {
-  label: 'Preparing for pest control', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
+  label: 'Preparing for pest control', parent: null,
   title: 'How to prepare for pest control', seoTitle: 'How to Prepare for Pest Control | A1 Termite & Pest Control',
   metaDescription: 'Use A1\'s pest control preparation and aftercare checklist for Melbourne homes and businesses, including food, children, pets and pest-specific precautions.',
   hero: {
@@ -159,22 +159,16 @@ export const page: PageContent = {
           type: 'cards',
           cards: [
             {
-              title: 'Your pest control appointment', body: ['Understand our service scope, aftercare and quotation options.'],
-              links: [
-                { label: 'What to expect from A1', href: '/content/service-commitment' },
-                { label: 'Pest control cost guide', href: '/content/pest-control-cost-guide' }
-              ]
+              title: 'Pricing and quotes', body: ['See published prices and what affects your quote.'],
+              links: [{ label: 'Pricing and quotes', href: '/pricing' }]
             },
             {
-              title: 'Ongoing pest protection', body: ['Plan reviews and ongoing service arrangements where appropriate.'],
-              links: [
-                { label: 'Treatment frequency', href: '/content/how-often-pest-control' },
-                { label: 'Protection plans', href: '/content/pest-protection-plans' }
-              ]
+              title: 'Common questions', body: ['Pets, cleaning, follow-ups and how often to book.'],
+              links: [{ label: 'Read the FAQs', href: '/content/faqs' }]
             },
             {
-              title: 'Explore pest advice', body: ['Find additional guidance and pest-specific service information.'],
-              links: [{ label: 'All pest advice', href: '/content/pest-control-guides' }, { label: 'Explore pest control services', href: '/services' }]
+              title: 'Our services', body: ['Find the service for the pest you are seeing.'],
+              links: [{ label: 'Explore pest control services', href: '/services' }]
             }
           ],
           columns: 3

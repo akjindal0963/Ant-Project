@@ -790,13 +790,13 @@ const copy: Record<string, SuburbCopy> = {
   'caroline-springs': {
     setting: 'estates',
     intro: [
-      'If you are looking for pest control in Caroline Springs, send the address along with the pest concern. We can confirm whether the location is within the current service area.',
+      'If you are looking for pest control in Caroline Springs, send the address along with the pest concern. We will confirm appointment availability.',
       'A photo can help describe what you have seen. We will let you know if an on-site assessment is needed.'
     ],
     risk: { title: 'Preparing a useful enquiry', text: 'Share the property type, affected rooms or outdoor areas, and any access or timing details.' },
     question: {
-      question: 'Can I check service availability before booking?',
-      answer: 'Yes. Send the suburb and site address so current coverage and appointment availability can be confirmed.'
+      question: 'Can I check appointment availability before booking?',
+      answer: 'Yes. Send the suburb and site address so we can confirm appointment availability.'
     },
     nearby: ['melton', 'sunshine', 'tarneit', 'truganina']
   }

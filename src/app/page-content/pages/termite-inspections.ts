@@ -128,10 +128,10 @@ export const page: PageContent = {
             {
               title: 'Document evidence and inaccessible areas',
               body: ['Record observed signs, conducive conditions and restrictions.'],
-              more: { label: 'What this involves', text: ['A report should not imply a sealed wall or inaccessible subfloor was fully inspected.'] }
+              more: { label: 'What this involves', text: ['Sealed walls and inaccessible subfloors cannot be fully inspected, and the report records this.'] }
             },
             {
-              title: 'Explain follow-up or referral',
+              title: 'Explain follow-up',
               body: ['Identify where further investigation, monitoring or treatment assessment may be required.'],
               more: { label: 'What this involves', text: ['Structural adequacy is a separate building assessment if timber has been weakened.'] }
             }
@@ -243,9 +243,9 @@ export const page: PageContent = {
           type: 'panel', title: 'Reduce conditions that favour termites',
           body: [
             [
-              '**Maintain drainage and ventilation:** Keep drainage and ventilation working.',
-              '**Keep inspection areas visible:** Avoid untreated timber contact with soil.',
-              '**Avoid timber against soil:** Repair leaks and moisture issues.',
+              '**Maintain drainage and ventilation:** Repair leaks and keep drainage and subfloor ventilation working.',
+              '**Keep inspection areas visible:** Keep slab edges, vents and subfloor access clear.',
+              '**Avoid timber against soil:** Do not leave timber touching or stored on soil.',
               '**Keep earlier treatment records:** Arrange periodic inspections based on property risk and specialist advice.'
             ]
           ]
@@ -355,10 +355,6 @@ export const page: PageContent = {
               answer: ['No. They address different issues. Buyers may need separate reports.']
             },
             { question: 'What if active termites are found?', answer: ['Avoid disturbing the galleries and request professional assessment.'] },
-            {
-              question: 'Do you use thermal imaging?',
-              answer: ['No tool should be assumed to be included. Ask for the actual inspection scope and methods.']
-            },
             ...(offersPrePurchase ? [{
               question: 'Can you provide pre-purchase reports?',
               answer: ['The exact report scope, inspector qualifications and availability must be confirmed before booking.']
@@ -389,7 +385,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },

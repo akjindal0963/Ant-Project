@@ -1,5 +1,5 @@
 import { ResolveFn } from '@angular/router';
-import { isHidden } from '../hidden-services';
+import { isHidden, movedPages } from '../hidden-services';
 import { PageContent } from './page-content.model';
 
 /** One lazily loaded file per page, keyed by the last part of its address. */
@@ -51,11 +51,13 @@ const pageLoaders: Record<string, () => Promise<{ page: PageContent }>> = {
   'wasp-control': () => import('./pages/wasp-control')
 };
 
-/** Drops cards and links in the page wording that lead to a service not offered yet. */
+const isGone = (slug: string): boolean => isHidden(slug) || Object.hasOwn(movedPages, slug);
+
+/** Drops cards and links in the page wording that lead to a service not offered yet or a page put away. */
 function withoutHidden<T>(value: T): T {
   if (Array.isArray(value)) {
     return value
-      .filter(item => !isHidden(String(item?.href ?? '').split('/').pop()!))
+      .filter(item => !isGone(String(item?.href ?? '').split('/').pop()!.split('#')[0]))
       .map(withoutHidden) as T;
   }
   if (value === null || typeof value !== 'object') return value;

@@ -50,7 +50,7 @@
               <button #back type="button" class="back" (click)="closeDirectory()" aria-label="Back to main navigation">
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
               </button>
-              <a #allPages [routerLink]="menu.path" (click)="closeNavMenus()">{{ menu.all }}</a>
+              @if (menu.all) {<a #allPages [routerLink]="menu.path" (click)="closeNavMenus()">{{ menu.all }}</a>}
               @if (menu.prompt) {
                 <label class="nav-search">
                   <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -77,7 +77,7 @@
                 <a [routerLink]="item.path" [queryParams]="item.suburb ? { suburb: item.suburb } : null" [fragment]="item.suburb ? 'suburb-checker' : undefined"
                   (click)="closeNavMenus()">{{ item.label }}@if (item.postcode && query.trim()) {<small>{{ item.postcode }}</small>}</a>
               } @empty {
-                <p>{{ searchingSuburbs ? 'We couldn’t find that suburb or postcode.' : 'No matches.' }} <a routerLink="/contact" (click)="closeNavMenus()">Contact A1</a> {{ searchingSuburbs ? 'and we’ll check your address.' : 'for help.' }}</p>
+                <p>{{ searchingSuburbs ? 'We couldn’t find that suburb or postcode.' : 'No matches.' }} <a routerLink="/content/contact-us" (click)="closeNavMenus()">Contact A1</a> {{ searchingSuburbs ? 'and we’ll check your address.' : 'for help.' }}</p>
               }
             </div>
             @if (pageCount > 1) {
@@ -102,7 +102,7 @@
   }
   <router-outlet />
   @if (current !== 'Home') {<app-reviews />}
-  <footer class="site-footer on-dark">
+  <footer class="site-footer">
     <div class="footer-columns">
       <div class="footer-about">
         <a class="site-brand" routerLink="/" fragment="top" aria-label="A1 Termite &amp; Pest Control home"><img class="brand-mark" src="/assets/a1-logo.svg" alt="" width="86" height="44"><span class="brand-name">TERMITE &amp;<br>PEST CONTROL</span></a>

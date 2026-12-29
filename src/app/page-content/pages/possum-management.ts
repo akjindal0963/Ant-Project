@@ -3,12 +3,11 @@ import { PageContent } from '../page-content.model';
 export const page: PageContent = {
   label: 'Possum management', title: 'Possum management in Melbourne',
   seoTitle: 'Possum Management Melbourne | A1 Termite & Pest Control',
-  metaDescription: 'Possum management enquiries in Melbourne. Identification, humane lawful exclusion options and authorised wildlife specialist guidance.',
+  metaDescription: 'Possum management enquiries in Melbourne. Identification, humane lawful exclusion options and roof entry-proofing advice.',
   hero: {
     lead: 'Hearing possums in your roof?',
     text: 'Scratching or heavy movement in a roof cavity can be concerning. Possums are protected wildlife, so identification and lawful, humane management come before any trapping or exclusion.',
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'],
-    note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.'
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -20,7 +19,7 @@ export const page: PageContent = {
             { title: 'Melbourne-based service', body: ['Local advice for homes and businesses.'] },
             { title: 'Roof & entry assessment', body: ['Investigate likely activity and access points.'] },
             { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Responsible next steps', body: ['Discuss lawful management or referral where needed.'] }
+            { title: 'Responsible next steps', body: ['Discuss lawful, humane management for your property.'] }
           ]
         }
       ]
@@ -51,11 +50,7 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'Victoria regulates wildlife handling and possum control. Moving a brushtail possum to a bushland reserve is not a lawful default solution. A1 does not represent itself as a wildlife controller; authorised specialist arrangements must be confirmed first.'
-        },
-        {
-          type: 'text',
-          text: '**Specialist enquiry:** Please confirm availability and appropriate qualifications before booking. This page does not promise direct specialist work.'
+          text: 'Victoria regulates wildlife handling and possum control. Moving a brushtail possum to a bushland reserve is not a lawful default solution.'
         }
       ]
     },
@@ -69,7 +64,7 @@ export const page: PageContent = {
             { title: 'Disturbed occupants', body: ['Noises at night can affect sleep and may be mistaken for rodents.'] },
             {
               title: 'Animal welfare',
-              body: ['Sealing an occupied opening can trap animals or separate dependent young; obtain specialist advice first.']
+              body: ['Sealing an occupied opening can trap animals or separate dependent young; have the roof assessed first.']
             }
           ],
           columns: 3
@@ -88,14 +83,14 @@ export const page: PageContent = {
               body: ['Determine whether noises and other signs indicate a possum, rodent or another animal.']
             },
             {
-              title: 'Authorised wildlife assistance',
-              body: ['Where trapping or handling is required, consult an appropriately authorised wildlife controller. Direct trapping by A1 is not confirmed.']
+              title: 'Humane possum management',
+              body: ['Where trapping or handling is required, it is carried out humanely and under Victorian wildlife rules.']
             },
             {
               title: 'Lawful exclusion planning',
-              body: ['A specialist can advise on access management, ensuring animals and dependent young are accounted for.']
+              body: ['We plan access management so that animals and dependent young are accounted for.']
             },
-            { title: 'Repairs after clearance', body: ['Arrange appropriate roof or eave repairs only after lawful clearance is confirmed.'] }
+            { title: 'Repairs after clearance', body: ['Arrange appropriate roof or eave repairs only after the space is confirmed clear.'] }
           ]
         }
       ]
@@ -103,7 +98,6 @@ export const page: PageContent = {
     {
       id: 'process', title: 'What happens next with possum management',
       blocks: [
-        { type: 'text', text: 'This information does not represent an offer of direct trapping or possum relocation by A1.' },
         {
           type: 'cards',
           cards: [
@@ -113,7 +107,7 @@ export const page: PageContent = {
             },
             {
               title: 'Review non-harmful exclusion possibilities',
-              body: ['An authorised wildlife specialist can advise on suitable one-way devices and roof access repairs.'],
+              body: ['We advise on suitable one-way devices and roof access repairs.'],
               more: { label: 'What this involves', text: ['Exclusion must account for dependent young and should not trap an animal inside.'] }
             },
             {
@@ -126,7 +120,7 @@ export const page: PageContent = {
             },
             {
               title: 'Make safe entry-proofing repairs',
-              body: ['Once a specialist has confirmed the space is clear, appropriate building repairs can reduce re-entry.'],
+              body: ['Once the space is confirmed clear, appropriate building repairs can reduce re-entry.'],
               more: { label: 'What this involves', text: ['Loose roof tiles, damaged eaves and other gaps may require a suitable roof tradesperson.'] }
             }
           ],
@@ -140,18 +134,17 @@ export const page: PageContent = {
         {
           type: 'panel', title: 'Personalised service quote',
           body: [
-            'Describe the noises, suspected entry points and property access. We can discuss identification and the appropriate lawful specialist options.',
+            'Describe the noises, suspected entry points and property access. We can discuss identification and the appropriate lawful options.',
             [
               'Species and access assessment',
               'Roof layout and safe access',
-              'Authorised specialist availability',
+              'Appointment availability',
               'Exclusion and repair requirements'
             ],
-            'Pricing depends on the animal identified, roof access, entry points and availability of authorised wildlife assistance.',
+            'Pricing depends on the animal identified, roof access, entry points and the work required.',
             '**What will the quote include?** We explain the proposed work, total amount payable, whether GST applies and any preparation requirements.',
             '**What about follow-up?** Any recommended follow-up and its cost will be explained in your proposed quote.',
-            '**Specialist requirements** Wildlife authorisation and specialist availability must be confirmed before any regulated work.',
-            '*Prices start from $350. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
+            '*Prices start from $350. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
           ],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -176,7 +169,7 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'We can discuss reported activity and access conditions and appropriate specialist options. Regulated wildlife work requires confirmed authorisation and availability.'
+          text: 'We can discuss reported activity and access conditions and appropriate management options.'
         },
         { type: 'actions', links: [{ label: 'Discuss your premises', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] },
         {
@@ -189,10 +182,10 @@ export const page: PageContent = {
             { title: 'Schools and childcare centres', body: ['Coordinate safe access and keep occupants away from affected areas.'] },
             {
               title: 'Property managers and body corporates',
-              body: ['Discuss building access and lawful specialist assessment before exclusion or repairs.']
+              body: ['Discuss building access and lawful assessment before exclusion or repairs.']
             },
             {
-              title: 'Prevention after specialist clearance',
+              title: 'Prevention after the roof is cleared',
               body: ['Arrange appropriate advice on entry-point repairs once the animal has been lawfully managed.']
             },
             {
@@ -226,7 +219,7 @@ export const page: PageContent = {
               title: 'After the visit',
               body: [
                 [
-                  'Only seal access once an authorised specialist confirms the space is clear.',
+                  'Only seal access once we confirm the space is clear.',
                   'Check for dependent young before any exclusion work.',
                   'Repair damaged roof openings as advised.',
                   'Monitor for renewed roof access without disturbing wildlife.'
@@ -241,7 +234,7 @@ export const page: PageContent = {
             [
               '**Maintain roof and eaves:** Maintain roof tiles, vents and eaves.',
               '**Review overhanging access routes:** Trim branches where appropriate without harming wildlife habitat.',
-              '**Confirm cavities are clear before sealing:** Keep food waste and pet food secured.',
+              '**Confirm cavities are clear before sealing:** Check that no animal or young is inside before closing an opening.',
               '**Monitor renewed activity:** Arrange humane, lawful exclusion advice early.'
             ]
           ]
@@ -279,7 +272,7 @@ export const page: PageContent = {
             { title: 'Heavy nighttime movement', body: ['Brushtail possums may produce thumps as they enter and leave roof spaces.'] },
             { title: 'Smaller scratching noises', body: ['Rats or mice can be confused with possums and need a different response.'] },
             { title: 'Open eaves or roof tiles', body: ['Loose edges can provide access to sheltering animals.'] },
-            { title: 'Potential dependent young', body: ['Careless exclusion may separate joeys from adults; seek qualified wildlife advice.'] }
+            { title: 'Potential dependent young', body: ['Careless exclusion may separate joeys from adults; have the roof assessed first.'] }
           ]
         }
       ]
@@ -289,9 +282,9 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Sealing an opening before identifying the animal may trap it or dependent young inside. Possums are protected wildlife; regulated work requires appropriate authorisation.'
+          text: 'Sealing an opening before identifying the animal may trap it or dependent young inside. Possums are protected wildlife, so handling must follow Victorian wildlife rules.'
         },
-        { type: 'subheading', text: 'Why possum management needs a specialist.' },
+        { type: 'subheading', text: 'Why possum management needs professional care.' },
         { type: 'text', text: 'Correct identification and lawful, humane management are essential before any trapping or exclusion.' },
         { type: 'text', text: 'Contact us to discuss an appropriate plan and the proposed scope for your property.' },
         {
@@ -332,10 +325,6 @@ export const page: PageContent = {
               answer: ['Heavier thumping may indicate possums, while scratching or gnawing can suggest rodents. Inspection is important.']
             },
             {
-              question: 'Does A1 have a wildlife controller licence?',
-              answer: ['That has not been verified; this page provides information and potential specialist referral, not a direct trapping commitment.']
-            },
-            {
               question: 'What happens after a possum leaves the roof?',
               answer: ['Suitable proofing may prevent re-entry, but only when the cavity is safely clear.']
             }
@@ -352,7 +341,7 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We welcome residential and commercial possum management enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation.'
+          text: 'We welcome residential and commercial possum management enquiries throughout metropolitan Melbourne. Appointments are subject to availability.'
         },
         { type: 'suburb-checker' },
         { type: 'areas' }
@@ -361,7 +350,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },
@@ -413,7 +402,7 @@ export const page: PageContent = {
   quote: {
     title: 'Discuss your possum management enquiry',
     text: ['Tell us where the noises occur, when you hear them and whether you have seen an animal entering the roof. We will discuss appropriate next steps.'],
-    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments subject to availability.'],
     asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
@@ -424,5 +413,5 @@ export const page: PageContent = {
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Possum Management'
   },
-  related: [{ label: 'Rodent control', href: '/services/rodent-control' }, { label: 'Contact', href: '/contact' }]
+  related: [{ label: 'Rodent control', href: '/services/rodent-control' }, { label: 'Contact', href: '/content/contact-us' }]
 };

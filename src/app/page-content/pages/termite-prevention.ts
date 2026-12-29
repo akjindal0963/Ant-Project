@@ -241,8 +241,8 @@ export const page: PageContent = {
           body: [
             [
               '**Keep slab edges accessible:** Maintain clear inspection zones.',
-              '**Improve drainage and ventilation:** Keep timber and mulch away from sensitive building interfaces where advised.',
-              '**Review changes to landscaping:** Fix plumbing leaks promptly.',
+              '**Improve drainage and ventilation:** Fix plumbing leaks promptly and keep subfloors ventilated.',
+              '**Review changes to landscaping:** Check that new soil, mulch or paving does not cover inspection zones.',
               '**Retain system notices and reports:** Do not disturb installed termite management components.'
             ]
           ]
@@ -357,10 +357,6 @@ export const page: PageContent = {
               question: 'Can a renovation damage the barrier?',
               answer: ['Excavation and new service penetrations can interfere with systems; check before works begin.']
             },
-            {
-              question: 'Who can install a termite management system?',
-              answer: ['The correct qualifications and Victorian authorisations must be verified for the particular work.']
-            }
           ]
         },
         {
@@ -383,7 +379,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },

@@ -75,8 +75,8 @@ export class LocationPageComponent {
     const { name } = area;
     const setting = settings[area.setting];
     this.intro = area.intro ?? [
-      `Whether you manage ${area.properties} in ${name}, pest activity depends on how the property is built, maintained and used. A1 Termite & Pest Control provides targeted pest management for residential and commercial properties in the area.`,
-      `${area.risk.text} We assess accessible pest activity and potential entry points to recommend a suitable treatment for your property.`
+      `${name} has a mix of ${area.properties}, and pest activity depends on how each property is built, maintained and used. A1 Termite & Pest Control provides targeted pest management for residential and commercial properties in the area.`,
+      `We assess accessible pest activity and potential entry points to recommend a suitable treatment for your property.`
     ];
     this.risks = [area.risk, ...setting.risks];
     this.nearbyAreas = area.nearby.map(slug => serviceAreas.find(item => item.slug === slug)!);

@@ -156,11 +156,11 @@ export const page: PageContent = {
             },
             {
               label: 'Bee swarms and colonies', href: '/services/bee-management',
-              text: 'Identify the issue and arrange appropriate lawful management or specialist referral.'
+              text: 'Identify the issue and arrange appropriate lawful management.'
             },
             {
               label: 'Possum management', href: '/services/possum-management',
-              text: 'Assess roof-space concerns and arrange lawful management or referral as appropriate.'
+              text: 'Assess roof-space concerns and arrange lawful management.'
             },
             {
               label: 'Mealybug control', href: '/services/mealybug-control',

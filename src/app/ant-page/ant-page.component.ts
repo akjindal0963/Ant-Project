@@ -59,13 +59,13 @@ export class AntPageComponent {
   ];
   otherServices = [
     { slug: 'bed-bug-control', title: 'Bed Bug Control', summary: 'Targeted treatments for bed bugs in bedrooms, mattresses and common hiding places.', price: 'From $180' },
-    { slug: 'bee-management', title: 'Bee Removal', summary: 'Assessment of bee activity and suitable removal or relocation options.', price: 'Specialist enquiry · minimum $180 if service confirmed' },
+    { slug: 'bee-management', title: 'Bee Removal', summary: 'Assessment of bee activity and suitable removal or relocation options.', price: 'Starting from $350' },
     { slug: 'carpet-beetle-control', title: 'Carpet Beetle Control', summary: 'Targeted control of carpet beetles affecting carpets, clothing and furnishings.', price: 'From $180' },
     { slug: 'cockroach-control', title: 'Cockroach Control', summary: 'Treatments targeting cockroach activity in kitchens, bathrooms and hidden breeding areas.', price: 'From $180' },
     { slug: 'end-of-lease-pest-control', title: 'End of Lease Pest Control', summary: 'Pest treatments for rental properties to help meet end-of-lease requirements.', price: 'From $180' },
     { slug: 'flea-control', title: 'Flea & Tick Control', summary: 'Targeted treatments for flea and tick activity in and around your property.', price: 'From $180' },
-    { slug: 'mealybug-control', title: 'Mealybug Control', summary: 'Specialist assessment of mealybug infestations affecting plants and surrounding areas.', price: 'Specialist enquiry · minimum $180 if service confirmed' },
-    { slug: 'possum-management', title: 'Possum Management', summary: 'Assessment of possum activity and lawful management options for your property.', price: 'Specialist enquiry · minimum $180 if service confirmed' },
+    { slug: 'mealybug-control', title: 'Mealybug Control', summary: 'Specialist assessment of mealybug infestations affecting plants and surrounding areas.', price: 'Starting from $180' },
+    { slug: 'possum-management', title: 'Possum Management', summary: 'Assessment of possum activity and lawful management options for your property.', price: 'Starting from $350' },
     { slug: 'rodent-control', title: 'Rat & Mouse Control', summary: 'Rat and mouse control targeting activity, entry points and nesting areas.', price: 'From $180' },
     { slug: 'silverfish-control', title: 'Silverfish Control', summary: 'Targeted treatments for silverfish affecting books, clothing and household storage areas.', price: 'From $180' },
     { slug: 'spider-control', title: 'Spider Control', summary: 'Indoor and outdoor treatments targeting common spider activity around your property.', price: 'From $180' },

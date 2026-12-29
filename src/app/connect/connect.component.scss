@@ -1,4 +1,4 @@
-:host { display: block; background: var(--ink); color: #fff; }
+:host { display: block; background: var(--brand-bg); color: var(--ink); }
 
 .connect {
   display: flex;
@@ -16,7 +16,7 @@
 .name { font-size: 12px; font-weight: 600; line-height: 1.3; letter-spacing: .12em; }
 
 h1 { font-size: 34px; }
-.lead { margin: 10px 0 0; color: var(--fog); }
+.lead { margin: 10px 0 0; color: #2f3d52; }
 
 nav { display: grid; gap: 12px; }
 
@@ -26,14 +26,15 @@ nav { display: grid; gap: 12px; }
   gap: 16px;
   min-height: 76px;
   padding: 14px 18px;
-  border: 1px solid var(--line-dark);
+  border: 1px solid var(--brand-line);
   border-radius: var(--radius);
   color: inherit;
+  background: #fff;
   text-decoration: none;
 }
-.action:hover { border-color: var(--sky); }
-.action:focus-visible { outline: 3px solid var(--focus-on-dark); outline-offset: 2px; }
-.action.primary { background: var(--blue); border-color: var(--blue); }
+.action:hover { border-color: var(--blue); }
+.action:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.action.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
 .action.primary:hover { background: var(--blue-deep); }
 
 svg {
@@ -49,7 +50,7 @@ svg {
 
 strong, small { display: block; }
 strong { font-size: 20px; font-weight: 600; line-height: 1.3; }
-small { font-size: 15px; line-height: 1.4; color: var(--fog); }
+small { font-size: 15px; line-height: 1.4; color: #46546a; }
 .primary small { color: #fff; }
 
-footer { margin-top: auto; font-size: 14px; color: var(--fog); text-align: center; }
+footer { margin-top: auto; font-size: 14px; color: #46546a; text-align: center; }

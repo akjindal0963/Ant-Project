@@ -22,12 +22,8 @@
 /content/faqs
 /services/flea-control
 /services/general-pest-control
-/content/how-often-pest-control
 /services/mealybug-control
 /services/millipede-control
-/content/pest-control-cost-guide
-/content/pest-control-guides
-/content/pest-protection-plans
 /services/possum-management
 /content/prepare-for-pest-control
 /pricing
@@ -35,7 +31,6 @@
 /services/residential-pest-control
 /services/rodent-control
 /content/service-areas
-/content/service-commitment
 /services/silverfish-control
 /services/spider-control
 /services/termite-inspections

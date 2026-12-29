@@ -2,7 +2,7 @@ import { PageContent } from '../page-content.model';
 import { offersPrePurchase } from '../../hidden-services';
 
 export const page: PageContent = {
-  label: 'Early signs of termites', parent: { label: 'Pest control guides', href: '/content/pest-control-guides' },
+  label: 'Early signs of termites', parent: null,
   title: 'Early signs of termites in your home', seoTitle: 'Early Signs of Termites in Your Home | A1 Termite & Pest Control',
   metaDescription: 'Learn to recognise possible termite warning signs including mud tubes, damaged timber and winged termites; know what to do and when to book a Melbourne termite inspection.',
   hero: {
@@ -167,7 +167,7 @@ export const page: PageContent = {
               ]
             },
             {
-              title: 'Additional pest advice', body: ['Explore practical guides and contact us about your property.'],
+              title: 'Additional pest advice', body: ['Contact us about your property.'],
               links: [{ label: 'Other practical guides', href: '/content/pest-control-guides' }, { label: 'Contact us', href: '/content/contact-us' }]
             }
           ],

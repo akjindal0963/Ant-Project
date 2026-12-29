@@ -12,6 +12,7 @@ const read = path => readFileSync(new URL('src/app/' + path, root), 'utf8');
 const names = (path, pattern) => [...read(path).matchAll(pattern)].map(match => match[1]);
 
 const hidden = [...read('hidden-services.ts').match(/hiddenServices[^=]*=\s*\[([^\]]*)\]/)[1].matchAll(/'([a-z0-9-]+)'/g)].map(match => match[1]);
+const movedPages = Object.fromEntries([...read('hidden-services.ts').match(/movedPages[^=]*=\s*\{([^}]*)\}/)[1].matchAll(/'([a-z0-9-]+)': '([a-z0-9-]+)'/g)].map(match => [match[1], match[2]]));
 const pages = names('page-content/page-loaders.ts', /'([a-z0-9-]+)': \(\) => import/g);
 const services = names('service-page/service-list.ts', /slug: '([a-z0-9-]+)'/g);
 const suburbs = names('locations/area-list.ts', /slug: '([a-z0-9-]+)'/g);
@@ -22,7 +23,7 @@ const addressOf = slug => {
   if (slug === 'pricing' || slug === 'privacy-policy') return '/' + slug;
   return (services.includes(slug) || slug.startsWith('commercial-') ? '/services/' : '/content/') + slug;
 };
-const addresses = ['/', '/services', ...pages.filter(slug => !hidden.includes(slug)).map(addressOf), ...suburbs.map(slug => '/service-areas/' + slug), '/image-credits', '/connect'];
+const addresses = ['/', '/services', ...pages.filter(slug => !hidden.includes(slug) && !movedPages[slug]).map(addressOf), ...suburbs.map(slug => '/service-areas/' + slug), '/image-credits', '/connect'];
 
 /** Names used by the earlier website or in short links, and the page each one means today. */
 const otherNames = {
@@ -49,6 +50,16 @@ for (const slug of hidden) {
   const address = addressOf(slug);
   for (const [old, target] of moved) if (target === address) { moved.set(old, '/services'); temporary.add(old); }
   for (const old of [address, address + '/']) { moved.set(old, '/services'); temporary.add(old); }
+}
+
+// Pages folded into another one. Protection plans is only put away, so its move is temporary.
+for (const [slug, to] of Object.entries(movedPages)) {
+  const address = addressOf(slug), target = addressOf(to);
+  const older = [...moved].filter(([, at]) => at === address).map(([old]) => old);
+  for (const old of [...older, address, address + '/']) {
+    moved.set(old, target);
+    if (slug === 'pest-protection-plans') temporary.add(old);
+  }
 }
 
 const missing = '/404';

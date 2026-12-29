@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { priceNote, isQuoteOnlyService, startingPrice } from '../pricing';
+import { priceNote, isQuoteOnlyService, startingPriceFor } from '../pricing';
 import { serviceList } from '../service-page/service-list';
 import { CertificationsComponent } from '../certifications/certifications.component';
 import { ContentLinkDirective } from './content-link.directive';
@@ -25,8 +25,11 @@ export class ContentSectionsComponent {
   @Input() slug = '';
   @Input() quoteLink = '#quote';
 
-  readonly startingPrice = startingPrice;
   readonly priceNote = priceNote;
+
+  get startingPrice(): string {
+    return startingPriceFor(this.slug);
+  }
 
   get isQuoteOnly(): boolean {
     return isQuoteOnlyService(this.slug);

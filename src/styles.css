@@ -24,6 +24,9 @@
     --blue: #2868e8;
     --blue-deep: #1f54c6;
     --link: #1f5de0;
+    /* Behind the logo: header, footer and QR card page */
+    --brand-bg: var(--mist);
+    --brand-line: #dbe1e9;
 
     /* On charcoal */
     --fog: #c9d1dc;

@@ -3,12 +3,11 @@ import { PageContent } from '../page-content.model';
 export const page: PageContent = {
   label: 'Mealybug management', title: 'Mealybug management in Melbourne',
   seoTitle: 'Mealybug Management Melbourne | A1 Termite & Pest Control',
-  metaDescription: 'Mealybug management enquiries in Melbourne. Plant identification and horticultural treatment or specialist referral options subject to confirmation.',
+  metaDescription: 'Mealybug management enquiries in Melbourne. Plant identification and plant assessment and treatment options.',
   hero: {
     lead: 'White cottony pests on your plants?',
-    text: 'Mealybugs feed on plant sap and can spread between plants. Share details of the affected plants so we can discuss the right horticultural assessment or specialist referral.',
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'],
-    note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.'
+    text: 'Mealybugs feed on plant sap and can spread between plants. Share details of the affected plants so we can discuss the right assessment and treatment.',
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -51,11 +50,7 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'This is primarily a horticultural and plant-care issue. The first steps are identifying the plant and pest, isolating affected pot plants where feasible and choosing a plant-appropriate response. A1 should not advertise a direct horticultural service until the appropriate scope is confirmed.'
-        },
-        {
-          type: 'text',
-          text: '**Specialist enquiry:** Please confirm availability and appropriate qualifications before booking. This page does not promise direct specialist work.'
+          text: 'This is primarily a horticultural and plant-care issue. The first steps are identifying the plant and pest, isolating affected pot plants where feasible and choosing a plant-appropriate response.'
         }
       ]
     },
@@ -90,11 +85,11 @@ export const page: PageContent = {
             },
             {
               title: 'Horticultural control options',
-              body: ['A suitable horticultural specialist can assess physical or registered treatment options for the plant and location.']
+              body: ['We can assess physical or registered treatment options for the plant and location.']
             },
             {
               title: 'Ongoing plant checks',
-              body: ['Monitor new growth and affected areas after management. Direct treatment availability and authorisations must be confirmed.']
+              body: ['Monitor new growth and affected areas after management. Contact us if activity returns.']
             }
           ]
         }
@@ -103,7 +98,6 @@ export const page: PageContent = {
     {
       id: 'process', title: 'What happens next with mealybug management',
       blocks: [
-        { type: 'text', text: 'This page is informational; horticultural treatment and service availability need separate confirmation.' },
         {
           type: 'cards',
           cards: [
@@ -129,7 +123,7 @@ export const page: PageContent = {
               body: ['Eggs or hidden insects can remain in leaf joints, so a single removal pass may not be enough.'],
               more: {
                 label: 'What this involves',
-                text: ['For a larger collection or nursery, discuss the problem with a qualified horticultural professional.']
+                text: ['For a larger collection or nursery, discuss the problem with us.']
               }
             }
           ],
@@ -143,13 +137,12 @@ export const page: PageContent = {
         {
           type: 'panel', title: 'Personalised service quote',
           body: [
-            'Tell us which plants are affected and where the white cottony patches appear. We can discuss an appropriate assessment or specialist referral.',
-            ['Plant type and number affected', 'Indoor or outdoor location', 'Extent of the infestation', 'Specialist availability'],
-            'Pricing depends on the affected plants, extent of activity and availability of horticultural specialist support.',
+            'Tell us which plants are affected and where the white cottony patches appear. We can discuss an appropriate assessment and treatment.',
+            ['Plant type and number affected', 'Indoor or outdoor location', 'Extent of the infestation', 'Appointment availability'],
+            'Pricing depends on the affected plants, extent of activity and the treatment required.',
             '**What will the quote include?** We explain the proposed work, total amount payable, whether GST applies and any preparation requirements.',
             '**What about follow-up?** Any recommended follow-up and its cost will be explained in your proposed quote.',
-            '**Specialist requirements** Horticultural treatment or referral availability must be confirmed before booking.',
-            '*Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
+            '*Prices start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
           ],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -174,7 +167,7 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'Tell us which plants are affected. We can discuss horticultural assessment or specialist referral, subject to confirmed availability.'
+          text: 'Tell us which plants are affected. We can discuss assessment and treatment.'
         },
         { type: 'actions', links: [{ label: 'Discuss your premises', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] },
         {
@@ -186,7 +179,7 @@ export const page: PageContent = {
               title: 'Managed properties and landscapes',
               body: ['Coordinate assessment with the property manager or landscape maintenance provider.']
             },
-            { title: 'Ongoing plant monitoring', body: ['Discuss appropriate horticultural advice and specialist follow-up where available.'] },
+            { title: 'Ongoing plant monitoring', body: ['Discuss appropriate horticultural advice and follow-up.'] },
             {
               title: 'Flexible commercial appointments',
               body: ['Discuss your operating hours and site access when requesting a quote. After-hours and weekend appointments are subject to availability. Contact us to discuss your premises.']
@@ -233,8 +226,8 @@ export const page: PageContent = {
             [
               '**Inspect newly acquired plants:** Quarantine and inspect new plants.',
               '**Separate affected plants where practical:** Avoid moving infested cuttings between gardens.',
-              '**Monitor sheltered new growth:** Manage ants tending honeydew-producing insects.',
-              '**Avoid moving affected material:** Maintain plant health and avoid unnecessary overfertilisation.'
+              '**Monitor sheltered new growth:** Check leaf joints and new growth for white cottony patches.',
+              '**Avoid moving affected material:** Keep affected plants and cuttings contained until the problem is managed.'
             ]
           ]
         }
@@ -275,7 +268,7 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Treating visible insects without inspecting nearby plants can leave concealed activity. Unsuitable products can damage plants. Seek plant-specific advice and confirm specialist availability.'
+          text: 'Treating visible insects without inspecting nearby plants can leave concealed activity. Unsuitable products can damage plants. Seek plant-specific advice.'
         },
         { type: 'subheading', text: 'Why a plant-specific answer matters.' },
         { type: 'text', text: 'Plant pest assessment and appropriate horticultural expertise help determine the right next step.' },
@@ -286,7 +279,7 @@ export const page: PageContent = {
             { title: 'Identify the host', body: ['Product tolerance and pruning decisions depend on the plant.'] },
             { title: 'Find hidden insects', body: ['Leaf joints and neighbouring pots can retain activity.'] },
             { title: 'Consider beneficial insects', body: ['Plant pest management may involve biological as well as physical methods.'] },
-            { title: 'Confirm service scope', body: ['Horticultural pest work is not automatically part of general building pest control.'] }
+            { title: 'Agree the scope', body: ['Plant pest work is quoted for the plants and areas affected, separately from building pest control.'] }
           ]
         }
       ]
@@ -314,7 +307,7 @@ export const page: PageContent = {
             { question: 'Why do mealybugs return?', answer: ['They can hide in plant joints and on nearby plants; ongoing checks may be needed.'] },
             {
               question: 'Does A1 provide mealybug spraying?',
-              answer: ['Direct horticultural treatment availability has not been confirmed. This page provides identification and referral guidance.']
+              answer: ['Yes. We identify the pest and discuss a treatment suited to the plant and its location.']
             }
           ]
         },
@@ -329,7 +322,7 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We welcome residential and commercial mealybug management enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation.'
+          text: 'We welcome residential and commercial mealybug management enquiries throughout metropolitan Melbourne. Appointments are subject to availability.'
         },
         { type: 'suburb-checker' },
         { type: 'areas' }
@@ -338,7 +331,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },
@@ -389,8 +382,8 @@ export const page: PageContent = {
   ],
   quote: {
     title: 'Discuss your mealybug management enquiry',
-    text: ['Send photos of the affected plant and insects if you can safely take them. We will discuss whether a suitable specialist service is available.'],
-    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    text: ['Send photos of the affected plant and insects if you can safely take them. We will discuss suitable treatment.'],
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments subject to availability.'],
     asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
@@ -401,5 +394,5 @@ export const page: PageContent = {
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Mealybug Management'
   },
-  related: [{ label: 'Ant control', href: '/services/ant-control' }, { label: 'Contact', href: '/contact' }]
+  related: [{ label: 'Ant control', href: '/services/ant-control' }, { label: 'Contact', href: '/content/contact-us' }]
 };

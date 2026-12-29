@@ -166,11 +166,11 @@ export const page: PageContent = {
             },
             {
               label: 'Bee swarms and colonies', href: '/services/bee-management',
-              text: 'Identify the issue and arrange appropriate lawful management or specialist referral.'
+              text: 'Identify the issue and arrange appropriate lawful management.'
             },
             {
               label: 'Possum management', href: '/services/possum-management',
-              text: 'Assess roof-space concerns and arrange lawful management or referral as appropriate.'
+              text: 'Assess roof-space concerns and arrange lawful management.'
             },
             {
               label: 'Mealybug control', href: '/services/mealybug-control',
@@ -336,7 +336,7 @@ export const page: PageContent = {
             },
             {
               question: 'Can you assist with stored-product insects?',
-              answer: ['Provide evidence and affected material details; confirm identification and specialist requirements first.']
+              answer: ['Provide evidence and affected material details; we confirm identification first.']
             },
             {
               question: 'What documentation can you provide?',

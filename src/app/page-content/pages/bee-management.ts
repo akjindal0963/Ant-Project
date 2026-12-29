@@ -3,12 +3,11 @@ import { PageContent } from '../page-content.model';
 export const page: PageContent = {
   label: 'Bee management', title: 'Bee management in Melbourne',
   seoTitle: 'Bee Management Melbourne | A1 Termite & Pest Control',
-  metaDescription: 'Bee swarm and hive enquiries in Melbourne. Identification, safe access and beekeeper or specialist options subject to availability.',
+  metaDescription: 'Bee swarm and hive enquiries in Melbourne. Identification, safe access and bee management options.',
   hero: {
     lead: 'Found a bee swarm or established hive?',
-    text: 'We can discuss what you are seeing and help establish the appropriate next step. Relocation or specialist work depends on identification, safe access and confirmed service availability.',
-    points: ['Melbourne property enquiries', 'Clear personalised quotes'],
-    note: '**Specialist information only.** Direct service availability, qualifications and referrals must be confirmed before booking.'
+    text: 'We can discuss what you are seeing and help establish the appropriate next step. Whether bees can be relocated depends on identification and safe access.',
+    points: ['Melbourne property enquiries', 'Clear personalised quotes']
   },
   sections: [
     {
@@ -20,7 +19,7 @@ export const page: PageContent = {
             { title: 'Melbourne-based service', body: ['Local enquiries for homes and businesses.'] },
             { title: 'Responsible bee assessment', body: ['Assess activity and suitable management options.'] },
             { title: 'Upfront pricing', body: ['Scope and price agreed before work.'] },
-            { title: 'Appropriate next steps', body: ['Discuss relocation or referral where appropriate.'] }
+            { title: 'Appropriate next steps', body: ['Discuss relocation or removal where appropriate.'] }
           ]
         }
       ]
@@ -44,18 +43,14 @@ export const page: PageContent = {
     {
       title: 'Identify the source of bee activity',
       blocks: [
-        { type: 'text', text: '**Honey bees are pollinators. Swarm collection is specialist work.**' },
+        { type: 'text', text: '**Honey bees are pollinators. Swarm collection needs care and the right equipment.**' },
         {
           type: 'text',
           text: 'Honey bee swarms often cluster temporarily in a tree or on a fence while scout bees look for a new nesting site. In Victoria this commonly occurs in spring. A settled colony inside a roof or wall cavity is a different, more complex removal problem.'
         },
         {
           type: 'text',
-          text: 'The safest first response is to keep people and pets away, avoid disturbing the insects and contact a qualified beekeeper or suitable specialist. A1 does not claim to provide live-bee relocation without verified specialist arrangements.'
-        },
-        {
-          type: 'text',
-          text: '**Specialist enquiry:** Please confirm availability and appropriate qualifications before booking. This page does not promise direct specialist work.'
+          text: 'The safest first response is to keep people and pets away, avoid disturbing the insects and contact us.'
         }
       ]
     },
@@ -85,16 +80,16 @@ export const page: PageContent = {
           cards: [
             { title: 'Swarm identification', body: ['Distinguish a temporary cluster from established hive activity or another insect.'] },
             {
-              title: 'Beekeeper referral',
-              body: ['Where relocation is feasible, discuss an appropriately equipped beekeeper; availability must be confirmed.']
+              title: 'Live-bee relocation',
+              body: ['Where relocation is feasible, we can collect and move the bees.']
             },
             {
               title: 'Established hive assessment',
-              body: ['A suitable specialist should assess access, comb removal and any building work before quoting.']
+              body: ['We assess access, comb removal and any building work before quoting.']
             },
             {
               title: 'Prevention after clearance',
-              body: ['Repair entry gaps only once a specialist confirms the cavity is clear and the work can be carried out safely.']
+              body: ['Repair entry gaps only once the cavity is confirmed clear and the work can be carried out safely.']
             }
           ]
         }
@@ -103,7 +98,6 @@ export const page: PageContent = {
     {
       id: 'process', title: 'What happens next with bee management',
       blocks: [
-        { type: 'text', text: 'This page offers information and referral guidance; beekeeper availability must be confirmed.' },
         {
           type: 'cards',
           cards: [
@@ -112,7 +106,7 @@ export const page: PageContent = {
               body: ['Photograph the activity without approaching a swarm or opening a cavity.'],
               more: {
                 label: 'What this involves',
-                text: ['Tell a specialist whether insects are clustered outside or consistently entering the same structural opening.']
+                text: ['Tell us whether insects are clustered outside or consistently entering the same structural opening.']
               }
             },
             {
@@ -120,16 +114,16 @@ export const page: PageContent = {
               more: { label: 'What this involves', text: ['Never hose, smoke, spray, strike or block the entrance of an active colony.'] }
             },
             {
-              title: 'Seek a suitable beekeeper or authorised specialist',
+              title: 'Arrange relocation or removal',
               body: ['Live swarm collection may be possible when access and conditions allow.'],
               more: {
                 label: 'What this involves',
-                text: ['Established colonies in walls can require building access and a more involved removal plan. Fees and specialist availability vary.']
+                text: ['Established colonies in walls can require building access and a more involved removal plan. Fees vary with access and the work required.']
               }
             },
             {
               title: 'Confirm the site is clear before repairs',
-              body: ['Any access-point repair should follow professional confirmation that an occupied colony has been appropriately managed.'],
+              body: ['Any access-point repair should follow confirmation that an occupied colony has been appropriately managed.'],
               more: {
                 label: 'What this involves',
                 text: ['Sealing active bees inside can force them into occupied rooms or cause animal welfare problems.']
@@ -146,13 +140,12 @@ export const page: PageContent = {
         {
           type: 'panel', title: 'Personalised service quote',
           body: [
-            'Describe where the bees are gathering or entering the building. We can discuss the appropriate specialist or beekeeper referral and confirm availability.',
-            ['Swarm or established hive', 'Height and access to the colony', 'Specialist or beekeeper availability', 'Any building work required'],
-            'Pricing depends on whether the bees are a temporary swarm or established hive, access and specialist availability.',
+            'Describe where the bees are gathering or entering the building. We can discuss the appropriate next step.',
+            ['Swarm or established hive', 'Height and access to the colony', 'Appointment availability', 'Any building work required'],
+            'Pricing depends on whether the bees are a temporary swarm or established hive, access and the work required.',
             '**What will the quote include?** We explain the proposed work, total amount payable, whether GST applies and any preparation requirements.',
             '**What about follow-up?** Any recommended follow-up and its cost will be explained in your proposed quote.',
-            '**Specialist requirements** Specialist availability and any building work are confirmed separately before booking.',
-            '*Prices start from $180. Specialist availability and authorisation where required are confirmed before booking. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
+            '*Prices start from $180. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.'
           ],
           actions: [{ label: 'Get a free quote', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }]
         }
@@ -177,7 +170,7 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'We can discuss location and access conditions and help identify appropriate beekeeper or specialist options. Relocation and specialist availability must be confirmed.'
+          text: 'We can discuss location and access conditions and the appropriate management options.'
         },
         { type: 'actions', links: [{ label: 'Discuss your premises', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] },
         {
@@ -185,7 +178,7 @@ export const page: PageContent = {
           cards: [
             {
               title: 'Restaurants, cafes and outdoor venues',
-              body: ['Keep customers away from active swarms or hive entrances and arrange specialist advice.']
+              body: ['Keep customers away from active swarms or hive entrances and contact us for advice.']
             },
             {
               title: 'Offices, retail stores and warehouses',
@@ -194,7 +187,7 @@ export const page: PageContent = {
             { title: 'Schools and childcare centres', body: ['Keep children away from affected areas while appropriate assistance is arranged.'] },
             {
               title: 'Managed properties and prevention',
-              body: ['After specialist clearance, discuss inspection of access gaps and practical prevention measures.']
+              body: ['Once the colony is cleared, discuss inspection of access gaps and practical prevention measures.']
             },
             {
               title: 'Flexible commercial appointments',
@@ -206,7 +199,7 @@ export const page: PageContent = {
       ]
     },
     {
-      id: 'preparation', title: 'Before contacting a bee specialist',
+      id: 'preparation', title: 'Before you contact us',
       blocks: [
         { type: 'text', text: 'Keep people and pets clear and observe the bees from a safe distance; do not disturb the swarm or hive.' },
         {
@@ -227,7 +220,7 @@ export const page: PageContent = {
               title: 'After the visit',
               body: [
                 [
-                  'Follow the agreed specialist advice for access and any temporary exclusion zone.',
+                  'Follow the agreed advice for access and any temporary exclusion zone.',
                   'Do not seal an active entrance until removal is confirmed.',
                   'Address structural openings only after the colony has been managed.',
                   'Contact emergency services if someone develops symptoms of anaphylaxis.'
@@ -237,7 +230,7 @@ export const page: PageContent = {
           ]
         },
         {
-          type: 'panel', title: 'Reduce unwanted hive access after specialist advice',
+          type: 'panel', title: 'Reduce unwanted hive access after the colony is cleared',
           body: [
             [
               '**Check cavities after clearance:** Inspect cavities and openings once unoccupied.',
@@ -252,7 +245,7 @@ export const page: PageContent = {
     {
       id: 'species', title: 'Know the difference between swarms and established hives',
       blocks: [
-        { type: 'text', text: 'The difference determines urgency, access and the right type of specialist.' },
+        { type: 'text', text: 'The difference determines urgency, access and the right response.' },
         {
           type: 'cards',
           cards: [
@@ -276,7 +269,7 @@ export const page: PageContent = {
           cards: [
             { title: 'Cluster on a branch', body: ['A swarm may rest temporarily while scout bees search for shelter.'] },
             { title: 'Traffic into a wall', body: ['Repeated bees entering one opening can indicate an established colony.'] },
-            { title: 'Visible comb', body: ['A built hive may require experienced beekeeper and structural access work.'] },
+            { title: 'Visible comb', body: ['A built hive may require experienced handling and structural access work.'] },
             { title: 'Stinging risk', body: ['Keep people with known severe allergies well away from activity.'] }
           ]
         }
@@ -287,10 +280,10 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Disturbing or blocking a colony can expose people to stings. A beekeeper or suitable specialist should assess the colony before removal or exclusion.'
+          text: 'Disturbing or blocking a colony can expose people to stings. Have the colony assessed before removal or exclusion.'
         },
-        { type: 'subheading', text: 'Know when a beekeeper is needed.' },
-        { type: 'text', text: 'Identification and safe access help determine whether a beekeeper or another specialist is needed.' },
+        { type: 'subheading', text: 'Know when bee handling is needed.' },
+        { type: 'text', text: 'Identification and safe access help determine the right way to handle the colony.' },
         { type: 'text', text: 'Contact us to discuss an appropriate plan and the proposed scope for your property.' },
         {
           type: 'cards',
@@ -298,10 +291,10 @@ export const page: PageContent = {
             { title: 'Swarm versus colony', body: ['Temporary clustered bees are different from permanent comb inside a building.'] },
             {
               title: 'Relocation first where feasible',
-              body: ['Bees have an important pollination role; specialists may be able to collect them alive.']
+              body: ['Bees have an important pollination role; it may be possible to collect them alive.']
             },
-            { title: 'Building access matters', body: ['Wall and roof colonies can need specialist extraction or trade work.'] },
-            { title: 'No misleading service claim', body: ['Any live-bee handling requires a confirmed qualified specialist.'] }
+            { title: 'Building access matters', body: ['Wall and roof colonies can need extraction or trade work.'] },
+            { title: 'Careful handling', body: ['Live bees need the right equipment and protective clothing.'] }
           ]
         }
       ]
@@ -320,17 +313,9 @@ export const page: PageContent = {
               question: 'Will a bee swarm leave on its own?',
               answer: ['Some resting honey bee swarms move after scouts find a suitable site, but their timing cannot be guaranteed.']
             },
-            {
-              question: 'Can bees be relocated instead of killed?',
-              answer: ['Live collection may be possible through an experienced beekeeper, depending on species and access.']
-            },
-            { question: 'Should I block the roof gap?', answer: ['No. Do not block active bee access before specialist assessment.'] },
-            { question: 'Is bee removal the same as wasp control?', answer: ['No. Identification and the appropriate specialist response differ.'] },
-            {
-              question: 'Can A1 relocate a bee colony?',
-              answer: ['Specialist availability and arrangements must be confirmed; the page does not promise direct live-bee relocation.']
-            },
-            { question: 'Can I spray a swarm?', answer: ['Do not disturb a swarm. Seek beekeeper or appropriate professional advice.'] }
+            { question: 'Should I block the roof gap?', answer: ['No. Do not block active bee access before the colony has been assessed.'] },
+            { question: 'Is bee removal the same as wasp control?', answer: ['No. Identification and the appropriate response differ.'] },
+            { question: 'Can I spray a swarm?', answer: ['Do not disturb a swarm. Contact us for advice.'] }
           ]
         },
         {
@@ -344,7 +329,7 @@ export const page: PageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'We welcome residential and commercial bee management enquiries throughout metropolitan Melbourne. Specialist services and appointment availability are subject to confirmation.'
+          text: 'We welcome residential and commercial bee management enquiries throughout metropolitan Melbourne. Appointments are subject to availability.'
         },
         { type: 'suburb-checker' },
         { type: 'areas' }
@@ -353,7 +338,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },
@@ -404,8 +389,8 @@ export const page: PageContent = {
   ],
   quote: {
     title: 'Discuss your bee management enquiry',
-    text: ['Tell us whether bees are clustered outdoors or entering a wall, roof or other opening. We will discuss the next step; direct specialist work is subject to confirmation.'],
-    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments and service scope subject to confirmation.'],
+    text: ['Tell us whether bees are clustered outdoors or entering a wall, roof or other opening. We will discuss the next step.'],
+    small: ['Personalised quotes across metropolitan Melbourne.', 'Appointments subject to availability.'],
     asideTitle: 'Tell us about your pest problem',
     aside: [
       'We will discuss your site, explain the next step and confirm the proposed quote before any work.',
@@ -416,5 +401,5 @@ export const page: PageContent = {
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Bee Management'
   },
-  related: [{ label: 'Wasp control', href: '/services/wasp-control' }, { label: 'Contact', href: '/contact' }]
+  related: [{ label: 'Wasp control', href: '/services/wasp-control' }, { label: 'Contact', href: '/content/contact-us' }]
 };

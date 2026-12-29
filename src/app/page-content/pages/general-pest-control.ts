@@ -302,9 +302,8 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
-        { type: 'other-services' },
-        { type: 'links', links: [{ label: 'Protection plans', href: '/content/pest-protection-plans' }] }
+        { type: 'text', text: 'Explore other treatment guides.' },
+        { type: 'other-services' }
       ]
     },
     {

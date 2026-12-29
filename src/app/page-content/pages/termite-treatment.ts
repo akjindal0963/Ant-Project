@@ -342,14 +342,6 @@ export const page: PageContent = {
               question: 'Can termites return after treatment?',
               answer: ['Yes. Management systems have limitations and require maintenance and inspection.']
             },
-            {
-              question: 'Do termite treatments have warranties?',
-              answer: ['Any provider warranty must be explained in writing, including conditions and exclusions. We do not publish an unverified guarantee.']
-            },
-            {
-              question: 'Do I need a specific licence?',
-              answer: ['Pesticide treatment of timber pests requires the correct Victorian pest control authorisation.']
-            }
           ]
         },
         {
@@ -372,7 +364,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },

@@ -1,3 +1,4 @@
+import { movedPages } from './hidden-services';
 import { Routes } from '@angular/router';
 import { resolvePage } from './page-content/page-loaders';
 import { hiddenServices } from './hidden-services';
@@ -10,6 +11,11 @@ const businessPages = ['restaurant', 'warehouse', 'childcare', 'school', 'office
   .map(industry => `commercial-${industry}-pest-control`);
 const advicePages = ['pest-protection-plans', 'service-commitment', 'pest-control-guides', 'pest-control-cost-guide',
   'how-often-pest-control', 'prepare-for-pest-control', 'early-signs-termites'];
+/** Where each page folded into another one now opens. */
+const movedRoutes = Object.entries(movedPages).flatMap(([from, to]) => {
+  const redirectTo = to === 'pricing' ? to : to === 'faqs' ? `content/${to}` : `services/${to}`;
+  return [`content/${from}`, `${from}.html`, from].map(path => ({ path, redirectTo, pathMatch: 'full' as const }));
+});
 
 export const routes: Routes = [
   // Outside the site layout: the page behind the business card's QR code is just its four buttons.
@@ -30,6 +36,7 @@ export const routes: Routes = [
     { path: 'pest-control-werribee.html', redirectTo: 'service-areas/werribee', pathMatch: 'full' },
     ...['point-cook', 'hoppers-crossing', 'sunshine', 'craigieburn', 'epping', 'reservoir', 'bundoora', 'preston', 'thomastown', 'south-morang', 'box-hill', 'doncaster', 'ringwood', 'blackburn', 'glen-waverley', 'bayswater', 'dandenong', 'clayton', 'cranbourne', 'berwick', 'pakenham', 'frankston', 'melbourne-cbd', 'richmond', 'carlton', 'brunswick', 'southbank', 'port-melbourne'].map(slug => ({ path: `pest-control-${slug}.html`, redirectTo: `service-areas/${slug}`, pathMatch: 'full' as const })),
     ...businessPages.map(slug => ({ path: `${slug}.html`, redirectTo: `services/${slug}`, pathMatch: 'full' as const })),
+    ...movedRoutes,
     ...advicePages.map(slug => ({ path: `${slug}.html`, redirectTo: `content/${slug}`, pathMatch: 'full' as const })),
     { path: 'pest-control-pricing.html', redirectTo: 'pricing', pathMatch: 'full' },
     { path: 'pest-control-:slug.html', loadComponent: () => import('./locations/location-page.component').then(m => m.LocationPageComponent) },

@@ -244,8 +244,8 @@ export const page: PageContent = {
           body: [
             [
               '**Maintain veterinary parasite care:** Maintain appropriate pet parasite prevention.',
-              '**Wash suitable pet bedding:** Wash pet bedding and vacuum resting areas.',
-              '**Vacuum carpets and resting areas:** Manage outdoor vegetation and wildlife access where practical.',
+              '**Wash suitable pet bedding:** Wash bedding regularly, as the fabric allows.',
+              '**Vacuum carpets and resting areas:** Vacuum carpets, floor edges and pet resting spots regularly.',
               '**Review outdoor exposure:** Check people and pets for ticks after outdoor activity.'
             ]
           ]
@@ -365,7 +365,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },

@@ -9,6 +9,7 @@ import { SuburbCheckerComponent } from '../page-content/suburb-checker.component
 import { ReviewsComponent } from '../reviews/reviews.component';
 import { PageHeadService } from '../page-head.service';
 import { isHidden, offersPrePurchase, offersTermiteBarriers } from '../hidden-services';
+import { serviceOptions } from '../page-content/quote-section.component';
 
 @Component({ selector: 'app-home', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true, imports: [InspectionComponent, CertificationsComponent, RouterLink, FormsModule, SuburbCheckerComponent, ReviewsComponent], templateUrl: './home.component.html', styleUrl: './home.component.scss' })
 export class HomeComponent {
@@ -30,10 +31,10 @@ export class HomeComponent {
     { slug: 'carpet-moth-control', title: 'Carpet moth control', text: 'Assess textile moth activity around rugs, carpets, wardrobes and stored clothing.' },
     { slug: 'flea-control', title: 'Flea & tick control', text: 'Environmental flea treatment enquiries and suitable assessment of tick activity.' },
     { slug: 'silverfish-control', title: 'Silverfish control', text: 'Targeted management of silverfish affecting stored paper, clothing and sheltered areas.' },
-    { slug: 'bee-management', title: 'Bee management', text: 'Discuss bee identification, swarm or hive activity and suitable specialist options.' },
-    { slug: 'mealybug-control', title: 'Mealybug management', text: 'Assessment of affected plants and appropriate horticultural guidance or specialist referral.' },
+    { slug: 'bee-management', title: 'Bee management', text: 'Bee identification, swarm and hive management.' },
+    { slug: 'mealybug-control', title: 'Mealybug management', text: 'Assessment and treatment of affected plants.' },
     { slug: 'millipede-control', title: 'Millipede control', text: 'Identify moisture, shelter and building entry conditions contributing to recurring millipedes.' },
-    { slug: 'possum-management', title: 'Possum management', text: 'Discuss roof activity and lawful, humane specialist management options.' },
+    { slug: 'possum-management', title: 'Possum management', text: 'Discuss roof activity and lawful, humane management options.' },
     { slug: 'wasp-control', title: 'Wasp management', text: 'Assessment of suspected wasp nests, safe access and suitable treatment options.' }
   ].filter(service => !isHidden(service.slug));
   readonly benefits = [
@@ -64,6 +65,7 @@ export class HomeComponent {
     ['Can you work outside business hours?', 'Ask about after-hours or weekend appointments. Availability depends on the service, site access and our schedule.'],
     ['I’m not sure which pest I have. Can you help?', 'Describe what you’ve seen and where it is appearing. Identification may require an inspection before we can recommend a treatment.']
   ];
+  readonly serviceOptions = serviceOptions;
   form = { name: '', phone: '', email: '', pest: '', address: '', propertyType: '', message: '' };
   submissionAttempted = false;
   submitted = false;

@@ -168,7 +168,7 @@ export const page: PageContent = {
         },
         {
           type: 'text',
-          text: 'We discuss where activity is occurring and appropriate nest-management options, subject to safe access and confirmed specialist availability where required.'
+          text: 'We discuss where activity is occurring and appropriate nest-management options, subject to safe access.'
         },
         { type: 'actions', links: [{ label: 'Discuss your premises', href: '#quote' }, { label: 'Call 0406 161 308', href: 'tel:+61406161308' }] },
         {
@@ -268,7 +268,7 @@ export const page: PageContent = {
             { title: 'Flight into a ground hole', body: ['Repeated traffic may indicate a concealed European wasp nest.'] },
             { title: 'Paper comb beneath eaves', body: ['Some paper wasps build visible combs in sheltered positions.'] },
             { title: 'Wasps around food', body: ['Foraging European wasps may be a distance from the actual nest.'] },
-            { title: 'Bee lookalikes', body: ['Honeybees need different specialist handling and must be identified before action.'] }
+            { title: 'Bee lookalikes', body: ['Honeybees need different handling and must be identified before action.'] }
           ]
         }
       ]
@@ -326,7 +326,7 @@ export const page: PageContent = {
             },
             {
               question: 'What if the insects are bees?',
-              answer: ['Bees often require beekeeper advice or collection rather than wasp nest treatment.']
+              answer: ['Bees are handled differently from wasps. See our bee management service for relocation or removal.']
             }
           ]
         },
@@ -350,7 +350,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },
@@ -413,5 +413,5 @@ export const page: PageContent = {
     formPrivacy: 'We use your details to respond to your enquiry. Read our [privacy policy](/privacy-policy).',
     service: 'Wasp Control'
   },
-  related: [{ label: 'Bee management', href: '/services/bee-management' }, { label: 'Contact', href: '/contact' }]
+  related: [{ label: 'Bee management', href: '/services/bee-management' }, { label: 'Contact', href: '/content/contact-us' }]
 };

@@ -242,9 +242,9 @@ export const page: PageContent = {
           body: [
             [
               '**Reduce sheltered clutter:** Reduce clutter around sheds and garages.',
-              '**Check outdoor furniture:** Seal suitable gaps around doors and windows.',
-              '**Maintain screens and door gaps:** Maintain outdoor lights and insect screens.',
-              '**Manage insect attractants:** Wear gloves when handling stored outdoor items.'
+              '**Check outdoor furniture:** Look under chairs, tables and toys for webs before using them.',
+              '**Maintain screens and door gaps:** Repair insect screens and seal gaps around doors and windows.',
+              '**Manage insect attractants:** Reduce outdoor lighting that draws the insects spiders feed on.'
             ]
           ]
         }
@@ -399,7 +399,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },

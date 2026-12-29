@@ -399,7 +399,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },
@@ -469,6 +469,6 @@ export const page: PageContent = {
   related: [
     { label: 'Residential pest control', href: '/services/residential-pest-control' },
     { label: 'Commercial pest control', href: '/services/commercial-pest-control' },
-    { label: 'Contact', href: '/contact' }
+    { label: 'Contact', href: '/content/contact-us' }
   ]
 };

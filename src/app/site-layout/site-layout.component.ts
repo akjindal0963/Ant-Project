@@ -21,8 +21,9 @@ type NavigationLink = {
 };
 type Directory = {
   title: string;
-  all: string;
-  path: string;
+  /** Link to the whole directory, where there is one. */
+  all?: string;
+  path?: string;
   /** Search field of a long directory. The short ones have none and show all their pages at once. */
   prompt?: string;
   groups: { title: string; short: string; links: DirectoryLink[] }[];
@@ -42,7 +43,7 @@ const serviceNames: Record<string, string> = {
 };
 
 const serviceSlugs = new Set<string>(serviceList.map(service => service.slug));
-const resourceSlugs = new Set(['pest-control-guides', ...resourcePages.map(page => page.path.split('/').pop())]);
+const resourceSlugs = new Set(resourcePages.map(page => page.path.split('/').pop()));
 const directories: Directory[] = [
   {
     title: 'Services', all: 'All pest control services', path: '/services', prompt: 'Search services',
@@ -72,7 +73,7 @@ const directories: Directory[] = [
     groups: [{ title: 'Industries', short: 'Industries', links: commercialPages }]
   },
   {
-    title: 'Resources', all: 'Pest advice & guides', path: '/content/pest-control-guides',
+    title: 'Resources',
     groups: [{ title: 'Resources', short: 'Resources', links: resourcePages }]
   }
 ];
@@ -100,18 +101,16 @@ const footerGroups: { title: string; links: { label: string; path: string; fragm
   { title: 'Resources', links: [
     { label: 'Pricing and quotations', path: '/pricing' },
     { label: 'Prepare for pest control', path: '/content/prepare-for-pest-control' },
-    { label: 'Protection plans', path: '/content/pest-protection-plans' },
-    { label: 'Service commitment', path: '/content/service-commitment' },
-    { label: 'Pest advice & guides', path: '/content/pest-control-guides' },
-    { label: 'FAQs', path: '/faqs' }
+    { label: 'Early signs of termites', path: '/content/early-signs-termites' },
+    { label: 'FAQs', path: '/content/faqs' }
   ] },
   { title: 'Company', links: [
-    { label: 'About us', path: '/about' },
-    { label: 'Contact us', path: '/contact' },
+    { label: 'About us', path: '/content/about-us' },
+    { label: 'Contact us', path: '/content/contact-us' },
     { label: 'Request a quote', path: '/content/contact-us', fragment: 'quote' },
     { label: 'Service areas', path: '/content/service-areas' },
     { label: 'Privacy policy', path: '/privacy-policy' },
-    { label: 'Terms & conditions', path: '/terms' },
+    { label: 'Terms & conditions', path: '/content/terms-and-conditions' },
     { label: 'Image credits', path: '/image-credits' }
   ] }
 ];

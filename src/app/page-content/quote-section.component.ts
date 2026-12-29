@@ -5,10 +5,10 @@ import { offersPrePurchase, offersTermiteBarriers } from '../hidden-services';
 import { QuoteContent } from './page-content.model';
 import { RichTextComponent } from './rich-text.component';
 
-const serviceOptions = [
+export const serviceOptions = [
   'General Pest Control', 'Residential Pest Control', 'Commercial Pest Control', 'Ant Control', 'Cockroach Control',
   'Rodent Control', 'Spider Control', 'Bed Bug Treatment', 'Flea & Tick Control', 'Wasp Control', 'Bee Management',
-  'Silverfish Control', 'Carpet Beetle Control', 'Carpet Moth Control', 'Millipede Control', 'Mealybug Management',
+  'Silverfish Control', 'Carpet Beetle Control', 'Carpet Moth Control', 'Millipede Control', 'Mealybug Management', 'Possum Management',
   'Termite Inspections', 'Termite Treatments', 'Termite Prevention',
   ...(offersTermiteBarriers ? ['Termite Management Systems'] : []),
   ...(offersPrePurchase ? ['Pre-purchase Timber Pest Inspections'] : []), 'End-of-Lease Pest Control', 'Suspected termites', 'Other / Not sure'

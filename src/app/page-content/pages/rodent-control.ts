@@ -252,9 +252,9 @@ export const page: PageContent = {
           type: 'panel', title: 'Keep rodents from returning',
           body: [
             [
-              '**Seal food and animal feed:** Seal gaps around pipes, doors and roof edges.',
-              '**Manage bins and fallen fruit:** Store food, grain and pet feed securely.',
-              '**Check doors and service gaps:** Manage rubbish and fallen fruit.',
+              '**Seal food and animal feed:** Store food, grain and pet feed in sealed containers.',
+              '**Manage bins and fallen fruit:** Keep bin lids closed and pick up fallen fruit.',
+              '**Check doors and service gaps:** Seal gaps around pipes, doors and roof edges.',
               '**Reduce sheltered clutter:** Reduce clutter and nesting sites around buildings.'
             ]
           ]
@@ -401,7 +401,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' }
       ]
     },

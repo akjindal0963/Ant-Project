@@ -36,31 +36,51 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'Pest control pricing and packages',
+      title: 'Pest control prices at a glance',
       blocks: [
-        { type: 'text', text: 'All services start from $180, except termite and commercial work, which are by free quote. Note: Final prices will depend on the type of treatment, level of infestation, and size of the property.' },
         {
-          type: 'cards',
-          cards: [
+          type: 'text',
+          text: 'Final prices will depend on the type of treatment, level of infestation, and size of the property.'
+        },
+        {
+          type: 'table', columns: ['Service', 'Price or quotation'],
+          rows: [
             {
-              title: 'General pest treatment from $180',
-              body: ['For common household pests. Property size, pest type and treatment needs affect the final price.'],
-              links: [{ label: 'General pest control', href: '/services/general-pest-control' }]
+              label: '[General pest control](/services/general-pest-control)',
+              note: 'Property size, areas and covered pests are confirmed in your quote.',
+              value: 'From $180'
             },
             {
-              title: 'Specialist treatment from $180',
-              body: ['Rodent, bed bug and other specialist services. Get a free quote for termite work.'],
-              links: [{ label: 'Explore services', href: '/services' }]
+              label: '[Specialist German cockroach control](/services/cockroach-control)',
+              note: 'Pricing depends on infestation, property and required visits.', value: 'From $180'
             },
             {
-              title: 'Regular protection from $180',
-              body: ['Discuss preventative and ongoing servicing options based on the property and pest pressure.'],
-              links: [{ label: 'Protection plans', href: '/content/pest-protection-plans' }]
+              label: '[Rodent control](/services/rodent-control)',
+              note: 'Assessment and agreed controls; monitoring visits may be separate.', value: 'From $180'
             },
             {
-              title: 'Commercial pest management: get a free quote',
-              body: ['The quote considers site size, operating hours, monitoring, documentation and service frequency.'],
-              links: [{ label: 'Commercial pest control', href: '/services/commercial-pest-control' }]
+              label: '[Bed bug treatment](/services/bed-bug-control)',
+              note: 'Room scope and repeat-visit programme assessed separately.', value: 'From $180'
+            },
+            {
+              label: '[Flea and tick control](/services/flea-control)', note: 'Indoor/outdoor scope and preparation affect the quote.',
+              value: 'From $180'
+            },
+            {
+              label: '[Possum management](/services/possum-management)',
+              note: 'Access, entry points and follow-up work affect the quote.', value: 'From $350'
+            },
+            {
+              label: '[Termite inspection](/services/termite-inspections)',
+              note: 'Building accessibility and inspection scope affect pricing.', value: 'Get a free quote'
+            },
+            {
+              label: '[Termite treatment and prevention](/services/termite-treatment)',
+              note: 'Site-specific inspection and management proposal required.', value: 'Get a free quote'
+            },
+            {
+              label: '[Commercial pest management](/services/commercial-pest-control)',
+              note: 'Site size, reporting, access and service frequency.', value: 'Get a free quote'
             }
           ]
         }
@@ -85,18 +105,41 @@ export const page: PageContent = {
       ]
     },
     {
-      title: 'What your quotation should explain',
+      title: 'Before you accept a quote',
       blocks: [
-        { type: 'text', text: 'Compare treatment scope and service inclusions, not only the starting price.' },
+        { type: 'text', text: 'Compare what each quote includes, not only the starting price.' },
         {
-          type: 'cards',
-          cards: [
-            { title: 'Covered pests and areas', body: ['The proposed service identifies the pests and accessible areas included.'] },
-            { title: 'Preparation and access', body: ['Know the preparation, occupancy and treatment-specific requirements before the appointment.'] },
-            { title: 'Additional visits', body: ['Confirm whether monitoring or follow-up is included and how extra work is authorised.'] },
+          type: 'panel', title: 'Ask what your quote includes',
+          body: [
+            [
+              'Which pests and accessible areas are covered?',
+              'Is the total payable consumer price clear, including any applicable GST and unavoidable charges?',
+              'How many visits are included, and are extra visits quoted separately?',
+              'What preparation, occupancy and access requirements apply?',
+              'What follow-up terms and exclusions are stated in writing?',
+              'Will any change to the agreed scope be authorised before work proceeds?'
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      title: 'Common price questions',
+      blocks: [
+        {
+          type: 'faqs',
+          items: [
             {
-              title: 'Commercial service arrangements',
-              body: ['Site-specific proposals consider monitoring, documentation, scheduling and individual business requirements.']
+              question: 'Is one visit enough?',
+              answer: ['Sometimes one treatment is enough. Some pests need monitoring or more visits. We tell you about any extra charge before you book.']
+            },
+            {
+              question: 'Can you give a price over the phone?',
+              answer: ['Often, yes. Difficult infestations and timber pest work may need an inspection first.']
+            },
+            {
+              question: 'How can I get the most accurate quote?',
+              answer: ['Tell us your suburb, property type and size, what you have seen and where, and any earlier treatment. Photos help if you can take them safely.']
             }
           ]
         }

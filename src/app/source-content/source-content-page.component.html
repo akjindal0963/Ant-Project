@@ -35,7 +35,7 @@
 
     @if (content.quote) {<app-quote-section [content]="content.quote" />}
 
-    <nav class="related" aria-label="Related pages">@for (link of content.related; track link.href) {<a class="text-link" [contentLink]="link.href">{{ link.label }}</a>}<a class="text-link" routerLink="/services">Explore all services</a><a class="text-link" routerLink="/service-areas">Service areas</a><a class="text-link" routerLink="/contact">Contact A1</a></nav>
+    <nav class="related" aria-label="Related pages">@for (link of content.related; track link.href) {<a class="text-link" [contentLink]="link.href">{{ link.label }}</a>}<a class="text-link" routerLink="/services">Explore all services</a><a class="text-link" routerLink="/content/service-areas">Service areas</a><a class="text-link" routerLink="/content/contact-us">Contact A1</a></nav>
   </main>
 } @else {
   <main class="missing section" id="main-content">

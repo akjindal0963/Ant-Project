@@ -17,7 +17,7 @@ const categories: { id: string; title: string; text: string; services: ServiceSu
   },
   {
     id: 'rodents-timber', title: 'Rodents and timber pests',
-    text: 'Inspection and treatment enquiries for rodent activity and timber pest concerns. Specialist scope and authorisations are confirmed before booking.',
+    text: 'Inspection and treatment enquiries for rodent activity and timber pest concerns.',
     services: [
       { slug: 'pre-purchase-inspection', title: 'Pre-purchase timber pest inspection', text: 'Discuss inspection scope, access, reporting and limitations before buying a property.' },
       { slug: 'rodent-control', title: 'Rat and mouse control', text: 'Assessment of rodent activity, entry routes, monitoring and suitable control options.' },
@@ -38,13 +38,13 @@ const categories: { id: string; title: string; text: string; services: ServiceSu
     ]
   },
   {
-    id: 'specialist-enquiries', title: 'Outdoor and specialist enquiries',
-    text: 'Bee and mealybug enquiries may require specialist qualifications or referral. Direct availability and appropriate authorisations are confirmed before booking.',
+    id: 'specialist-enquiries', title: 'Bees and plant pests',
+    text: 'Help with bee swarms and hives, and mealybugs on plants.',
     services: [
-      { slug: 'bee-management', title: 'Bee management', text: 'Discuss bee identification, swarm or hive activity and suitable specialist options.' },
-      { slug: 'mealybug-control', title: 'Mealybug management', text: 'Assessment of affected plants and appropriate horticultural guidance or specialist referral.' },
+      { slug: 'bee-management', title: 'Bee management', text: 'Bee identification, swarm and hive management.' },
+      { slug: 'mealybug-control', title: 'Mealybug management', text: 'Assessment and treatment of affected plants.' },
       { slug: 'millipede-control', title: 'Millipede control', text: 'Identify moisture, shelter and building entry conditions contributing to recurring millipedes.' },
-      { slug: 'possum-management', title: 'Possum management', text: 'Discuss roof activity and lawful, humane specialist management options.' },
+      { slug: 'possum-management', title: 'Possum management', text: 'Discuss roof activity and lawful, humane management options.' },
       { slug: 'wasp-control', title: 'Wasp management', text: 'Assessment of suspected wasp nests, safe access and suitable treatment options.' }
     ]
   }

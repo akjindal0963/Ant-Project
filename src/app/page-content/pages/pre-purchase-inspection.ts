@@ -192,7 +192,7 @@ export const page: PageContent = {
     {
       title: 'Other pest control services',
       blocks: [
-        { type: 'text', text: 'Explore other treatment guides. Specialist availability and relevant authorisations are confirmed before booking.' },
+        { type: 'text', text: 'Explore other treatment guides.' },
         { type: 'other-services' },
         {
           type: 'links',
@@ -246,5 +246,5 @@ export const page: PageContent = {
     formTitle: 'Request a free quote', formText: 'Tell us about your property and pest concerns.',
     formPrivacy: 'Read our [privacy policy](/privacy-policy).', service: 'Pre-purchase Timber Pest Inspections'
   },
-  related: [{ label: 'Termite inspections', href: '/services/termite-inspections' }, { label: 'Contact', href: '/contact' }]
+  related: [{ label: 'Termite inspections', href: '/services/termite-inspections' }, { label: 'Contact', href: '/content/contact-us' }]
 };

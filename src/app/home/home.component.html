@@ -86,7 +86,7 @@
       <div>
         <h2>Real solutions and clear communication</h2>
         <p>We take the time to understand your pest problem, explain your options and agree on the treatment before we begin. You’ll know what we’re doing, what it costs and what happens next.</p>
-        <p class="text-links"><a class="text-link" routerLink="/content/service-commitment">Our service commitment</a><a class="text-link" routerLink="/content/about-us">About A1</a></p>
+        <p class="text-links"><a class="text-link" routerLink="/content/about-us">About A1</a></p>
       </div>
       <img loading="lazy" decoding="async" src="/assets/living.webp" width="1100" height="825" alt="">
     </section>
@@ -98,8 +98,8 @@
       </div>
       <ul class="prices">
         <li><h3>General pest control</h3><p>We’ll confirm the pests and areas included in your quote.</p><div><strong>Starting from $180</strong><a class="text-link" routerLink="/services/general-pest-control">View general pest control</a></div></li>
-        <li><h3>Specialist pest treatments</h3><p>Termites, rodents, bed bugs and other specialist services.</p><div><div class="actions"><a class="button outline" href="tel:+61406161308">0406 161 308</a><a class="button" [routerLink]="[]" fragment="quote">Get a free quote</a></div><a class="text-link" routerLink="/pricing">View pricing &amp; quote details</a></div></li>
-        <li><h3>Ongoing pest protection</h3><p>Regular servicing and monitoring for homes or businesses that need ongoing protection. Ask about a plan for your property.</p><div><div class="actions"><a class="button outline" href="tel:+61406161308">0406 161 308</a><a class="button" [routerLink]="[]" fragment="quote">Get a free quote</a></div><a class="text-link" routerLink="/content/pest-protection-plans">Explore protection plans</a></div></li>
+        <li><h3>Specialist pest treatments</h3><p>Termites, other specialist services.</p><div><div class="actions"><a class="button outline" href="tel:+61406161308">0406 161 308</a><a class="button" [routerLink]="[]" fragment="quote">Get a free quote</a></div><a class="text-link" routerLink="/pricing">View pricing &amp; quote details</a></div></li>
+        <li><h3>Ongoing pest protection</h3><p>Regular servicing and monitoring for homes or businesses that need ongoing protection. Ask us about regular visits.</p><div><div class="actions"><a class="button outline" href="tel:+61406161308">0406 161 308</a><a class="button" [routerLink]="[]" fragment="quote">Get a free quote</a></div></div></li>
       </ul>
       <div class="actions"><a class="button" [routerLink]="[]" fragment="quote">Get a free personalised quote</a><a class="button outline" href="tel:+61406161308">Call 0406 161 308</a></div>
     </section>
@@ -150,7 +150,7 @@
         <h3>Request a free quote</h3>
         <p>Tell us what’s happening and we’ll discuss the best next step.</p>
         <div class="form-fields">
-          <label>Pest or service required <span>*</span><select name="pest" [(ngModel)]="form.pest" required><option value="" disabled>Select a service</option><option>General pest control</option><option>Ants</option><option>Cockroaches</option><option>Rodents</option><option>Spiders</option><option>Bed bugs</option><option>Fleas or ticks</option><option>Wasps or bees</option><option>Termite inspection</option><option>Suspected termites</option>@if (offersTermiteBarriers) {<option>Termite management system</option>}@if (offersPrePurchase) {<option>Pre-purchase inspection</option>}<option>End-of-lease treatment</option><option>Other / Not sure</option></select></label>
+          <label>Pest or service required <span>*</span><select name="pest" [(ngModel)]="form.pest" required><option value="" disabled>Select a service</option>@for (option of serviceOptions; track option) {<option>{{ option }}</option>}</select></label>
           <label>Address of site <span>*</span><input name="address" [(ngModel)]="form.address" autocomplete="street-address" placeholder="Street, suburb and postcode" required></label>
           <label>Full name <span>*</span><input name="name" [(ngModel)]="form.name" autocomplete="name" required></label>
           <label>Phone number <span>*</span><input name="phone" [(ngModel)]="form.phone" autocomplete="tel" type="tel" required></label>
